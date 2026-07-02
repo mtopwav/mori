@@ -1,0 +1,113 @@
+.app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.app > .site-header,
+.app > .site-footer {
+  max-width: none;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+}
+
+.app .home-hero,
+.app .home-circuits,
+.app .home-steps {
+  max-width: none;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+}
+
+.app .serengeti-hero,
+.app .serengeti-wildlife,
+.app .serengeti-overview,
+.app .serengeti-seasons,
+.app .serengeti-getting-there,
+.app .serengeti-gallery,
+.app .serengeti-experiences,
+.app .serengeti-cta,
+.app .ngorongoro-hero,
+.app .ngorongoro-wildlife,
+.app .ngorongoro-overview,
+.app .ngorongoro-seasons,
+.app .ngorongoro-getting-there,
+.app .ngorongoro-gallery,
+.app .ngorongoro-experiences,
+.app .ngorongoro-cta,
+.app .mikumi-hero,
+.app .mikumi-wildlife,
+.app .mikumi-overview,
+.app .mikumi-seasons,
+.app .mikumi-getting-there,
+.app .mikumi-gallery,
+.app .mikumi-experiences,
+.app .mikumi-cta,
+.app .tarangire-hero,
+.app .tarangire-wildlife,
+.app .tarangire-overview,
+.app .tarangire-seasons,
+.app .tarangire-getting-there,
+.app .tarangire-gallery,
+.app .tarangire-experiences,
+.app .tarangire-cta,
+.app .manyara-hero,
+.app .manyara-wildlife,
+.app .manyara-overview,
+.app .manyara-seasons,
+.app .manyara-getting-there,
+.app .manyara-gallery,
+.app .manyara-experiences,
+.app .manyara-cta,
+.app .zanzibar-hero,
+.app .zanzibar-wildlife,
+.app .zanzibar-overview,
+.app .zanzibar-seasons,
+.app .zanzibar-getting-there,
+.app .zanzibar-gallery,
+.app .zanzibar-experiences,
+.app .zanzibar-cta,
+.app .mafia-hero,
+.app .mafia-wildlife,
+.app .mafia-overview,
+.app .mafia-seasons,
+.app .mafia-getting-there,
+.app .mafia-gallery,
+.app .mafia-experiences,
+.app .mafia-cta,
+.app .kilimanjaro-hero,
+.app .kilimanjaro-wildlife,
+.app .kilimanjaro-overview,
+.app .kilimanjaro-seasons,
+.app .kilimanjaro-getting-there,
+.app .kilimanjaro-gallery,
+.app .kilimanjaro-routes,
+.app .kilimanjaro-experiences,
+.app .kilimanjaro-cta,
+.app .meru-hero,
+.app .meru-wildlife,
+.app .meru-overview,
+.app .meru-seasons,
+.app .meru-getting-there,
+.app .meru-gallery,
+.app .meru-routes,
+.app .meru-experiences,
+.app .meru-cta,
+.app .safaris-hero,
+.app .safaris-overview,
+.app .safaris-types,
+.app .safaris-circuits,
+.app .safaris-durations,
+.app .safaris-included,
+.app .safaris-destinations,
+.app .safaris-cta {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}

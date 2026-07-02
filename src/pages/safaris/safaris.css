@@ -1,0 +1,1046 @@
+/* ─── safaris page ─── */
+.safaris {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.safaris *,
+.safaris *::before,
+.safaris *::after {
+  box-sizing: border-box;
+}
+
+.safaris-section,
+.safaris-hero,
+.safaris-cta {
+  width: 100%;
+  max-width: 100%;
+}
+
+.safaris .page-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+}
+
+/* ─── Hero ─── */
+.safaris-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(30rem, 90vh, 44rem);
+  min-height: clamp(30rem, 90vh, 44rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+  overflow: hidden;
+}
+
+.safaris-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-primary);
+}
+
+.safaris-hero__slideshow {
+  position: absolute;
+  inset: 0;
+}
+
+.safaris-hero__slide-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.safaris-hero__slide-frame--active {
+  opacity: 1;
+}
+
+.safaris-hero__slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: safaris-hero-zoom 18s ease-out forwards;
+}
+
+@keyframes safaris-hero-zoom {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+
+.safaris-hero__indicators {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 0.45rem;
+  transform: translateX(-50%);
+}
+
+.safaris-hero__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.safaris-hero__dot--active {
+  background: var(--color-secondary);
+  transform: scale(1.2);
+}
+
+.safaris-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to top,
+      rgba(26, 26, 26, 0.88) 0%,
+      rgba(45, 20, 5, 0.45) 45%,
+      rgba(90, 31, 0, 0.12) 72%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse 55% 40% at 50% 58%, rgba(244, 204, 0, 0.1), transparent 72%);
+  pointer-events: none;
+}
+
+.safaris-hero__container {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.safaris-hero__content {
+  max-width: 44rem;
+  padding: 3rem 0 3.5rem;
+}
+
+.safaris-hero__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  animation: safaris-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.safaris-hero__breadcrumb a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.safaris-hero__breadcrumb a:hover {
+  color: #fff;
+}
+
+.safaris-hero__breadcrumb-sep {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes safaris-hero-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.safaris-hero-text-item {
+  opacity: 0;
+  animation: safaris-hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.safaris-hero-text-item--1 {
+  animation-delay: 0.15s;
+}
+
+.safaris-hero-text-item--2 {
+  animation-delay: 0.3s;
+}
+
+.safaris-hero-text-item--3 {
+  animation-delay: 0.45s;
+}
+
+.safaris-hero-text-item--4 {
+  animation-delay: 0.6s;
+}
+
+.safaris-hero__eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.safaris-hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.safaris-hero h1 span {
+  display: block;
+  color: var(--color-secondary);
+}
+
+.safaris-hero__lead {
+  margin: 0 0 2rem;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 36rem;
+}
+
+.safaris-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@keyframes safaris-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.safaris-hero__stats {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  width: 100%;
+  background: var(--color-secondary);
+}
+
+.safaris-hero__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 1.1rem 0.75rem;
+  text-align: center;
+  background: rgba(26, 26, 26, 0.88);
+  backdrop-filter: blur(8px);
+  animation: safaris-stats-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.75s + var(--stat-delay, 0ms));
+}
+
+@keyframes safaris-stats-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.safaris-hero__stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-secondary);
+}
+
+.safaris-hero__stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ─── Buttons ─── */
+.safaris-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.safaris-btn--primary {
+  color: var(--color-accent);
+  background: var(--color-secondary);
+}
+
+.safaris-btn--primary:hover,
+.safaris-btn--primary:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 204, 0, 0.4);
+}
+
+.safaris-btn--outline {
+  color: #fff;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.safaris-btn--outline:hover,
+.safaris-btn--outline:focus-visible {
+  border-color: var(--color-secondary);
+  background: rgba(244, 204, 0, 0.12);
+}
+
+.safaris-btn--dark {
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.safaris-btn--dark:hover,
+.safaris-btn--dark:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(90, 31, 0, 0.3);
+}
+
+.safaris-btn--lg {
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* ─── Section shared ─── */
+.safaris-section {
+  padding: 5rem 0;
+}
+
+.safaris-section__header {
+  margin-bottom: 2.5rem;
+  max-width: 38rem;
+}
+
+.safaris-section__header--light {
+  max-width: 42rem;
+}
+
+.safaris-section__eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.safaris-section__eyebrow--light {
+  color: var(--color-secondary);
+}
+
+.safaris-section__header h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.5rem, 4vw, 2.15rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.safaris-section__header--light h2 {
+  color: #fff;
+}
+
+.safaris-section__intro {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+.safaris-section__intro--light {
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}
+
+/* ─── Overview ─── */
+.safaris-overview {
+  background: #fff;
+  border-bottom: 1px solid rgba(90, 31, 0, 0.06);
+}
+
+.safaris-overview__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.safaris-overview__text h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.safaris-overview__text > p {
+  margin: 0 0 1rem;
+  line-height: 1.7;
+  color: var(--color-accent);
+  opacity: 0.88;
+}
+
+.safaris-overview__text > p:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+.safaris-overview__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safaris-overview__detail {
+  padding: 1rem 1.15rem;
+  background: var(--color-background);
+  border-radius: 0.5rem;
+  border-left: 3px solid var(--color-secondary);
+}
+
+.safaris-overview__detail-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  opacity: 0.7;
+}
+
+.safaris-overview__detail-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.safaris-overview__image {
+  position: relative;
+  min-width: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(90, 31, 0, 0.12);
+}
+
+.safaris-overview__img {
+  display: block;
+  width: 100%;
+  min-height: 16rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safaris-overview__image:hover .safaris-overview__img {
+  transform: scale(1.04);
+}
+
+.safaris-overview__image-accent {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  width: calc(100% - 0.5rem);
+  height: calc(100% - 0.5rem);
+  border: 2px solid var(--color-secondary);
+  border-radius: 0.75rem;
+  z-index: -1;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ─── Safari types ─── */
+.safaris-types {
+  background: var(--color-background);
+}
+
+.safaris-types__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safaris-types__card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(90, 31, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(90, 31, 0, 0.06);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.safaris-types__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(90, 31, 0, 0.12);
+}
+
+.safaris-types__card-image {
+  position: relative;
+  height: 10.5rem;
+  overflow: hidden;
+}
+
+.safaris-types__card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.safaris-types__card:hover .safaris-types__card-image img {
+  transform: scale(1.06);
+}
+
+.safaris-types__card-body {
+  padding: 1.15rem 1.25rem 1.35rem;
+}
+
+.safaris-types__card-body h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.safaris-types__card-body p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+/* ─── Circuits ─── */
+.safaris-circuits {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.safaris-circuits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safaris-circuits__card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.safaris-circuits__card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.safaris-circuits__card-image {
+  position: relative;
+  height: 11rem;
+  overflow: hidden;
+}
+
+.safaris-circuits__card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  transition: transform 0.5s ease;
+}
+
+.safaris-circuits__card:hover .safaris-circuits__card-image img {
+  transform: scale(1.05);
+}
+
+.safaris-circuits__badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: var(--color-secondary);
+  border-radius: 999px;
+}
+
+.safaris-circuits__card-body {
+  padding: 1.15rem 1.25rem 1.35rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.safaris-circuits__card-body h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-secondary);
+}
+
+.safaris-circuits__card-body > p {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  flex: 1;
+}
+
+.safaris-circuits__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safaris-circuits__links a {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.safaris-circuits__links a:hover {
+  color: #fff;
+}
+
+/* ─── Durations ─── */
+.safaris-durations {
+  background: #fff;
+}
+
+.safaris-durations__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safaris-durations__card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(90, 31, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(90, 31, 0, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.safaris-durations__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(90, 31, 0, 0.12);
+}
+
+.safaris-durations__card-image {
+  position: relative;
+  height: 12rem;
+  overflow: hidden;
+}
+
+.safaris-durations__card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.safaris-durations__card:hover .safaris-durations__card-image img {
+  transform: scale(1.06);
+}
+
+.safaris-durations__duration {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+  background: var(--color-secondary);
+  border-radius: 999px;
+}
+
+.safaris-durations__card-body {
+  padding: 1.15rem 1.25rem 1.35rem;
+  background: var(--color-background);
+}
+
+.safaris-durations__card-body h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.safaris-durations__card-body p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+/* ─── Included ─── */
+.safaris-included {
+  background: var(--color-background);
+  border-top: 1px solid rgba(90, 31, 0, 0.06);
+}
+
+.safaris-included__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.safaris-included__copy h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.safaris-included__copy > p {
+  margin: 0 0 1.25rem;
+  line-height: 1.7;
+  color: var(--color-accent);
+  opacity: 0.88;
+}
+
+.safaris-included__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safaris-included__list li {
+  position: relative;
+  padding: 0.65rem 0 0.65rem 1.75rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-accent);
+  border-bottom: 1px solid rgba(90, 31, 0, 0.08);
+}
+
+.safaris-included__list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.safaris-included__panel {
+  padding: 1.75rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(90, 31, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(90, 31, 0, 0.08);
+}
+
+.safaris-included__panel-eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.safaris-included__steps {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: safari-step;
+}
+
+.safaris-included__steps li {
+  position: relative;
+  padding: 0 0 1.15rem 2.5rem;
+  counter-increment: safari-step;
+}
+
+.safaris-included__steps li:last-child {
+  padding-bottom: 0;
+}
+
+.safaris-included__steps li::before {
+  content: counter(safari-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  background: var(--color-secondary);
+  border-radius: 50%;
+}
+
+.safaris-included__steps strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+}
+
+.safaris-included__steps span {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+/* ─── Destinations ─── */
+.safaris-destinations {
+  background: #fff;
+}
+
+.safaris-destinations__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safaris-destinations__card {
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(90, 31, 0, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.safaris-destinations__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(90, 31, 0, 0.12);
+}
+
+.safaris-destinations__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.safaris-destinations__image {
+  position: relative;
+  height: 10rem;
+  overflow: hidden;
+}
+
+.safaris-destinations__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.safaris-destinations__card:hover .safaris-destinations__image img {
+  transform: scale(1.06);
+}
+
+.safaris-destinations__tag {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: var(--color-secondary);
+  border-radius: 999px;
+}
+
+.safaris-destinations__body {
+  padding: 1rem 1.15rem 1.25rem;
+  background: var(--color-background);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.safaris-destinations__body h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.safaris-destinations__body p {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-accent);
+  opacity: 0.85;
+  flex: 1;
+}
+
+.safaris-destinations__cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ─── CTA ─── */
+.safaris-cta {
+  padding: 5rem 0;
+  background:
+    linear-gradient(135deg, var(--color-primary) 0%, #3d1500 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.safaris-cta__inner {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.safaris-cta__inner h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  color: #fff;
+}
+
+.safaris-cta__inner p {
+  margin: 0 0 1.75rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 960px) {
+  .safaris-types__grid,
+  .safaris-circuits__grid,
+  .safaris-durations__grid,
+  .safaris-destinations__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .safaris-overview__grid,
+  .safaris-included__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .safaris-section {
+    padding: 3.5rem 0;
+  }
+
+  .safaris-hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .safaris-types__grid,
+  .safaris-circuits__grid,
+  .safaris-durations__grid,
+  .safaris-destinations__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .safaris-overview__details {
+    grid-template-columns: 1fr;
+  }
+
+  .safaris-hero__content {
+    padding: 2rem 0 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safaris-hero__slide,
+  .safaris-hero__slide-frame,
+  .safaris-types__card,
+  .safaris-circuits__card,
+  .safaris-durations__card,
+  .safaris-destinations__card {
+    animation: none;
+    transition: none;
+  }
+
+  .safaris-hero-text-item {
+    opacity: 1;
+    animation: none;
+  }
+}

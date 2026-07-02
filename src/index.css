@@ -1,0 +1,38 @@
+@import './styles/animations.css';
+
+:root {
+  /* Mori Tours brand palette */
+  --color-primary: #5a1f00; /* Safari Brown — primary brand */
+  --color-secondary: #f4cc00; /* Golden Yellow — secondary */
+  --color-accent: #1a1a1a; /* Dark Charcoal — accent / body text */
+  --color-background: #faf9f6; /* Warm White — page background */
+  --layout-max-width: 72rem;
+  --layout-gutter: 1.25rem;
+}
+
+/* Aligns with site-header__inner and site-footer__inner */
+.page-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--layout-gutter);
+  padding-right: var(--layout-gutter);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+  color: var(--color-accent);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}

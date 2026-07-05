@@ -6,8 +6,12 @@ import Home from './pages/home';
 import Serengeti from './pages/northern-circuits/serengeti';
 import Ngorongoro from './pages/northern-circuits/ngorongoro';
 import Mikumi from './pages/southern-circuits/mikumi';
+import Nyerere from './pages/southern-circuits/nyerere';
+import Ruaha from './pages/southern-circuits/ruaha';
+import Udzungwa from './pages/southern-circuits/udzungwa';
 import Tarangire from './pages/northern-circuits/tarangire';
 import Manyara from './pages/northern-circuits/manyara';
+import ArushaPark from './pages/northern-circuits/arusha-park';
 import Zanzibar from './pages/tanzania_island/zanzibar';
 import Mafia from './pages/tanzania_island/mafia';
 import Kilimanjaro from './pages/mountains/kilimanjaro';
@@ -36,10 +40,18 @@ function App() {
     page = <Ngorongoro />;
   } else if (hash === '#mikumi') {
     page = <Mikumi />;
+  } else if (hash === '#nyerere') {
+    page = <Nyerere />;
+  } else if (hash === '#ruaha') {
+    page = <Ruaha />;
+  } else if (hash === '#udzungwa') {
+    page = <Udzungwa />;
   } else if (hash === '#tarangire') {
     page = <Tarangire />;
   } else if (hash === '#manyara') {
     page = <Manyara />;
+  } else if (hash === '#arusha-park') {
+    page = <ArushaPark />;
   } else if (hash === '#zanzibar') {
     page = <Zanzibar />;
   } else if (hash === '#mafia') {

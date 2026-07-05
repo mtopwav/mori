@@ -301,7 +301,6 @@ function Mikumi() {
                 className="mikumi-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="mikumi-wildlife__icon-frame">
                   <span className="mikumi-wildlife__icon-ring" aria-hidden="true" />

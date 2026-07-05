@@ -294,7 +294,6 @@ function Mafia() {
                 className="mafia-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="mafia-wildlife__icon-frame">
                   <span className="mafia-wildlife__icon-ring" aria-hidden="true" />

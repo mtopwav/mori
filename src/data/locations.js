@@ -86,6 +86,15 @@ export const LOCATIONS = [
       'Accessible southern park on the highway to Dar es Salaam — strong wildlife year-round.',
   },
   {
+    id: 'udzungwa',
+    name: 'Udzungwa Mountains National Park',
+    regionId: 'southern',
+    coordinates: { lat: -7.85, lng: 36.85 },
+    tags: ['trekking', 'rainforest', 'primates'],
+    summary:
+      'Eastern Arc rainforest — hike to Sanje Falls and track endemic primates and birds.',
+  },
+  {
     id: 'mahale',
     name: 'Mahale Mountains National Park',
     regionId: 'western',

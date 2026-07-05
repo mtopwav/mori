@@ -672,13 +672,8 @@
   cursor: pointer;
 }
 
-.manyara-gallery__item.reveal {
-  opacity: 1;
-  transform: none;
-}
-
 .manyara-gallery__item.reveal--scale {
-  transform: scale(0.96);
+  transform: scale(var(--reveal-scale-from, 0.94));
 }
 
 .manyara-gallery__item.reveal--scale.reveal--visible {

@@ -388,7 +388,6 @@ function Meru() {
                 className="meru-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="meru-wildlife__icon-frame">
                   <span className="meru-wildlife__icon-ring" aria-hidden="true" />

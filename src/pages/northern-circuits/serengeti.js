@@ -3,7 +3,7 @@ import Reveal from '../../components/Reveal';
 import './serengeti.css';
 import { IMAGE_FALLBACK, SERENGETI_PAGE_IMAGES } from '../../data/destinationImages';
 
-import lionFace from '../../assets/images/lion-face.jpg';
+import serengetiSign from '../../assets/images/serengeti-sign.jpg';
 import elephantFace from '../../assets/images/elephant-face.jpg';
 import wildebeestFace from '../../assets/images/wildebeest-face.jpg';
 import rhinoFace from '../../assets/images/rhino-face.jpg';
@@ -40,10 +40,10 @@ const HERO_STATS = [
 
 const WILDLIFE = [
   {
-    animalFace: lionFace,
+    animalFace: serengetiSign,
     title: 'Big Cats',
     text: 'Home to one of Africa highest concentrations of lions, cheetahs, and leopards. Serengeti is predator country.',
-    facePosition: 'center 38%',
+    facePosition: 'center 45%',
   },
   {
     animalFace: elephantFace,
@@ -308,7 +308,6 @@ function Serengeti() {
                 className="serengeti-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="serengeti-wildlife__icon-frame">
                   <span className="serengeti-wildlife__icon-ring" aria-hidden="true" />

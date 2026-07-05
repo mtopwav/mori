@@ -18,6 +18,32 @@ import mikumiPlains from '../assets/images/mikumi-plains.jpg';
 import mikumiSavanna from '../assets/images/mikumi-savanna.jpg';
 import mikumiOverview from '../assets/images/mikumi-overview.jpg';
 import mikumiRoad from '../assets/images/mikumi-road.png';
+import nyerereHero1 from '../assets/images/nyerere-hero-1.jpg';
+import nyerereHero2 from '../assets/images/nyerere-hero-2.jpg';
+import nyerereHero3 from '../assets/images/nyerere-hero-3.jpg';
+import nyerereHero4 from '../assets/images/nyerere-hero-4.jpg';
+import nyerereOverview from '../assets/images/nyerere-overview.jpg';
+import nyerereWildlife from '../assets/images/nyerere-wildlife.jpg';
+import nyerereRiver from '../assets/images/nyerere-river.jpg';
+import nyerereWalking from '../assets/images/nyerere-walking.jpg';
+import ruahaHero1 from '../assets/images/ruaha-hero-1.jpg';
+import ruahaHero2 from '../assets/images/ruaha-hero-2.jpg';
+import ruahaHero3 from '../assets/images/ruaha-hero-3.jpg';
+import ruahaHero4 from '../assets/images/ruaha-hero-4.jpg';
+import ruahaOverview from '../assets/images/ruaha-overview.jpg';
+import ruahaWildlife from '../assets/images/ruaha-wildlife.jpg';
+import ruahaRiver from '../assets/images/ruaha-river.jpg';
+import ruahaBaobab from '../assets/images/ruaha-baobab.jpg';
+import ruahaSavanna from '../assets/images/ruaha-savanna.jpg';
+import udzungwaHero1 from '../assets/images/udzungwa-hero-1.jpg';
+import udzungwaHero2 from '../assets/images/udzungwa-hero-2.jpg';
+import udzungwaHero3 from '../assets/images/udzungwa-hero-3.jpg';
+import udzungwaHero4 from '../assets/images/udzungwa-hero-4.jpg';
+import udzungwaOverview from '../assets/images/udzungwa-overview.jpg';
+import udzungwaWildlife from '../assets/images/udzungwa-wildlife.jpg';
+import udzungwaWaterfall from '../assets/images/udzungwa-waterfall.jpg';
+import udzungwaForest from '../assets/images/udzungwa-forest.jpg';
+import udzungwaTrail from '../assets/images/udzungwa-trail.jpg';
 import tarangireHero from '../assets/images/tarangire-hero.jpg';
 import tarangireWildlife from '../assets/images/tarangire-wildlife.png';
 import tarangireRiver from '../assets/images/tarangire-river.jpg';
@@ -35,6 +61,15 @@ import manyaraLake from '../assets/images/manyara-lake.jpg';
 import manyaraForest from '../assets/images/manyara-forest.jpg';
 import manyaraEscarpment from '../assets/images/manyara-escarpment.jpg';
 import manyaraRiftValley from '../assets/images/manyara-rift-valley.jpg';
+import arushaParkHero1 from '../assets/images/arusha-park-hero-1.jpg';
+import arushaParkHero2 from '../assets/images/arusha-park-hero-2.jpg';
+import arushaParkHero3 from '../assets/images/arusha-park-hero-3.jpg';
+import arushaParkHero4 from '../assets/images/arusha-park-hero-4.jpg';
+import arushaParkOverview from '../assets/images/arusha-park-overview.jpg';
+import arushaParkWildlife from '../assets/images/arusha-park-wildlife.jpg';
+import arushaParkLake from '../assets/images/arusha-park-lake.jpg';
+import arushaParkForest from '../assets/images/arusha-park-forest.jpg';
+import arushaParkCrater from '../assets/images/arusha-park-crater.jpg';
 import zanzibarHero from '../assets/images/zanzibar-hero.jpg';
 import zanzibarBeach from '../assets/images/zanzibar-beach.jpg';
 import zanzibarCoast from '../assets/images/zanzibar-coast.jpg';
@@ -150,6 +185,102 @@ export const MIKUMI_PAGE_IMAGES = {
   road: mikumiRoad,
 };
 
+export const NYERERE_PAGE_IMAGES = {
+  hero: nyerereHero1,
+  overview: nyerereOverview,
+  wildlife: nyerereWildlife,
+  river: nyerereRiver,
+  walking: nyerereWalking,
+  savanna: nyerereHero3,
+};
+
+export const NYERERE_HERO_SLIDES = [
+  {
+    src: nyerereHero1,
+    label: 'Hippos on the Rufiji River',
+    position: 'center 45%',
+  },
+  {
+    src: nyerereHero2,
+    label: 'Wildlife on the savanna',
+    position: 'center 40%',
+  },
+  {
+    src: nyerereHero3,
+    label: 'Southern wilderness road',
+    position: 'center 38%',
+  },
+  {
+    src: nyerereHero4,
+    label: 'Wildebeest on the plains',
+    position: 'center 35%',
+  },
+];
+
+export const RUAHA_PAGE_IMAGES = {
+  hero: ruahaHero1,
+  overview: ruahaOverview,
+  wildlife: ruahaWildlife,
+  river: ruahaRiver,
+  baobab: ruahaBaobab,
+  savanna: ruahaSavanna,
+};
+
+export const RUAHA_HERO_SLIDES = [
+  {
+    src: ruahaHero1,
+    label: 'Elephants on the Ruaha savanna',
+    position: 'center 42%',
+  },
+  {
+    src: ruahaHero2,
+    label: 'Southern Tanzania elephant herds',
+    position: 'center 40%',
+  },
+  {
+    src: ruahaHero3,
+    label: 'Great Ruaha River waterhole',
+    position: 'center 45%',
+  },
+  {
+    src: ruahaHero4,
+    label: 'Lions of Ruaha',
+    position: 'center 38%',
+  },
+];
+
+export const UDZUNGWA_PAGE_IMAGES = {
+  hero: udzungwaHero1,
+  overview: udzungwaOverview,
+  wildlife: udzungwaWildlife,
+  waterfall: udzungwaWaterfall,
+  forest: udzungwaForest,
+  trail: udzungwaTrail,
+};
+
+export const UDZUNGWA_HERO_SLIDES = [
+  {
+    src: udzungwaHero1,
+    label: 'Eastern Arc rainforest canopy',
+    position: 'center 40%',
+  },
+  {
+    src: udzungwaHero2,
+    label: 'Waterfall in the forest',
+    position: 'center 45%',
+  },
+  {
+    src: udzungwaHero3,
+    label: 'Rainforest hiking trail',
+    position: 'center 42%',
+  },
+  {
+    src: udzungwaHero4,
+    label: 'Lush mountain forest',
+    position: 'center 38%',
+  },
+];
+
 export const TARANGIRE_PAGE_IMAGES = {
   hero: tarangireHero,
   overview: tarangireOverview,
@@ -194,6 +325,38 @@ export const MANYARA_HERO_SLIDES = [
     src: manyaraHeroSlide5,
     label: 'Scenic Rift Valley landscape',
     position: 'center 40%',
+  },
+];
+
+export const ARUSHA_PARK_PAGE_IMAGES = {
+  hero: arushaParkHero1,
+  overview: arushaParkOverview,
+  wildlife: arushaParkWildlife,
+  lake: arushaParkLake,
+  forest: arushaParkForest,
+  crater: arushaParkCrater,
+};
+
+export const ARUSHA_PARK_HERO_SLIDES = [
+  {
+    src: arushaParkHero1,
+    label: 'Mount Meru under clear blue sky',
+    position: 'center 40%',
+  },
+  {
+    src: arushaParkHero2,
+    label: 'Green forest on the Meru slopes',
+    position: 'center 35%',
+  },
+  {
+    src: arushaParkHero3,
+    label: 'Volcanic landscapes of Arusha National Park',
+    position: 'center 45%',
+  },
+  {
+    src: arushaParkHero4,
+    label: 'Giraffe on the park grasslands',
+    position: 'center 38%',
   },
 ];
 
@@ -356,8 +519,12 @@ export const DESTINATION_IMAGES = {
   kilimanjaro: kilimanjaroHeroSlide1,
   meru: meruHeroSlide1,
   mikumi: mikumiWildlife,
+  nyerere: nyerereWildlife,
+  ruaha: ruahaWildlife,
+  udzungwa: udzungwaWildlife,
   tarangire: tarangireWildlife,
   manyara: manyaraWildlife,
+  'arusha-park': arushaParkWildlife,
 };
 
 export const IMAGE_FALLBACK = heroElephants;

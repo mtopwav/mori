@@ -294,7 +294,6 @@ function Zanzibar() {
                 className="zanzibar-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="zanzibar-wildlife__icon-frame">
                   <span className="zanzibar-wildlife__icon-ring" aria-hidden="true" />

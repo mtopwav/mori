@@ -36,3 +36,9 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Decorative wildlife cards — no text caret or selection */
+[class*='-wildlife__card'] {
+  cursor: default;
+  user-select: none;
+}

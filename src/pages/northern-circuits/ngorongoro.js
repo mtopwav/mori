@@ -307,7 +307,6 @@ function Ngorongoro() {
                 className="ngorongoro-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="ngorongoro-wildlife__icon-frame">
                   <span className="ngorongoro-wildlife__icon-ring" aria-hidden="true" />

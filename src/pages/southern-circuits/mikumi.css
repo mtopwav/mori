@@ -623,13 +623,8 @@
   cursor: pointer;
 }
 
-.mikumi-gallery__item.reveal {
-  opacity: 1;
-  transform: none;
-}
-
 .mikumi-gallery__item.reveal--scale {
-  transform: scale(0.96);
+  transform: scale(var(--reveal-scale-from, 0.94));
 }
 
 .mikumi-gallery__item.reveal--scale.reveal--visible {

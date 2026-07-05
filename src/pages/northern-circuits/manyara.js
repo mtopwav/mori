@@ -250,7 +250,7 @@ function Manyara() {
             </h1>
             <p className="manyara-hero__lead">
               Tree-climbing lions, flamingo-filled waters, and a lush groundwater
-              forest tucked beneath the Rift Valley escarpment — compact, diverse,
+              forest tucked beneath the Rift Valley escarpment compact, diverse,
               and unforgettable.
             </p>
             <div className="manyara-hero__actions">
@@ -355,7 +355,6 @@ function Manyara() {
                 className="manyara-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="manyara-wildlife__icon-frame">
                   <span className="manyara-wildlife__icon-ring" aria-hidden="true" />

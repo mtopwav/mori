@@ -409,7 +409,6 @@ function Kilimanjaro() {
                 className="kilimanjaro-wildlife__card"
                 delay={index * 100}
                 variant="scale"
-                tabIndex={0}
               >
                 <div className="kilimanjaro-wildlife__icon-frame">
                   <span className="kilimanjaro-wildlife__icon-ring" aria-hidden="true" />

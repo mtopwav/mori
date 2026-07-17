@@ -49,7 +49,9 @@ function RuahaHeroSlideshow({ slides, fallback }) {
           }`}
         >
           <img
-            className="ruaha-hero__slide"
+            className={`ruaha-hero__slide${
+              index === activeIndex ? ' ruaha-hero__slide--playing' : ''
+            }`}
             src={slide.src}
             alt=""
             loading={index === 0 ? 'eager' : 'lazy'}
@@ -102,19 +104,19 @@ const WILDLIFE = [
   {
     animalFace: lionFace,
     title: 'Ruaha Lions',
-    text: 'Ruaha supports one of Africa\'s most significant lion populations — large prides hunt along riverbanks and open miombo glades.',
+    text: 'Ruaha supports one of Africa\'s most significant lion populations large prides hunt along riverbanks and open miombo glades.',
     facePosition: 'center 38%',
   },
   {
     animalFace: elephantFace,
     title: 'Elephant Superherds',
-    text: 'Thousands of elephants traverse baobab-studded savanna and dry riverbeds — among the greatest herds in East Africa.',
+    text: 'Thousands of elephants traverse baobab-studded savanna and dry riverbeds among the greatest herds in East Africa.',
     facePosition: 'center 42%',
   },
   {
     animalFace: wilddogFace,
     title: 'African Wild Dogs',
-    text: 'Painted wolf packs roam remote woodland tracks — Ruaha remains a stronghold for this endangered predator.',
+    text: 'Painted wolf packs roam remote woodland tracks Ruaha remains a stronghold for this endangered predator.',
     facePosition: 'center 36%',
   },
   {
@@ -126,13 +128,13 @@ const WILDLIFE = [
   {
     animalFace: giraffeSavanna,
     title: 'Cheetahs & Leopards',
-    text: 'Cheetahs hunt open plains while leopards stalk riverine thickets — predator diversity rivals anywhere in Tanzania.',
+    text: 'Cheetahs hunt open plains while leopards stalk riverine thickets predator diversity rivals anywhere in Tanzania.',
     facePosition: 'center 30%',
   },
   {
     animalFace: eagleFace,
     title: 'Miombo Birdlife',
-    text: 'Over 570 bird species — from fish eagles on the Great Ruaha to endemic miombo specialists in the woodland canopy.',
+    text: 'Over 570 bird species from fish eagles on the Great Ruaha to endemic miombo specialists in the woodland canopy.',
     facePosition: 'center 28%',
   },
 ];
@@ -148,13 +150,13 @@ const SEASONS = [
     badge: 'green',
     title: 'Green Season',
     months: 'November – March',
-    text: 'Lush miombo woodland, calving antelope, and peak bird activity — fewer camps and exceptional photographic light.',
+    text: 'Lush miombo woodland, calving antelope, and peak bird activity fewer camps and exceptional photographic light.',
   },
   {
     badge: 'shoulder',
     title: 'Shoulder Season',
     months: 'April – May',
-    text: 'Long rains green the landscape. Some tracks become challenging — plan routes carefully with your guide or operator.',
+    text: 'Long rains green the landscape. Some tracks become challenging plan routes carefully with your guide or operator.',
   },
 ];
 
@@ -167,7 +169,7 @@ const EXPERIENCES = [
   {
     image: RUAHA_IMAGES.baobab,
     title: 'Baobab & Miombo Safari',
-    text: 'Wind through ancient baobab groves and vast miombo woodland — landscapes that define Ruaha\'s rugged, untamed character.',
+    text: 'Wind through ancient baobab groves and vast miombo woodland landscapes that define Ruaha\'s rugged, untamed character.',
   },
   {
     image: RUAHA_IMAGES.savanna,
@@ -177,17 +179,52 @@ const EXPERIENCES = [
 ];
 
 const GALLERY_IMAGES = [
-  { src: RUAHA_IMAGES.hero, caption: 'Ruaha Savanna' },
-  { src: RUAHA_IMAGES.wildlife, caption: 'Elephant Herds' },
-  { src: RUAHA_IMAGES.river, caption: 'Great Ruaha River' },
-  { src: RUAHA_IMAGES.baobab, caption: 'Baobab Woodland' },
-  { src: RUAHA_IMAGES.overview, caption: 'Southern Wilderness' },
-  { src: RUAHA_IMAGES.savanna, caption: 'Miombo Plains' },
+  { src: RUAHA_IMAGES.galleryLioness, caption: 'Lioness on the Floodplain' },
+  { src: RUAHA_IMAGES.galleryElephants, caption: 'Elephants at the Baobab' },
+  { src: RUAHA_IMAGES.galleryGiraffe, caption: 'Giraffe Crossing the Track' },
+  { src: RUAHA_IMAGES.galleryLeopard, caption: 'Leopard & Cub at Rest' },
+  { src: RUAHA_IMAGES.galleryHippos, caption: 'Hippos in the Waterhole' },
+  { src: RUAHA_IMAGES.galleryWildDog, caption: 'African Wild Dog' },
+];
+
+const SAFARI_PACKAGES = [
+  {
+    image: RUAHA_IMAGES.packageLodge,
+    title: 'Ruaha Fly-In Escape',
+    duration: '3–4 days',
+    tag: 'Short safari',
+    text: 'Fly into a remote camp for quiet game drives through baobab savanna and miombo big cats and elephants without the northern crowds.',
+    highlights: ['Airstrip transfers', 'Daily game drives', 'Wilderness camp'],
+  },
+  {
+    image: RUAHA_IMAGES.packageCrocodile,
+    title: 'Great Ruaha River Safari',
+    duration: '4–5 days',
+    tag: 'River focus',
+    text: 'Base near the Great Ruaha for dry-season wildlife at the sand rivers elephants, hippos, and predators sharing the riverbed.',
+    highlights: ['Sand-river drives', 'Predator viewing', 'Riverside lodges'],
+  },
+  {
+    image: RUAHA_IMAGES.packageJeeps,
+    title: 'Walking & Baobab Adventure',
+    duration: '5–6 days',
+    tag: 'Active safari',
+    text: 'Mix vehicle drives with guided walks among ancient baobabs an intimate way to experience Ruaha\'s rugged character on foot.',
+    highlights: ['Guided walking', 'Baobab landscapes', 'Armed ranger'],
+  },
+  {
+    image: RUAHA_IMAGES.packageHiking,
+    title: 'Southern Circuit Deep South',
+    duration: '8–12 days',
+    tag: 'Most popular',
+    text: 'Combine Ruaha with Nyerere or Mikumi for Tanzania\'s wildest multi-park journey fly-ins, walking, and remote southern lodges.',
+    highlights: ['Multi-park fly-ins', 'Lions & wild dogs', 'Private guiding'],
+  },
 ];
 
 const GETTING_THERE_ROUTES = [
-  'Fly from Dar es Salaam to Msembe or Jongomero airstrips — the most practical way to reach Ruaha',
-  'Drive from Iringa (~130 km) on a scenic but rough road — allow a full day from Dar via Mikumi if travelling overland',
+  'Fly from Dar es Salaam to Msembe or Jongomero airstrips the most practical way to reach Ruaha',
+  'Drive from Iringa (~130 km) on a scenic but rough road allow a full day from Dar via Mikumi if travelling overland',
   'Combine with Mikumi National Park en route from Dar, or link with Nyerere and Udzungwa for a full Southern Circuit',
   'Allow at least 3–4 nights — Ruaha\'s scale and wildlife density reward unhurried game drives and walking safaris',
 ];
@@ -253,7 +290,7 @@ function Ruaha() {
               <span>National Park</span>
             </h1>
             <p className="ruaha-hero__lead">
-              Tanzania&apos;s wild heart — vast miombo woodlands, baobab horizons,
+              Tanzania&apos;s wild heart vast miombo woodlands, baobab horizons,
               and predator-rich savanna where elephant superherds and lion prides
               rule a park twice the size of many countries.
             </p>
@@ -293,7 +330,7 @@ function Ruaha() {
               <h2 id="overview-heading">Where the wild still runs free</h2>
               <p>
                 Ruaha National Park covers 20,226 km² of rugged central-southern
-                Tanzania — one of the largest protected areas in East Africa and
+                Tanzania one of the largest protected areas in East Africa and
                 among the least visited of the country&apos;s great parks. Named
                 after the Great Ruaha River that bisects its eastern boundary,
                 it is a landscape of baobab giants, golden grassland, and endless
@@ -303,7 +340,7 @@ function Ruaha() {
                 What draws safari connoisseurs is the density and diversity of
                 wildlife in near-total solitude. Ruaha holds roughly 10% of
                 Africa&apos;s remaining lions, enormous elephant herds, strong
-                wild dog packs, and rare antelope like sable and roan — all
+                wild dog packs, and rare antelope like sable and roan all
                 without the convoy traffic of the Northern Circuit.
               </p>
               <ul className="ruaha-overview__details">
@@ -338,6 +375,51 @@ function Ruaha() {
       </section>
 
       <section
+        id="ruaha-packages"
+        className="ruaha-section ruaha-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="ruaha-section__header">
+            <p className="ruaha-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Ruaha safari packages</h2>
+            <p className="ruaha-section__intro">
+              From a short fly-in escape to a full Southern Circuit journey
+              each package is tailored to your dates, camp style, and pace.
+            </p>
+          </Reveal>
+          <ul className="ruaha-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="ruaha-packages__card"
+                delay={index * 100}
+              >
+                <div className="ruaha-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="ruaha-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="ruaha-packages__card-body">
+                  <span className="ruaha-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="ruaha-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="ruaha-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
         id="ruaha-wildlife"
         className="ruaha-section ruaha-wildlife"
         aria-labelledby="wildlife-heading"
@@ -347,7 +429,7 @@ function Ruaha() {
             <p className="ruaha-section__eyebrow">Iconic wildlife</p>
             <h2 id="wildlife-heading">Predators, elephants &amp; rare antelope</h2>
             <p className="ruaha-section__intro">
-              From lion prides on the sand rivers to sable in the miombo —
+              From lion prides on the sand rivers to sable in the miombo
               Ruaha delivers big-game drama in one of Africa&apos;s most remote settings.
             </p>
           </Reveal>
@@ -387,7 +469,7 @@ function Ruaha() {
             <p className="ruaha-section__eyebrow">Photo gallery</p>
             <h2 id="gallery-heading">Scenes from Ruaha</h2>
             <p className="ruaha-section__intro">
-              From baobab sunsets to riverbank elephant parades — the landscapes
+              From baobab sunsets to riverbank elephant parades the landscapes
               and wildlife of Tanzania&apos;s greatest wilderness park.
             </p>
           </Reveal>
@@ -431,7 +513,7 @@ function Ruaha() {
             <p className="ruaha-section__eyebrow">Plan your timing</p>
             <h2 id="seasons-heading">Best time to visit Ruaha</h2>
             <p className="ruaha-section__intro">
-              The dry season draws wildlife to the Great Ruaha — but each season
+              The dry season draws wildlife to the Great Ruaha but each season
               reveals a different side of this vast park.
             </p>
           </Reveal>
@@ -471,7 +553,7 @@ function Ruaha() {
             <p className="ruaha-section__eyebrow">Safari experiences</p>
             <h2 id="experiences-heading">Ways to explore Ruaha</h2>
             <p className="ruaha-section__intro">
-              River drives, baobab trails, and walking safaris — Ruaha rewards
+              River drives, baobab trails, and walking safaris Ruaha rewards
               travellers who seek depth over crowds.
             </p>
           </Reveal>
@@ -538,7 +620,7 @@ function Ruaha() {
                 Ready for Tanzania&apos;s wildest park?
               </h2>
               <p>
-                Tell us your travel dates — we&apos;ll design a tailor-made Ruaha
+                Tell us your travel dates we&apos;ll design a tailor-made Ruaha
                 safari with river drives, walking safaris, and Southern Circuit
                 connections.
               </p>

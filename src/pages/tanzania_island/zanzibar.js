@@ -1,9 +1,73 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
 import './zanzibar.css';
-import { IMAGE_FALLBACK, ZANZIBAR_PAGE_IMAGES } from '../../data/destinationImages';
+import {
+  IMAGE_FALLBACK,
+  ZANZIBAR_HERO_SLIDES,
+  ZANZIBAR_PAGE_IMAGES,
+} from '../../data/destinationImages';
 
 const ZANZIBAR_IMAGES = ZANZIBAR_PAGE_IMAGES;
+const HERO_SLIDE_INTERVAL_MS = 5500;
+
+function ZanzibarHeroSlideshow({ slides, fallback }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || slides.length <= 1) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, HERO_SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const handleError = (event) => {
+    if (fallback && event.currentTarget.src !== fallback) {
+      event.currentTarget.src = fallback;
+    }
+  };
+
+  return (
+    <div className="zanzibar-hero__slideshow">
+      {slides.map((slide, index) => (
+        <div
+          key={slide.label}
+          className={`zanzibar-hero__slide-frame${
+            index === activeIndex ? ' zanzibar-hero__slide-frame--active' : ''
+          }`}
+        >
+          <img
+            className={`zanzibar-hero__slide${
+              index === activeIndex ? ' zanzibar-hero__slide--playing' : ''
+            }`}
+            src={slide.src}
+            alt=""
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            style={{ objectPosition: slide.position }}
+            onError={handleError}
+          />
+        </div>
+      ))}
+      <div className="zanzibar-hero__indicators" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <span
+            key={slide.label}
+            className={`zanzibar-hero__dot${
+              index === activeIndex ? ' zanzibar-hero__dot--active' : ''
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function SafeImage({ src, alt, className, loading = 'lazy' }) {
   const [imgSrc, setImgSrc] = useState(src);
@@ -31,39 +95,39 @@ const HERO_STATS = [
 
 const HIGHLIGHTS = [
   {
-    iconImage: ZANZIBAR_IMAGES.stonetown,
+    iconImage: ZANZIBAR_IMAGES.highlightStonetown,
     title: 'Stone Town',
-    text: 'Wander labyrinthine alleys, carved doorways, and the House of Wonders — a living UNESCO World Heritage city.',
+    text: 'Wander labyrinthine alleys, carved doorways, and the House of Wonders a living UNESCO World Heritage city.',
     facePosition: 'center 40%',
   },
   {
-    iconImage: ZANZIBAR_IMAGES.spices,
+    iconImage: ZANZIBAR_IMAGES.highlightSpices,
     title: 'Spice Tours',
-    text: 'Walk fragrant clove, vanilla, and cinnamon farms — Zanzibar earned its name as the Spice Islands of the Indian Ocean.',
+    text: 'Walk fragrant clove, vanilla, and cinnamon farms Zanzibar earned its name as the Spice Islands of the Indian Ocean.',
     facePosition: 'center 45%',
   },
   {
-    iconImage: ZANZIBAR_IMAGES.beach,
+    iconImage: ZANZIBAR_IMAGES.highlightBeach,
     title: 'Pristine Beaches',
-    text: 'Powder-white sands at Nungwi, Kendwa, and Paje — turquoise water, palm shade, and unhurried island time.',
+    text: 'Powder-white sands at Nungwi, Kendwa, and Paje turquoise water, palm shade, and unhurried island time.',
     facePosition: 'center 35%',
   },
   {
-    iconImage: ZANZIBAR_IMAGES.coast,
+    iconImage: ZANZIBAR_IMAGES.highlightReef,
     title: 'Reefs & Snorkeling',
-    text: 'Mnemba Atoll and coral gardens teem with tropical fish — clear warm water ideal for snorkeling and diving.',
+    text: 'Mnemba Atoll and coral gardens teem with tropical fish clear warm water ideal for snorkeling and diving.',
     facePosition: 'center 38%',
   },
   {
-    iconImage: ZANZIBAR_IMAGES.forest,
+    iconImage: ZANZIBAR_IMAGES.highlightForest,
     title: 'Jozani Forest',
-    text: 'Home to rare red colobus monkeys and mangrove boardwalks — Zanzibar\'s only national park on the main island.',
+    text: 'Home to rare red colobus monkeys and mangrove boardwalks Zanzibar\'s only national park on the main island.',
     facePosition: 'center 30%',
   },
   {
-    iconImage: ZANZIBAR_IMAGES.dhow,
+    iconImage: ZANZIBAR_IMAGES.highlightDhow,
     title: 'Dhow Sunsets',
-    text: 'Sail a traditional wooden dhow at golden hour — the classic Zanzibar finale after a day on the water.',
+    text: 'Sail a traditional wooden dhow at golden hour the classic Zanzibar finale after a day on the water.',
     facePosition: 'center 42%',
   },
 ];
@@ -73,7 +137,7 @@ const SEASONS = [
     badge: 'peak',
     title: 'Dry Season',
     months: 'June – October',
-    text: 'Sunny skies, calm seas, and the kaskazi wind — peak beach weather and ideal conditions for diving and dhow trips.',
+    text: 'Sunny skies, calm seas, and the kaskazi wind peak beach weather and ideal conditions for diving and dhow trips.',
   },
   {
     badge: 'green',
@@ -85,41 +149,76 @@ const SEASONS = [
     badge: 'shoulder',
     title: 'Long Rains',
     months: 'March – May',
-    text: 'Heavier rains but still warm. Lower lodge rates and dramatic skies — mornings are often clear and bright.',
+    text: 'Heavier rains but still warm. Lower lodge rates and dramatic skies mornings are often clear and bright.',
   },
 ];
 
 const EXPERIENCES = [
   {
-    image: ZANZIBAR_IMAGES.stonetown,
+    image: ZANZIBAR_IMAGES.experienceStonetown,
     title: 'Stone Town Heritage Walk',
     text: 'Explore Forodhani Gardens, the Old Fort, and Swahili architecture with a local guide who brings centuries of trade history to life.',
   },
   {
-    image: ZANZIBAR_IMAGES.spices,
+    image: ZANZIBAR_IMAGES.experienceSpices,
     title: 'Spice Farm Experience',
-    text: 'Touch, smell, and taste cloves, nutmeg, and cardamom on a working farm — then enjoy a traditional Swahili lunch.',
+    text: 'Touch, smell, and taste cloves, nutmeg, and cardamom on a working farm then enjoy a traditional Swahili lunch.',
   },
   {
     image: ZANZIBAR_IMAGES.beach,
     title: 'Beach & Reef Days',
-    text: 'Split your stay between north-coast resorts and east-coast kite beaches — with snorkeling trips to Mnemba or Sandbank.',
+    text: 'Split your stay between north-coast resorts and east-coast kite beaches with snorkeling trips to Mnemba or Sandbank.',
   },
 ];
 
 const GALLERY_IMAGES = [
   { src: ZANZIBAR_IMAGES.hero, caption: 'Zanzibar Coastline' },
   { src: ZANZIBAR_IMAGES.beach, caption: 'White-Sand Beach' },
-  { src: ZANZIBAR_IMAGES.stonetown, caption: 'Stone Town' },
-  { src: ZANZIBAR_IMAGES.spices, caption: 'Spice Island' },
+  { src: ZANZIBAR_IMAGES.galleryStonetown, caption: 'Stone Town' },
+  { src: ZANZIBAR_IMAGES.gallerySpices, caption: 'Spice Island' },
   { src: ZANZIBAR_IMAGES.coast, caption: 'Turquoise Waters' },
-  { src: ZANZIBAR_IMAGES.dhow, caption: 'Dhow at Sunset' },
+  { src: ZANZIBAR_IMAGES.galleryDhow, caption: 'Dhow at Sunset' },
+];
+
+const SAFARI_PACKAGES = [
+  {
+    image: ZANZIBAR_IMAGES.packageStonetown,
+    title: 'Stone Town Culture Escape',
+    duration: '2–3 days',
+    tag: 'City break',
+    text: 'Stay in a Stone Town boutique hotel heritage walks, Forodhani night market, and a spice farm visit at an easy island pace.',
+    highlights: ['Stone Town hotel', 'Guided heritage walk', 'Spice farm tour'],
+  },
+  {
+    image: ZANZIBAR_IMAGES.beach,
+    title: 'Beach Retreat',
+    duration: '4–5 days',
+    tag: 'Beach focus',
+    text: 'Unwind on Nungwi, Kendwa, or Paje powder sand, reef snorkeling, and sunsets with nothing on the agenda but the ocean.',
+    highlights: ['Beach lodge', 'Snorkeling trip', 'Leisure days'],
+  },
+  {
+    image: ZANZIBAR_IMAGES.packageCombo,
+    title: 'Stone Town & Beach Combo',
+    duration: '5–6 days',
+    tag: 'Classic combo',
+    text: 'Split your stay between historic Stone Town and a north or east-coast beach culture by day, turquoise water by night.',
+    highlights: ['City + beach', 'Dhow sunset sail', 'Flexible lodges'],
+  },
+  {
+    image: ZANZIBAR_IMAGES.coast,
+    title: 'Safari & Sea Finale',
+    duration: '8–12 days',
+    tag: 'Most popular',
+    text: 'Pair a mainland safari with Zanzibar beach days the classic Tanzania journey from wildlife to Indian Ocean shores.',
+    highlights: ['Safari + island', 'Private transfers', 'Tailored lodges'],
+  },
 ];
 
 const GETTING_THERE_ROUTES = [
-  'Fly from Dar es Salaam to Abeid Amani Karume International Airport (ZNZ) — approx. 20 minutes',
-  'Take the fast ferry from Dar es Salaam to Stone Town — approx. 2 hours across the Zanzibar Channel',
-  'Combine with a mainland safari — fly Kilimanjaro (JRO) to Zanzibar after your Northern Circuit trek',
+  'Fly from Dar es Salaam to Abeid Amani Karume International Airport (ZNZ) approx. 20 minutes',
+  'Take the fast ferry from Dar es Salaam to Stone Town approx. 2 hours across the Zanzibar Channel',
+  'Combine with a mainland safari fly Kilimanjaro (JRO) to Zanzibar after your Northern Circuit trek',
   'Most itineraries split time between Stone Town culture and north or east-coast beach lodges',
 ];
 
@@ -166,13 +265,7 @@ function Zanzibar() {
     <div className="zanzibar">
       <section className="zanzibar-hero" aria-labelledby="zanzibar-hero-heading">
         <div className="zanzibar-hero__media" aria-hidden="true">
-          <img
-            className="zanzibar-hero__img"
-            src={ZANZIBAR_IMAGES.hero}
-            alt="Turquoise waters and white sand beach on Zanzibar island"
-            loading="eager"
-            decoding="async"
-          />
+          <ZanzibarHeroSlideshow slides={ZANZIBAR_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
           <div className="zanzibar-hero__overlay" />
         </div>
         <div className="page-container zanzibar-hero__container">
@@ -191,7 +284,7 @@ function Zanzibar() {
             </h1>
             <p className="zanzibar-hero__lead">
               Historic Stone Town, spice-scented farms, and Indian Ocean
-              beaches — the perfect finale after your mainland safari.
+              beaches the perfect finale after your mainland safari.
             </p>
             <div className="zanzibar-hero__actions">
               <a className="zanzibar-btn zanzibar-btn--primary" href="#contact">
@@ -228,8 +321,8 @@ function Zanzibar() {
               <p className="zanzibar-section__eyebrow">About the island</p>
               <h2 id="overview-heading">Where history meets the sea</h2>
               <p>
-                Zanzibar is an archipelago off Tanzania&apos;s coast — Unguja
-                (often called Zanzibar Island) and Pemba — shaped by centuries
+                Zanzibar is an archipelago off Tanzania&apos;s coast Unguja
+                (often called Zanzibar Island) and Pemba shaped by centuries
                 of Arab, Persian, Indian, and African trade. Stone Town&apos;s
                 winding streets and carved doors tell stories of sultans, spices,
                 and explorers.
@@ -237,7 +330,7 @@ function Zanzibar() {
               <p>
                 Beyond the city, palm-fringed beaches, coral reefs, and spice
                 plantations offer a slower rhythm. Most travellers pair a few
-                nights in Stone Town with beach time on the north or east coast —
+                nights in Stone Town with beach time on the north or east coast
                 the classic safari-and-sea combination that makes Tanzania
                 unforgettable.
               </p>
@@ -264,11 +357,56 @@ function Zanzibar() {
               <SafeImage
                 className="zanzibar-overview__img"
                 src={ZANZIBAR_IMAGES.overview}
-                alt="Palm-lined beach and turquoise water on Zanzibar"
+                alt="Seaside view with palm trees and buildings in Zanzibar"
               />
               <span className="zanzibar-overview__image-accent" aria-hidden="true" />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="zanzibar-packages"
+        className="zanzibar-section zanzibar-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="zanzibar-section__header">
+            <p className="zanzibar-section__eyebrow">Island packages</p>
+            <h2 id="packages-heading">Zanzibar packages</h2>
+            <p className="zanzibar-section__intro">
+              From a Stone Town city break to a full safari-and-sea journey
+              each package is tailored to your dates, lodge style, and pace.
+            </p>
+          </Reveal>
+          <ul className="zanzibar-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="zanzibar-packages__card"
+                delay={index * 100}
+              >
+                <div className="zanzibar-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="zanzibar-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="zanzibar-packages__card-body">
+                  <span className="zanzibar-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="zanzibar-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="zanzibar-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -282,7 +420,7 @@ function Zanzibar() {
             <p className="zanzibar-section__eyebrow">Island highlights</p>
             <h2 id="highlights-heading">Discover Zanzibar</h2>
             <p className="zanzibar-section__intro">
-              From Swahili heritage to reef-fringed shores — six experiences
+              From Swahili heritage to reef-fringed shores six experiences
               that define the Spice Islands.
             </p>
           </Reveal>
@@ -322,7 +460,7 @@ function Zanzibar() {
             <p className="zanzibar-section__eyebrow">Photo gallery</p>
             <h2 id="gallery-heading">Scenes from Zanzibar</h2>
             <p className="zanzibar-section__intro">
-              From Stone Town alleys to Indian Ocean horizons — the island
+              From Stone Town alleys to Indian Ocean horizons the island
               in every light.
             </p>
           </Reveal>
@@ -366,7 +504,7 @@ function Zanzibar() {
             <p className="zanzibar-section__eyebrow">Plan your timing</p>
             <h2 id="seasons-heading">Best time to visit Zanzibar</h2>
             <p className="zanzibar-section__intro">
-              Warm water year-round — choose your season for sun-soaked beaches,
+              Warm water year-round choose your season for sun-soaked beaches,
               spice-farm greenery, or quieter shores.
             </p>
           </Reveal>
@@ -406,7 +544,7 @@ function Zanzibar() {
             <p className="zanzibar-section__eyebrow">Island experiences</p>
             <h2 id="experiences-heading">Ways to explore Zanzibar</h2>
             <p className="zanzibar-section__intro">
-              From heritage walks to reef days — weave culture, spice, and
+              From heritage walks to reef days weave culture, spice, and
               beach time into your perfect island itinerary.
             </p>
           </Reveal>
@@ -472,7 +610,7 @@ function Zanzibar() {
                 Ready for spice, sea, and Stone Town?
               </h2>
               <p>
-                Tell us your travel dates — we&apos;ll design a tailor-made
+                Tell us your travel dates we&apos;ll design a tailor-made
                 Zanzibar escape with heritage walks, spice tours, and
                 hand-picked beach lodges.
               </p>

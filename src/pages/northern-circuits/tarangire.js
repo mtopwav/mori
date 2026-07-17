@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
 import './tarangire.css';
-import { IMAGE_FALLBACK, TARANGIRE_PAGE_IMAGES } from '../../data/destinationImages';
+import {
+  IMAGE_FALLBACK,
+  TARANGIRE_HERO_SLIDES,
+  TARANGIRE_PAGE_IMAGES,
+} from '../../data/destinationImages';
 
 import elephantFace from '../../assets/images/elephant-face.jpg';
 import lionFace from '../../assets/images/lion-face.jpg';
@@ -11,6 +15,66 @@ import wilddogFace from '../../assets/images/wilddog-face.jpg';
 import eagleFace from '../../assets/images/eagle-face.jpg';
 
 const TARANGIRE_IMAGES = TARANGIRE_PAGE_IMAGES;
+const HERO_SLIDE_INTERVAL_MS = 5500;
+
+function TarangireHeroSlideshow({ slides, fallback }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || slides.length <= 1) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, HERO_SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const handleError = (event) => {
+    if (fallback && event.currentTarget.src !== fallback) {
+      event.currentTarget.src = fallback;
+    }
+  };
+
+  return (
+    <div className="tarangire-hero__slideshow">
+      {slides.map((slide, index) => (
+        <div
+          key={slide.label}
+          className={`tarangire-hero__slide-frame${
+            index === activeIndex ? ' tarangire-hero__slide-frame--active' : ''
+          }`}
+        >
+          <img
+            className={`tarangire-hero__slide${
+              index === activeIndex ? ' tarangire-hero__slide--playing' : ''
+            }`}
+            src={slide.src}
+            alt=""
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            style={{ objectPosition: slide.position }}
+            onError={handleError}
+          />
+        </div>
+      ))}
+      <div className="tarangire-hero__indicators" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <span
+            key={slide.label}
+            className={`tarangire-hero__dot${
+              index === activeIndex ? ' tarangire-hero__dot--active' : ''
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function SafeImage({ src, alt, className, loading = 'lazy' }) {
   const [imgSrc, setImgSrc] = useState(src);
@@ -40,19 +104,19 @@ const WILDLIFE = [
   {
     animalFace: elephantFace,
     title: 'Elephant Herds',
-    text: 'Tarangire holds one of Tanzania\'s greatest elephant concentrations — massive herds gather along the river in the dry season.',
+    text: 'Tarangire holds one of Tanzania\'s greatest elephant concentrations  massive herds gather along the river in the dry season.',
     facePosition: 'center 42%',
   },
   {
     animalFace: lionFace,
     title: 'Lions & Leopards',
-    text: 'Predators stalk the riverine woodlands and open plains — lions are commonly seen, with leopards in acacia thickets.',
+    text: 'Predators stalk the riverine woodlands and open plains lions are commonly seen, with leopards in acacia thickets.',
     facePosition: 'center 38%',
   },
   {
     animalFace: wildebeestFace,
     title: 'Buffalo & Zebras',
-    text: 'Large buffalo herds and zebra columns move between grasslands and water — classic East African savanna drama.',
+    text: 'Large buffalo herds and zebra columns move between grasslands and water  classic East African savanna drama.',
     facePosition: 'center 35%',
   },
   {
@@ -64,13 +128,13 @@ const WILDLIFE = [
   {
     animalFace: wilddogFace,
     title: 'Pythons & Wild Dogs',
-    text: 'Giant pythons drape from acacia branches while endangered wild dogs hunt the open bush — rare but unforgettable sightings.',
+    text: 'Giant pythons drape from acacia branches while endangered wild dogs hunt the open bush rare but unforgettable sightings.',
     facePosition: 'center 36%',
   },
   {
     animalFace: eagleFace,
     title: 'Birdlife',
-    text: 'Over 550 species including hornbills, lovebirds, ostriches, and raptors — a birder\'s paradise year-round.',
+    text: 'Over 550 species including hornbills, lovebirds, ostriches, and raptors  a birder\'s paradise year-round.',
     facePosition: 'center 28%',
   },
 ];
@@ -80,13 +144,13 @@ const SEASONS = [
     badge: 'peak',
     title: 'Dry Season',
     months: 'June – October',
-    text: 'Wildlife crowds the Tarangire River as water sources elsewhere dry up — peak elephant viewing and predator action.',
+    text: 'Wildlife crowds the Tarangire River as water sources elsewhere dry up  peak elephant viewing and predator action.',
   },
   {
     badge: 'green',
     title: 'Green Season',
     months: 'November – March',
-    text: 'Lush landscapes, calving season, and excellent birding — fewer vehicles and dramatic baobab silhouettes at sunset.',
+    text: 'Lush landscapes, calving season, and excellent birding fewer vehicles and dramatic baobab silhouettes at sunset.',
   },
   {
     badge: 'shoulder',
@@ -100,12 +164,12 @@ const EXPERIENCES = [
   {
     image: TARANGIRE_IMAGES.river,
     title: 'Tarangire River Drive',
-    text: 'Follow the park\'s lifeline where elephants, giraffes, and antelope gather — the defining dry-season safari experience.',
+    text: 'Follow the park\'s lifeline where elephants, giraffes, and antelope gather the defining dry-season safari experience.',
   },
   {
     image: TARANGIRE_IMAGES.baobabs,
     title: 'Baobab Woodlands',
-    text: 'Wind through ancient baobab groves and golden savanna — landscapes unlike anywhere else on the Northern Circuit.',
+    text: 'Wind through ancient baobab groves and golden savanna  landscapes unlike anywhere else on the Northern Circuit.',
   },
   {
     image: TARANGIRE_IMAGES.savanna,
@@ -123,11 +187,46 @@ const GALLERY_IMAGES = [
   { src: TARANGIRE_IMAGES.savanna, caption: 'Golden Savanna' },
 ];
 
+const SAFARI_PACKAGES = [
+  {
+    image: TARANGIRE_IMAGES.river,
+    title: 'Tarangire Day Safari',
+    duration: '1 day',
+    tag: 'Day trip',
+    text: 'A full day from Arusha along the Tarangire River elephants, baobabs, and classic dry-season game viewing.',
+    highlights: ['Arusha pickup', 'Full-day game drive', 'Picnic lunch'],
+  },
+  {
+    image: TARANGIRE_IMAGES.baobabs,
+    title: 'Tarangire Overnight Escape',
+    duration: '2–3 days',
+    tag: 'Short safari',
+    text: 'Stay inside or near the park for dawn and dusk drives among elephant herds and ancient baobab landscapes.',
+    highlights: ['Park lodge / camp', 'Sunrise drives', 'River wildlife'],
+  },
+  {
+    image: TARANGIRE_IMAGES.wildlife,
+    title: 'Tarangire & Manyara Combo',
+    duration: '3–4 days',
+    tag: 'Classic combo',
+    text: 'Pair Tarangire\'s elephants and baobabs with Lake Manyara\'s groundwater forest and Rift Valley views.',
+    highlights: ['Two parks', 'Escarpment views', 'Birdlife focus'],
+  },
+  {
+    image: TARANGIRE_IMAGES.savanna,
+    title: 'Northern Circuit Opener',
+    duration: '5–7 days',
+    tag: 'Most popular',
+    text: 'Begin in Tarangire, then continue to Lake Manyara, Ngorongoro Crater, and the Serengeti  the classic northern route.',
+    highlights: ['Multi-park itinerary', 'Private 4×4', 'Flexible lodges'],
+  },
+];
+
 const GETTING_THERE_ROUTES = [
-  'Drive from Arusha (approx. 2–3 hrs) — a popular day trip or Northern Circuit opener',
+  'Drive from Arusha (approx. 2–3 hrs)  a popular day trip or Northern Circuit opener',
   'Combine with Lake Manyara, Ngorongoro, and Serengeti on a classic multi-park itinerary',
   'Fly into Kilimanjaro International Airport (JRO), then road transfer via Arusha',
-  'Plan at least one full day — dry-season wildlife concentrates along the Tarangire River',
+  'Plan at least one full day dry-season wildlife concentrates along the Tarangire River',
 ];
 
 function Lightbox({ image, onClose }) {
@@ -173,12 +272,9 @@ function Tarangire() {
     <div className="tarangire">
       <section className="tarangire-hero" aria-labelledby="tarangire-hero-heading">
         <div className="tarangire-hero__media" aria-hidden="true">
-          <img
-            className="tarangire-hero__img"
-            src={TARANGIRE_IMAGES.hero}
-            alt="Elephant herd in Tarangire National Park beside baobab trees"
-            loading="eager"
-            decoding="async"
+          <TarangireHeroSlideshow
+            slides={TARANGIRE_HERO_SLIDES}
+            fallback={IMAGE_FALLBACK}
           />
           <div className="tarangire-hero__overlay" />
         </div>
@@ -197,7 +293,7 @@ function Tarangire() {
               <span>National Park</span>
             </h1>
             <p className="tarangire-hero__lead">
-              Land of giants — ancient baobabs, vast elephant herds, and
+              Land of giants  ancient baobabs, vast elephant herds, and
               riverine wilderness at the heart of Tanzania&apos;s Northern Circuit.
             </p>
             <div className="tarangire-hero__actions">
@@ -238,7 +334,7 @@ function Tarangire() {
                 Tarangire National Park lies south of Lake Manyara on the
                 Northern Circuit, defined by the Tarangire River and a landscape
                 dotted with towering baobab trees. In the dry season, wildlife
-                from across the region migrates here — creating one of Africa&apos;s
+                from across the region migrates here  creating one of Africa&apos;s
                 greatest concentrations of elephants.
               </p>
               <p>
@@ -278,6 +374,52 @@ function Tarangire() {
         </div>
       </section>
 
+      {/* ──── Safari packages ──── */}
+      <section
+        id="tarangire-packages"
+        className="tarangire-section tarangire-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="tarangire-section__header">
+            <p className="tarangire-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Tarangire safari packages</h2>
+            <p className="tarangire-section__intro">
+              From a day trip out of Arusha to a full Northern Circuit journey 
+              each package is tailored to your dates, lodge style, and travel pace.
+            </p>
+          </Reveal>
+          <ul className="tarangire-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="tarangire-packages__card"
+                delay={index * 100}
+              >
+                <div className="tarangire-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="tarangire-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="tarangire-packages__card-body">
+                  <span className="tarangire-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="tarangire-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="tarangire-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section
         id="tarangire-wildlife"
         className="tarangire-section tarangire-wildlife"
@@ -288,7 +430,7 @@ function Tarangire() {
             <p className="tarangire-section__eyebrow">Iconic wildlife</p>
             <h2 id="wildlife-heading">Life along the river</h2>
             <p className="tarangire-section__intro">
-              From elephant super-herds to tree-dwelling pythons — Tarangire&apos;s
+              From elephant super-herds to tree-dwelling pythons  Tarangire&apos;s
               river corridor sustains an extraordinary diversity of wildlife.
             </p>
           </Reveal>
@@ -328,7 +470,7 @@ function Tarangire() {
             <p className="tarangire-section__eyebrow">Photo gallery</p>
             <h2 id="gallery-heading">Scenes from Tarangire</h2>
             <p className="tarangire-section__intro">
-              From riverbank elephant parades to baobab sunsets — the quiet
+              From riverbank elephant parades to baobab sunsets the quiet
               giant of the Northern Circuit in every season.
             </p>
           </Reveal>
@@ -372,7 +514,7 @@ function Tarangire() {
             <p className="tarangire-section__eyebrow">Plan your timing</p>
             <h2 id="seasons-heading">Best time to visit Tarangire</h2>
             <p className="tarangire-section__intro">
-              Tarangire shines brightest in the dry season — but every month
+              Tarangire shines brightest in the dry season  but every month
               offers baobab drama, birdlife, and uncrowded game drives.
             </p>
           </Reveal>
@@ -412,7 +554,7 @@ function Tarangire() {
             <p className="tarangire-section__eyebrow">Safari experiences</p>
             <h2 id="experiences-heading">Ways to explore Tarangire</h2>
             <p className="tarangire-section__intro">
-              From river-focused game drives to full Northern Circuit routes —
+              From river-focused game drives to full Northern Circuit routes 
               Tarangire adds depth and elephants to any Tanzania itinerary.
             </p>
           </Reveal>
@@ -450,7 +592,7 @@ function Tarangire() {
               <p>
                 Tarangire sits between Arusha and Lake Manyara on the road to
                 the southern Serengeti. Most Northern Circuit safaris include
-                at least one day here — especially during the dry season.
+                at least one day here especially during the dry season.
               </p>
               <ul className="tarangire-getting-there__routes">
                 {GETTING_THERE_ROUTES.map((route) => (
@@ -478,7 +620,7 @@ function Tarangire() {
                 Ready to walk among the giants?
               </h2>
               <p>
-                Tell us your travel dates — we&apos;ll design a tailor-made
+                Tell us your travel dates we&apos;ll design a tailor-made
                 Tarangire safari with river drives, baobab lodges, and Northern
                 Circuit connections.
               </p>

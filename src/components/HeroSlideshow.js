@@ -39,11 +39,15 @@ function HeroSlideshow({ slides = DEFAULT_SLIDES, fallback = null, onSlideChange
           }`}
         >
           <img
-            className="home-hero__slide"
+            className={`home-hero__slide${
+              index === activeIndex ? ' home-hero__slide--playing' : ''
+            }`}
             src={slide.src}
             alt=""
             loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            style={{ objectPosition: slide.position ?? 'center center' }}
             onError={handleError}
           />
         </div>

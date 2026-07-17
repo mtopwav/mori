@@ -45,6 +45,88 @@
   background-color: var(--color-primary);
 }
 
+.zanzibar-hero__slideshow {
+  position: absolute;
+  inset: 0;
+}
+
+.zanzibar-hero__slide-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(10px) brightness(0.88);
+  transition:
+    opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform, filter;
+}
+
+.zanzibar-hero__slide-frame--active {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0) brightness(1);
+}
+
+.zanzibar-hero__slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transform-origin: center center;
+}
+
+.zanzibar-hero__slide--playing {
+  animation: zanzibar-hero-zoom 22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zanzibar-hero__indicators {
+  position: absolute;
+  bottom: 5.75rem;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+}
+
+.zanzibar-hero__dot {
+  position: relative;
+  width: 2rem;
+  height: 0.22rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  transition: background 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zanzibar-hero__dot--active {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scaleY(1.35);
+}
+
+.zanzibar-hero__dot--active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-secondary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: zanzibar-hero-dot-progress 5.5s linear forwards;
+}
+
+@keyframes zanzibar-hero-dot-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
 .zanzibar-hero__img {
   position: absolute;
   inset: 0;
@@ -57,8 +139,12 @@
 }
 
 @keyframes zanzibar-hero-zoom {
-  from { transform: scale(1.08); }
-  to   { transform: scale(1); }
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .zanzibar-hero__overlay {
@@ -913,6 +999,146 @@
   opacity: 0.85;
 }
 
+/* ─── Island packages ─── */
+.zanzibar-packages {
+  background: #fff;
+  border-top: 1px solid rgba(90, 31, 0, 0.06);
+}
+
+.zanzibar-packages__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zanzibar-packages__card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--color-background);
+  border: 1px solid rgba(90, 31, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(90, 31, 0, 0.06);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.zanzibar-packages__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(90, 31, 0, 0.14);
+}
+
+.zanzibar-packages__card-image {
+  position: relative;
+  height: 12.5rem;
+  overflow: hidden;
+  background: rgba(90, 31, 0, 0.08);
+}
+
+.zanzibar-packages__card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zanzibar-packages__card:hover .zanzibar-packages__card-image img {
+  transform: scale(1.06);
+}
+
+.zanzibar-packages__duration {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  background: var(--color-secondary);
+  border-radius: 999px;
+}
+
+.zanzibar-packages__card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.2rem 1.25rem 1.35rem;
+}
+
+.zanzibar-packages__tag {
+  margin: 0 0 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.zanzibar-packages__card-body h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+}
+
+.zanzibar-packages__card-body > p {
+  margin: 0 0 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+.zanzibar-packages__highlights {
+  margin: 0 0 1.15rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.zanzibar-packages__highlights li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-accent);
+}
+
+.zanzibar-packages__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+.zanzibar-packages__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.zanzibar-packages__cta:hover,
+.zanzibar-packages__cta:focus-visible {
+  color: #7a2a00;
+}
+
 /* ─── Map / Getting there ─── */
 .zanzibar-getting-there {
   background: #fff;
@@ -1044,18 +1270,59 @@
   }
 
   .zanzibar-gallery__grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 12rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.55rem;
+  }
+
+  .zanzibar-gallery__item,
+  .zanzibar-gallery__item:first-child {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .zanzibar-gallery__item:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .zanzibar-gallery__item::after {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(26, 26, 26, 0.55), transparent 52%);
+  }
+
+  .zanzibar-gallery__caption {
+    opacity: 1;
+    transform: none;
+    max-width: calc(100% - 1.25rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.62rem;
   }
 
   .zanzibar-wildlife__grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zanzibar-packages__grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
   .zanzibar-hero__stats {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zanzibar-packages__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zanzibar-packages__card-image {
+    height: 11rem;
   }
 
   .zanzibar-overview__details {
@@ -1079,14 +1346,27 @@
   }
 
   .zanzibar-gallery__grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 13rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.5rem;
   }
 
+  .zanzibar-gallery__item,
   .zanzibar-gallery__item:first-child {
     grid-column: span 1;
     grid-row: span 1;
-    min-height: 13rem;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .zanzibar-gallery__item:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 5 / 4;
+  }
+
+  .zanzibar-gallery__caption {
+    font-size: 0.58rem;
+    padding: 0.15rem 0.45rem;
   }
 
   .zanzibar-wildlife__grid {
@@ -1095,8 +1375,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .zanzibar-hero__slide-frame {
+    transition: none;
+    filter: none;
+    transform: none;
+  }
+
+  .zanzibar-hero__slide-frame--active {
+    opacity: 1;
+  }
+
+  .zanzibar-hero__slide,
+  .zanzibar-hero__slide--playing,
   .zanzibar-hero__img {
     animation: none;
+  }
+
+  .zanzibar-hero__dot--active::after {
+    animation: none;
+    transform: scaleX(1);
   }
 
   .zanzibar-hero__breadcrumb,

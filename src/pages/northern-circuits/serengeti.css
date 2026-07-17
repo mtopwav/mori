@@ -45,6 +45,88 @@
   background-color: var(--color-primary);
 }
 
+.serengeti-hero__slideshow {
+  position: absolute;
+  inset: 0;
+}
+
+.serengeti-hero__slide-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(10px) brightness(0.88);
+  transition:
+    opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform, filter;
+}
+
+.serengeti-hero__slide-frame--active {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0) brightness(1);
+}
+
+.serengeti-hero__slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transform-origin: center center;
+}
+
+.serengeti-hero__slide--playing {
+  animation: serengeti-hero-zoom 22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.serengeti-hero__indicators {
+  position: absolute;
+  bottom: 5.75rem;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+}
+
+.serengeti-hero__dot {
+  position: relative;
+  width: 2rem;
+  height: 0.22rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  transition: background 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serengeti-hero__dot--active {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scaleY(1.35);
+}
+
+.serengeti-hero__dot--active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-secondary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: serengeti-hero-dot-progress 5.5s linear forwards;
+}
+
+@keyframes serengeti-hero-dot-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
 .serengeti-hero__img {
   position: absolute;
   inset: 0;
@@ -57,8 +139,12 @@
 }
 
 @keyframes serengeti-hero-zoom {
-  from { transform: scale(1.08); }
-  to   { transform: scale(1); }
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .serengeti-hero__overlay {
@@ -391,11 +477,14 @@
   min-height: 16rem;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
 }
 
 .serengeti-overview__image:hover .serengeti-overview__img {
-  transform: scale(1.04);
+  transform: scale(1.05);
+  filter: brightness(1.04) contrast(1.03);
 }
 
 /* decorative accent behind image */
@@ -621,6 +710,15 @@
   border-radius: 0.6rem;
   overflow: hidden;
   cursor: pointer;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+
+.serengeti-gallery__item:hover,
+.serengeti-gallery__item:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(90, 31, 0, 0.18);
 }
 
 .serengeti-gallery__item.reveal--scale {
@@ -644,24 +742,31 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
 }
 
-.serengeti-gallery__item:hover img {
-  transform: scale(1.06);
+.serengeti-gallery__item:hover img,
+.serengeti-gallery__item:focus-visible img {
+  transform: scale(1.08);
+  filter: brightness(1.05) contrast(1.04);
 }
 
 .serengeti-gallery__item::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(26, 26, 26, 0.45), transparent 50%);
+  background:
+    linear-gradient(to top, rgba(26, 26, 26, 0.65) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(244, 204, 0, 0.12), transparent 45%);
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
-.serengeti-gallery__item:hover::after {
+.serengeti-gallery__item:hover::after,
+.serengeti-gallery__item:focus-visible::after {
   opacity: 1;
 }
 
@@ -679,13 +784,16 @@
   background: var(--color-secondary);
   border-radius: 999px;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(10px) scale(0.96);
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.serengeti-gallery__item:hover .serengeti-gallery__caption {
+.serengeti-gallery__item:hover .serengeti-gallery__caption,
+.serengeti-gallery__item:focus-visible .serengeti-gallery__caption {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* Lightbox */
@@ -696,27 +804,41 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(12px);
-  animation: serengeti-lb-in 0.35s ease both;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(16px) saturate(1.1);
+  animation: serengeti-lb-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes serengeti-lb-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(16px) saturate(1.1);
+  }
 }
 
 .serengeti-lightbox__img {
   max-width: 90vw;
   max-height: 85vh;
   border-radius: 0.5rem;
-  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.5);
-  animation: serengeti-lb-scale 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  animation: serengeti-lb-scale 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
 
 @keyframes serengeti-lb-scale {
-  from { transform: scale(0.92); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
 }
 
 .serengeti-lightbox__close {
@@ -880,11 +1002,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
 }
 
 .serengeti-experiences__card:hover .serengeti-experiences__card-image img {
-  transform: scale(1.06);
+  transform: scale(1.08);
+  filter: brightness(1.05);
 }
 
 .serengeti-experiences__card-image::after {
@@ -911,6 +1036,146 @@
   line-height: 1.55;
   color: var(--color-accent);
   opacity: 0.85;
+}
+
+/* ─── Safari packages ─── */
+.serengeti-packages {
+  background: #fff;
+  border-top: 1px solid rgba(90, 31, 0, 0.06);
+}
+
+.serengeti-packages__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.serengeti-packages__card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--color-background);
+  border: 1px solid rgba(90, 31, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(90, 31, 0, 0.06);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.serengeti-packages__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(90, 31, 0, 0.14);
+}
+
+.serengeti-packages__card-image {
+  position: relative;
+  height: 12.5rem;
+  overflow: hidden;
+  background: rgba(90, 31, 0, 0.08);
+}
+
+.serengeti-packages__card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serengeti-packages__card:hover .serengeti-packages__card-image img {
+  transform: scale(1.06);
+}
+
+.serengeti-packages__duration {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  background: var(--color-secondary);
+  border-radius: 999px;
+}
+
+.serengeti-packages__card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.2rem 1.25rem 1.35rem;
+}
+
+.serengeti-packages__tag {
+  margin: 0 0 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.serengeti-packages__card-body h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+}
+
+.serengeti-packages__card-body > p {
+  margin: 0 0 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+.serengeti-packages__highlights {
+  margin: 0 0 1.15rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.serengeti-packages__highlights li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-accent);
+}
+
+.serengeti-packages__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+.serengeti-packages__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.serengeti-packages__cta:hover,
+.serengeti-packages__cta:focus-visible {
+  color: #7a2a00;
 }
 
 /* ─── Map / Getting there ─── */
@@ -1044,12 +1309,45 @@
   }
 
   .serengeti-gallery__grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 12rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.55rem;
+  }
+
+  .serengeti-gallery__item,
+  .serengeti-gallery__item:first-child {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .serengeti-gallery__item:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .serengeti-gallery__item::after {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(26, 26, 26, 0.55), transparent 52%);
+  }
+
+  .serengeti-gallery__caption {
+    opacity: 1;
+    transform: none;
+    max-width: calc(100% - 1.25rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.62rem;
   }
 
   .serengeti-wildlife__grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .serengeti-packages__grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1060,6 +1358,14 @@
 
   .serengeti-overview__details {
     grid-template-columns: 1fr;
+  }
+
+  .serengeti-packages__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .serengeti-packages__card-image {
+    height: 11rem;
   }
 }
 
@@ -1079,14 +1385,27 @@
   }
 
   .serengeti-gallery__grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 13rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.5rem;
   }
 
+  .serengeti-gallery__item,
   .serengeti-gallery__item:first-child {
     grid-column: span 1;
     grid-row: span 1;
-    min-height: 13rem;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .serengeti-gallery__item:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 5 / 4;
+  }
+
+  .serengeti-gallery__caption {
+    font-size: 0.58rem;
+    padding: 0.15rem 0.45rem;
   }
 
   .serengeti-wildlife__grid {
@@ -1095,8 +1414,31 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .serengeti-hero__slide-frame {
+    transition: none;
+    filter: none;
+    transform: none;
+  }
+
+  .serengeti-hero__slide-frame--active {
+    opacity: 1;
+  }
+
+  .serengeti-hero__slide,
+  .serengeti-hero__slide--playing,
   .serengeti-hero__img {
     animation: none;
+  }
+
+  .serengeti-hero__dot--active::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .serengeti-lightbox,
+  .serengeti-lightbox__img {
+    animation: none;
+    filter: none;
   }
 
   .serengeti-hero__breadcrumb,

@@ -3,32 +3,22 @@
   padding: 0;
   width: 100%;
   max-width: 100%;
-  overflow-x: clip;
+  /* Keep overflow visible so position:sticky on the site header works */
 }
 
+/* Full-bleed bands stay within the layout width (avoid 100vw scrollbar overflow) */
 .app > .site-header,
-.app > .site-footer {
-  max-width: none;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
-  width: 100vw;
-}
-
+.app > .site-footer,
 .app .home-hero,
 .app .home-circuits,
-.app .home-steps {
-  max-width: none;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
-  width: 100vw;
-}
-
+.app .home-steps,
 .app .serengeti-hero,
 .app .serengeti-wildlife,
 .app .serengeti-overview,
 .app .serengeti-seasons,
 .app .serengeti-getting-there,
 .app .serengeti-gallery,
+.app .serengeti-packages,
 .app .serengeti-experiences,
 .app .serengeti-cta,
 .app .ngorongoro-hero,
@@ -37,11 +27,13 @@
 .app .ngorongoro-seasons,
 .app .ngorongoro-getting-there,
 .app .ngorongoro-gallery,
+.app .ngorongoro-packages,
 .app .ngorongoro-experiences,
 .app .ngorongoro-cta,
 .app .mikumi-hero,
 .app .mikumi-wildlife,
 .app .mikumi-overview,
+.app .mikumi-packages,
 .app .mikumi-seasons,
 .app .mikumi-getting-there,
 .app .mikumi-gallery,
@@ -50,6 +42,7 @@
 .app .nyerere-hero,
 .app .nyerere-wildlife,
 .app .nyerere-overview,
+.app .nyerere-packages,
 .app .nyerere-seasons,
 .app .nyerere-getting-there,
 .app .nyerere-gallery,
@@ -58,25 +51,19 @@
 .app .ruaha-hero,
 .app .ruaha-wildlife,
 .app .ruaha-overview,
+.app .ruaha-packages,
 .app .ruaha-seasons,
 .app .ruaha-getting-there,
 .app .ruaha-gallery,
 .app .ruaha-experiences,
 .app .ruaha-cta,
-.app .udzungwa-hero,
-.app .udzungwa-wildlife,
-.app .udzungwa-overview,
-.app .udzungwa-seasons,
-.app .udzungwa-getting-there,
-.app .udzungwa-gallery,
-.app .udzungwa-experiences,
-.app .udzungwa-cta,
 .app .tarangire-hero,
 .app .tarangire-wildlife,
 .app .tarangire-overview,
 .app .tarangire-seasons,
 .app .tarangire-getting-there,
 .app .tarangire-gallery,
+.app .tarangire-packages,
 .app .tarangire-experiences,
 .app .tarangire-cta,
 .app .manyara-hero,
@@ -85,11 +72,13 @@
 .app .manyara-seasons,
 .app .manyara-getting-there,
 .app .manyara-gallery,
+.app .manyara-packages,
 .app .manyara-experiences,
 .app .manyara-cta,
 .app .arusha-park-hero,
 .app .arusha-park-wildlife,
 .app .arusha-park-overview,
+.app .arusha-park-packages,
 .app .arusha-park-seasons,
 .app .arusha-park-getting-there,
 .app .arusha-park-gallery,
@@ -98,19 +87,12 @@
 .app .zanzibar-hero,
 .app .zanzibar-wildlife,
 .app .zanzibar-overview,
+.app .zanzibar-packages,
 .app .zanzibar-seasons,
 .app .zanzibar-getting-there,
 .app .zanzibar-gallery,
 .app .zanzibar-experiences,
 .app .zanzibar-cta,
-.app .mafia-hero,
-.app .mafia-wildlife,
-.app .mafia-overview,
-.app .mafia-seasons,
-.app .mafia-getting-there,
-.app .mafia-gallery,
-.app .mafia-experiences,
-.app .mafia-cta,
 .app .kilimanjaro-hero,
 .app .kilimanjaro-wildlife,
 .app .kilimanjaro-overview,
@@ -136,7 +118,13 @@
 .app .safaris-durations,
 .app .safaris-included,
 .app .safaris-destinations,
-.app .safaris-cta {
+.app .safaris-cta,
+.app .packages-hero,
+.app .packages-list,
+.app .packages-services,
+.app .packages-included,
+.app .packages-steps,
+.app .packages-cta {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;

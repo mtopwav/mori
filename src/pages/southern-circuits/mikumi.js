@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
 import './mikumi.css';
-import { IMAGE_FALLBACK, MIKUMI_PAGE_IMAGES } from '../../data/destinationImages';
+import {
+  IMAGE_FALLBACK,
+  MIKUMI_HERO_SLIDES,
+  MIKUMI_PAGE_IMAGES,
+} from '../../data/destinationImages';
 
 import lionFace from '../../assets/images/lion-face.jpg';
 import elephantFace from '../../assets/images/elephant-face.jpg';
@@ -11,6 +15,66 @@ import wilddogFace from '../../assets/images/wilddog-face.jpg';
 import eagleFace from '../../assets/images/eagle-face.jpg';
 
 const MIKUMI_IMAGES = MIKUMI_PAGE_IMAGES;
+const HERO_SLIDE_INTERVAL_MS = 5500;
+
+function MikumiHeroSlideshow({ slides, fallback }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || slides.length <= 1) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, HERO_SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const handleError = (event) => {
+    if (fallback && event.currentTarget.src !== fallback) {
+      event.currentTarget.src = fallback;
+    }
+  };
+
+  return (
+    <div className="mikumi-hero__slideshow">
+      {slides.map((slide, index) => (
+        <div
+          key={slide.label}
+          className={`mikumi-hero__slide-frame${
+            index === activeIndex ? ' mikumi-hero__slide-frame--active' : ''
+          }`}
+        >
+          <img
+            className={`mikumi-hero__slide${
+              index === activeIndex ? ' mikumi-hero__slide--playing' : ''
+            }`}
+            src={slide.src}
+            alt=""
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            style={{ objectPosition: slide.position }}
+            onError={handleError}
+          />
+        </div>
+      ))}
+      <div className="mikumi-hero__indicators" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <span
+            key={slide.label}
+            className={`mikumi-hero__dot${
+              index === activeIndex ? ' mikumi-hero__dot--active' : ''
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function SafeImage({ src, alt, className, loading = 'lazy' }) {
   const [imgSrc, setImgSrc] = useState(src);
@@ -40,7 +104,7 @@ const WILDLIFE = [
   {
     animalFace: lionFace,
     title: 'Mkata Lions',
-    text: 'Lions hunt and rest on the open Mkata floodplain — often visible from the main road at close range.',
+    text: 'Lions hunt and rest on the open Mkata floodplain often visible from the main road at close range.',
     facePosition: 'center 38%',
   },
   {
@@ -52,7 +116,7 @@ const WILDLIFE = [
   {
     animalFace: wildebeestFace,
     title: 'Zebras & Wildebeest',
-    text: 'Vast grazing herds mirror the Serengeti on a smaller scale — earning Mikumi the nickname "mini-Serengeti".',
+    text: 'Vast grazing herds mirror the Serengeti on a smaller scale earning Mikumi the nickname "mini-Serengeti".',
     facePosition: 'center 35%',
   },
   {
@@ -64,7 +128,7 @@ const WILDLIFE = [
   {
     animalFace: wilddogFace,
     title: 'Hippos & Crocodiles',
-    text: 'Hippo pools and river channels hold crocodiles and waterbirds — rewarding stops between game drives.',
+    text: 'Hippo pools and river channels hold crocodiles and waterbirds rewarding stops between game drives.',
     facePosition: 'center 36%',
   },
   {
@@ -86,7 +150,7 @@ const SEASONS = [
     badge: 'green',
     title: 'Green Season',
     months: 'November – March',
-    text: 'Lush grasslands, newborn antelope, and vibrant birdlife — fewer visitors and softer light for photography.',
+    text: 'Lush grasslands, newborn antelope, and vibrant birdlife fewer visitors and softer light for photography.',
   },
   {
     badge: 'shoulder',
@@ -98,33 +162,65 @@ const SEASONS = [
 
 const EXPERIENCES = [
   {
-    image: MIKUMI_IMAGES.plains,
     title: 'Mkata Floodplain Drive',
     text: 'Traverse the park\'s signature grasslands where elephants, lions, and zebra herds share open savanna vistas.',
   },
   {
-    image: MIKUMI_IMAGES.savanna,
     title: 'Baobab & Savanna Scenery',
-    text: 'Wind through iconic baobab groves and golden plains — landscapes that feel like a condensed northern safari.',
+    text: 'Wind through iconic baobab groves and golden plains landscapes that feel like a condensed northern safari.',
   },
   {
-    image: MIKUMI_IMAGES.road,
     title: 'Southern Circuit Extension',
     text: 'Combine Mikumi with Ruaha or Udzungwa Mountains for a multi-park journey through Tanzania\'s wild south.',
   },
 ];
 
 const GALLERY_IMAGES = [
-  { src: MIKUMI_IMAGES.hero, caption: 'Mikumi National Park' },
-  { src: MIKUMI_IMAGES.wildlife, caption: 'Savanna Wildlife' },
+  { src: MIKUMI_IMAGES.classic, caption: 'Mikumi National Park' },
+  { src: MIKUMI_IMAGES.zebra, caption: 'Zebra on the Plains' },
+  { src: MIKUMI_IMAGES.gazelles, caption: 'Gazelles on the Grasslands' },
+  { src: MIKUMI_IMAGES.warthog, caption: 'Warthog at Rest' },
+  { src: MIKUMI_IMAGES.baboon, caption: 'Baboon on the Plains' },
   { src: MIKUMI_IMAGES.plains, caption: 'Mkata Floodplain' },
-  { src: MIKUMI_IMAGES.savanna, caption: 'Open Grasslands' },
-  { src: MIKUMI_IMAGES.overview, caption: 'Giraffe on the Plains' },
-  { src: MIKUMI_IMAGES.road, caption: 'Gateway Safari Route' },
+];
+
+const SAFARI_PACKAGES = [
+  {
+    image: MIKUMI_IMAGES.plains,
+    title: 'Mikumi Day Safari',
+    duration: '1 day',
+    tag: 'Day trip',
+    text: 'A full day from Dar es Salaam or Morogoro across the Mkata floodplain elephants, lions, and zebra on Tanzania\'s most accessible safari.',
+    highlights: ['Dar / Morogoro pickup', 'Full-day game drive', 'Picnic lunch'],
+  },
+  {
+    image: MIKUMI_IMAGES.savanna,
+    title: 'Mikumi Overnight Escape',
+    duration: '2–3 days',
+    tag: 'Short safari',
+    text: 'Stay near the park for dawn and dusk drives through baobab savanna quieter crowds than the north, classic big-game viewing.',
+    highlights: ['Park lodge / camp', 'Sunrise drives', 'Mkata plains wildlife'],
+  },
+  {
+    image: MIKUMI_IMAGES.wildlife,
+    title: 'Mikumi & Udzungwa Combo',
+    duration: '3–4 days',
+    tag: 'Classic combo',
+    text: 'Pair Mikumi\'s open plains with Udzungwa\'s rainforest trails and Sanje Falls two contrasting southern highlights.',
+    highlights: ['Savanna + forest', 'Waterfall hike', 'Flexible lodges'],
+  },
+  {
+    image: MIKUMI_IMAGES.road,
+    title: 'Southern Circuit Gateway',
+    duration: '6–8 days',
+    tag: 'Most popular',
+    text: 'Begin in Mikumi, then continue to Nyerere, Ruaha, or Udzungwa the classic opener for Tanzania\'s wild south.',
+    highlights: ['Multi-park itinerary', 'Private 4×4', 'Remote southern parks'],
+  },
 ];
 
 const GETTING_THERE_ROUTES = [
-  'Drive from Dar es Salaam via Morogoro on tarmac (approx. 4–5 hrs) — Tanzania\'s most accessible safari park',
+  'Drive from Dar es Salaam via Morogoro on tarmac (approx. 4–5 hrs) Tanzania\'s most accessible safari park',
   'Continue west to Ruaha National Park or Udzungwa Mountains for a extended Southern Circuit itinerary',
   'Fly into Dar es Salaam or Julius Nyerere International Airport, then road transfer with a private guide',
   'Ideal first safari for travellers starting from the coast before heading to Zanzibar or the north',
@@ -173,13 +269,7 @@ function Mikumi() {
     <div className="mikumi">
       <section className="mikumi-hero" aria-labelledby="mikumi-hero-heading">
         <div className="mikumi-hero__media" aria-hidden="true">
-          <img
-            className="mikumi-hero__img"
-            src={MIKUMI_IMAGES.hero}
-            alt="Mikumi National Park savanna with wildlife on the Mkata floodplain"
-            loading="eager"
-            decoding="async"
-          />
+          <MikumiHeroSlideshow slides={MIKUMI_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
           <div className="mikumi-hero__overlay" />
         </div>
         <div className="page-container mikumi-hero__container">
@@ -197,7 +287,7 @@ function Mikumi() {
               <span>National Park</span>
             </h1>
             <p className="mikumi-hero__lead">
-              Tanzania&apos;s most accessible wilderness — open savanna, baobab
+              Tanzania&apos;s most accessible wilderness open savanna, baobab
               woodlands, and big-game viewing just hours from Dar es Salaam.
             </p>
             <div className="mikumi-hero__actions">
@@ -238,7 +328,7 @@ function Mikumi() {
                 Mikumi National Park lies along the Tanzam Highway between
                 Morogoro and Iringa, making it the easiest safari destination
                 to reach from Dar es Salaam. The Mkata floodplain dominates the
-                landscape — wide grasslands where wildlife is often visible
+                landscape wide grasslands where wildlife is often visible
                 from the road itself.
               </p>
               <p>
@@ -279,6 +369,52 @@ function Mikumi() {
         </div>
       </section>
 
+      {/* ──── Safari packages ──── */}
+      <section
+        id="mikumi-packages"
+        className="mikumi-section mikumi-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="mikumi-section__header">
+            <p className="mikumi-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Mikumi safari packages</h2>
+            <p className="mikumi-section__intro">
+              From a day trip out of Dar es Salaam to a full Southern Circuit
+              journey each package is tailored to your dates, lodge style, and pace.
+            </p>
+          </Reveal>
+          <ul className="mikumi-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="mikumi-packages__card"
+                delay={index * 100}
+              >
+                <div className="mikumi-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="mikumi-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="mikumi-packages__card-body">
+                  <span className="mikumi-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="mikumi-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="mikumi-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section
         id="mikumi-wildlife"
         className="mikumi-section mikumi-wildlife"
@@ -290,7 +426,7 @@ function Mikumi() {
             <h2 id="wildlife-heading">Life on the Mkata plains</h2>
             <p className="mikumi-section__intro">
               Elephants, predators, and grazing herds share open grasslands and
-              riverine woodland — rewarding game drives in every season.
+              riverine woodland rewarding game drives in every season.
             </p>
           </Reveal>
           <ul className="mikumi-wildlife__grid">
@@ -329,7 +465,7 @@ function Mikumi() {
             <p className="mikumi-section__eyebrow">Photo gallery</p>
             <h2 id="gallery-heading">Scenes from Mikumi</h2>
             <p className="mikumi-section__intro">
-              From baobab-studded horizons to close encounters on the floodplain —
+              From baobab-studded horizons to close encounters on the floodplain
               the southern savanna in every light.
             </p>
           </Reveal>
@@ -373,7 +509,7 @@ function Mikumi() {
             <p className="mikumi-section__eyebrow">Plan your timing</p>
             <h2 id="seasons-heading">Best time to visit Mikumi</h2>
             <p className="mikumi-section__intro">
-              Mikumi delivers strong wildlife viewing year-round — pick your
+              Mikumi delivers strong wildlife viewing year-round pick your
               season for dry-season concentrations or green-season landscapes.
             </p>
           </Reveal>
@@ -413,7 +549,7 @@ function Mikumi() {
             <p className="mikumi-section__eyebrow">Safari experiences</p>
             <h2 id="experiences-heading">Ways to explore Mikumi</h2>
             <p className="mikumi-section__intro">
-              From classic game drives to multi-park Southern Circuit routes —
+              From classic game drives to multi-park Southern Circuit routes
               every itinerary starts with the open plains of Mikumi.
             </p>
           </Reveal>
@@ -422,13 +558,13 @@ function Mikumi() {
               <Reveal
                 key={exp.title}
                 as="li"
-                className="mikumi-experiences__card"
+                className="mikumi-experiences__card mikumi-experiences__card--text"
                 delay={index * 120}
               >
-                <div className="mikumi-experiences__card-image">
-                  <SafeImage src={exp.image} alt={exp.title} />
-                </div>
                 <div className="mikumi-experiences__card-body">
+                  <span className="mikumi-experiences__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <h3>{exp.title}</h3>
                   <p>{exp.text}</p>
                 </div>
@@ -479,7 +615,7 @@ function Mikumi() {
                 Ready to explore the southern savanna?
               </h2>
               <p>
-                Tell us your travel dates — we&apos;ll design a tailor-made
+                Tell us your travel dates we&apos;ll design a tailor-made
                 Mikumi safari with game drives, lodge stays, and Southern
                 Circuit connections.
               </p>

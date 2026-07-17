@@ -10,7 +10,7 @@ export const REGIONS = [
     id: 'southern',
     name: 'Southern Safari Circuit',
     description:
-      'Remote parks with fewer crowds — elephants, predators, and river safaris.',
+      'Remote parks with fewer crowds, elephants, predators, and river safaris.',
   },
   {
     id: 'western',

@@ -8,15 +8,14 @@ import Ngorongoro from './pages/northern-circuits/ngorongoro';
 import Mikumi from './pages/southern-circuits/mikumi';
 import Nyerere from './pages/southern-circuits/nyerere';
 import Ruaha from './pages/southern-circuits/ruaha';
-import Udzungwa from './pages/southern-circuits/udzungwa';
 import Tarangire from './pages/northern-circuits/tarangire';
 import Manyara from './pages/northern-circuits/manyara';
 import ArushaPark from './pages/northern-circuits/arusha-park';
 import Zanzibar from './pages/tanzania_island/zanzibar';
-import Mafia from './pages/tanzania_island/mafia';
 import Kilimanjaro from './pages/mountains/kilimanjaro';
 import Meru from './pages/mountains/meru';
 import Safaris from './pages/safaris/safaris';
+import Packages from './pages/packages/packages';
 
 function useHashRoute() {
   const [hash, setHash] = useState(window.location.hash);
@@ -44,8 +43,6 @@ function App() {
     page = <Nyerere />;
   } else if (hash === '#ruaha') {
     page = <Ruaha />;
-  } else if (hash === '#udzungwa') {
-    page = <Udzungwa />;
   } else if (hash === '#tarangire') {
     page = <Tarangire />;
   } else if (hash === '#manyara') {
@@ -54,14 +51,14 @@ function App() {
     page = <ArushaPark />;
   } else if (hash === '#zanzibar') {
     page = <Zanzibar />;
-  } else if (hash === '#mafia') {
-    page = <Mafia />;
   } else if (hash === '#kilimanjaro') {
     page = <Kilimanjaro />;
   } else if (hash === '#meru') {
     page = <Meru />;
   } else if (hash === '#safaris') {
     page = <Safaris />;
+  } else if (hash === '#packages') {
+    page = <Packages />;
   } else {
     page = <Home />;
   }

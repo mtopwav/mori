@@ -1,47 +1,86 @@
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
+/* ─── Motion tokens ─── */
+:root {
+  --reveal-duration: 0.9s;
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-distance: 56px;
+  --reveal-scale-from: 0.9;
+  --reveal-blur-from: 10px;
+}
+
+/*
+  .reveal[data-reveal] beats single-class page rules that reset `transition`.
+  Uses `translate` / `scale` (not `transform`) so card :hover transforms still work.
+*/
+
+.reveal[data-reveal] {
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--reveal-duration) var(--reveal-ease),
+    translate var(--reveal-duration) var(--reveal-ease),
+    scale var(--reveal-duration) var(--reveal-ease),
+    filter var(--reveal-duration) var(--reveal-ease);
   transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, translate;
 }
 
-.reveal--visible {
+.reveal[data-reveal]:not(.reveal--visible) {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+  pointer-events: none;
+}
+
+.reveal[data-reveal].reveal--visible {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+  pointer-events: auto;
+  will-change: auto;
 }
 
-.reveal--fade {
-  transform: none;
+/* Faster reset when leaving the viewport */
+.reveal[data-reveal]:not(.reveal--visible) {
+  transition-duration: 0.4s;
+  transition-delay: 0ms;
 }
 
-.reveal--left {
-  transform: translateX(-28px);
+/* ─── Variants (hidden only) ─── */
+.reveal[data-reveal].reveal--fade:not(.reveal--visible) {
+  translate: none;
 }
 
-.reveal--left.reveal--visible {
-  transform: translateX(0);
+.reveal[data-reveal].reveal--left:not(.reveal--visible) {
+  translate: calc(var(--reveal-distance) * -1) 0;
 }
 
-.reveal--right {
-  transform: translateX(28px);
+.reveal[data-reveal].reveal--right:not(.reveal--visible) {
+  translate: var(--reveal-distance) 0;
 }
 
-.reveal--right.reveal--visible {
-  transform: translateX(0);
+.reveal[data-reveal].reveal--scale:not(.reveal--visible) {
+  scale: var(--reveal-scale-from);
+  translate: 0 20px;
 }
 
-.reveal--scale {
-  transform: scale(0.96);
+.reveal[data-reveal].reveal--soft {
+  --reveal-duration: 0.75s;
 }
 
-.reveal--scale.reveal--visible {
-  transform: scale(1);
+.reveal[data-reveal].reveal--soft:not(.reveal--visible) {
+  --reveal-distance: 28px;
+  translate: 0 var(--reveal-distance);
 }
 
-/* Page load — header */
+.reveal[data-reveal].reveal--blur:not(.reveal--visible) {
+  filter: blur(var(--reveal-blur-from));
+  translate: 0 32px;
+}
+
+[class*='-gallery__item'].reveal[data-reveal].reveal--scale:not(.reveal--visible) {
+  scale: var(--reveal-scale-from);
+  translate: none;
+}
+
+/* ─── Page load — header ─── */
 @keyframes slide-down {
   from {
     opacity: 0;
@@ -54,24 +93,37 @@
 }
 
 .site-header--enter {
-  animation: slide-down 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slide-down 0.6s var(--reveal-ease) both;
 }
 
-/* Hero entrance */
+/* ─── Hero entrance ─── */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translate3d(0, 40px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-up-blur {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
   }
 }
 
 @keyframes ken-burns {
   from {
-    transform: scale(1.06);
+    transform: scale(1.08);
   }
   to {
     transform: scale(1);
@@ -81,57 +133,64 @@
 @keyframes stats-rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translate3d(0, 28px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .hero-animate-eyebrow {
-  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  animation: fade-up-blur 0.95s var(--reveal-ease) 0.1s both;
 }
 
 .hero-animate-title {
-  animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: fade-up-blur 1s var(--reveal-ease) 0.26s both;
 }
 
 .hero-animate-lead {
-  animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+  animation: fade-up 0.9s var(--reveal-ease) 0.42s both;
 }
 
 .hero-animate-actions {
-  animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+  animation: fade-up 0.9s var(--reveal-ease) 0.56s both;
 }
 
 .home-hero__img-wrap.home-hero__img--animate {
-  animation: ken-burns 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ken-burns 1.6s var(--reveal-ease) both;
 }
 
 .home-hero__stat--animate {
-  animation: stats-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(0.75s + var(--stat-delay, 0ms));
+  animation: stats-rise 0.8s var(--reveal-ease) both;
+  animation-delay: calc(0.7s + var(--stat-delay, 0ms));
 }
 
-/* Card image zoom on hover */
+/* ─── Card image zoom on hover ─── */
 .home-featured__card .home-featured__img {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s var(--reveal-ease);
 }
 
 .home-featured__card:hover .home-featured__img {
   transform: scale(1.06);
 }
 
-/* Respect reduced motion */
+/* ─── Respect reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal--left,
-  .reveal--right,
-  .reveal--scale {
+  .reveal[data-reveal],
+  .reveal[data-reveal]:not(.reveal--visible),
+  .reveal[data-reveal].reveal--left:not(.reveal--visible),
+  .reveal[data-reveal].reveal--right:not(.reveal--visible),
+  .reveal[data-reveal].reveal--scale:not(.reveal--visible),
+  .reveal[data-reveal].reveal--soft:not(.reveal--visible),
+  .reveal[data-reveal].reveal--blur:not(.reveal--visible) {
     opacity: 1;
-    transform: none;
+    translate: none;
+    scale: 1;
+    filter: none;
     transition: none;
+    pointer-events: auto;
+    will-change: auto;
   }
 
   .site-header--enter,

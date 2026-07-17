@@ -1,4 +1,5 @@
 @import './styles/animations.css';
+@import './styles/responsive.css';
 
 :root {
   /* Mori Tours brand palette */
@@ -8,6 +9,12 @@
   --color-background: #faf9f6; /* Warm White — page background */
   --layout-max-width: 72rem;
   --layout-gutter: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 /* Aligns with site-header__inner and site-footer__inner */
@@ -20,6 +27,11 @@
   padding-right: var(--layout-gutter);
 }
 
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   overflow-x: clip;
@@ -30,6 +42,27 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-background);
   color: var(--color-accent);
+}
+
+body.nav-locked {
+  overflow: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --layout-gutter: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --layout-gutter: 0.85rem;
+  }
 }
 
 code {

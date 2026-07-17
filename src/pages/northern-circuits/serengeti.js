@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
 import './serengeti.css';
-import { IMAGE_FALLBACK, SERENGETI_PAGE_IMAGES } from '../../data/destinationImages';
+import { IMAGE_FALLBACK, SERENGETI_HERO_SLIDES, SERENGETI_PAGE_IMAGES } from '../../data/destinationImages';
 
 import serengetiSign from '../../assets/images/serengeti-sign.jpg';
 import elephantFace from '../../assets/images/elephant-face.jpg';
@@ -11,6 +11,66 @@ import wilddogFace from '../../assets/images/wilddog-face.jpg';
 import eagleFace from '../../assets/images/eagle-face.jpg';
 
 const SERENGETI_IMAGES = SERENGETI_PAGE_IMAGES;
+const HERO_SLIDE_INTERVAL_MS = 5500;
+
+function SerengetiHeroSlideshow({ slides, fallback }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || slides.length <= 1) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, HERO_SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const handleError = (event) => {
+    if (fallback && event.currentTarget.src !== fallback) {
+      event.currentTarget.src = fallback;
+    }
+  };
+
+  return (
+    <div className="serengeti-hero__slideshow">
+      {slides.map((slide, index) => (
+        <div
+          key={slide.label}
+          className={`serengeti-hero__slide-frame${
+            index === activeIndex ? ' serengeti-hero__slide-frame--active' : ''
+          }`}
+        >
+          <img
+            className={`serengeti-hero__slide${
+              index === activeIndex ? ' serengeti-hero__slide--playing' : ''
+            }`}
+            src={slide.src}
+            alt=""
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            style={{ objectPosition: slide.position }}
+            onError={handleError}
+          />
+        </div>
+      ))}
+      <div className="serengeti-hero__indicators" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <span
+            key={slide.label}
+            className={`serengeti-hero__dot${
+              index === activeIndex ? ' serengeti-hero__dot--active' : ''
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /* ─── Image helper ─── */
 function SafeImage({ src, alt, className, loading = 'lazy' }) {
@@ -107,12 +167,12 @@ const EXPERIENCES = [
   {
     image: SERENGETI_IMAGES.wildlife,
     title: 'Classic Game Drives',
-    text: 'Open-vehicle game drives with expert guides — dawn, midday, and sunset drives across the ecosystem.',
+    text: 'Open-vehicle game drives with expert guides, dawn, midday, and sunset drives across the ecosystem.',
   },
   {
     image: SERENGETI_IMAGES.migration,
     title: 'Migration Tracking',
-    text: 'Follow the Great Migration through the Serengetis zones — from calving grounds to river crossings.',
+    text: 'Follow the Great Migration through the Serengetis zones from calving grounds to river crossings.',
   },
 ];
 
@@ -123,6 +183,41 @@ const GALLERY_IMAGES = [
   { src: SERENGETI_IMAGES.balloon, caption: 'Balloon Safari' },
   { src: SERENGETI_IMAGES.overview, caption: 'Golden Savanna' },
   { src: SERENGETI_IMAGES.savanna, caption: 'Zebra Herds' },
+];
+
+const SAFARI_PACKAGES = [
+  {
+    image: SERENGETI_IMAGES.wildlife,
+    title: 'Serengeti Fly-In Escape',
+    duration: '3–4 days',
+    tag: 'Short safari',
+    text: 'A focused Serengeti immersion fly into Seronera, settle into camp, and spend full days on game drives across the central plains.',
+    highlights: ['Return flights from Arusha', 'Private game drives', 'Central Serengeti camps'],
+  },
+  {
+    image: SERENGETI_IMAGES.balloon,
+    title: 'Migration & Balloon Safari',
+    duration: '5–7 days',
+    tag: 'Peak season',
+    text: 'Time your visit for the Great Migration and add a dawn hot-air balloon flight over the herds for the ultimate Serengeti highlight.',
+    highlights: ['Migration tracking', 'Balloon safari', 'Bush breakfast'],
+  },
+  {
+    image: SERENGETI_IMAGES.savanna,
+    title: 'Luxury Serengeti Retreat',
+    duration: '4–6 days',
+    tag: 'Premium',
+    text: 'Stay in hand-picked luxury tented camps with private guides, flexible schedules, and the option to add walking safaris or sundowners.',
+    highlights: ['Luxury camps', 'Private vehicle', 'Flexible daily plan'],
+  },
+  {
+    image: SERENGETI_IMAGES.migration,
+    title: 'Classic Northern Circuit',
+    duration: '6–8 days',
+    tag: 'Most popular',
+    text: 'Combine Tarangire, Ngorongoro Crater, and the Serengeti for the complete northern Tanzania safari with varied landscapes and wildlife.',
+    highlights: ['Multi-park itinerary', 'Crater descent', 'Migration window options'],
+  },
 ];
 
 const GETTING_THERE_ROUTES = [
@@ -178,13 +273,7 @@ function Serengeti() {
       {/* ──── Hero ──── */}
       <section className="serengeti-hero" aria-labelledby="serengeti-hero-heading">
         <div className="serengeti-hero__media" aria-hidden="true">
-          <img
-            className="serengeti-hero__img"
-            src={SERENGETI_IMAGES.hero}
-            alt="Serengeti National Park panoramic landscape at golden hour"
-            loading="eager"
-            decoding="async"
-          />
+          <SerengetiHeroSlideshow slides={SERENGETI_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
           <div className="serengeti-hero__overlay" />
         </div>
         <div className="page-container serengeti-hero__container">
@@ -192,7 +281,7 @@ function Serengeti() {
             <nav className="serengeti-hero__breadcrumb" aria-label="Breadcrumb">
               <a href="/">Home</a>
               <span className="serengeti-hero__breadcrumb-sep" aria-hidden="true">›</span>
-              <a href="#tanzania-mainland">Mainland</a>
+              <a href="#safaris">Northern Circuit</a>
               <span className="serengeti-hero__breadcrumb-sep" aria-hidden="true">›</span>
               <span>Serengeti</span>
             </nav>
@@ -202,8 +291,8 @@ function Serengeti() {
               <span>National Park</span>
             </h1>
             <p className="serengeti-hero__lead">
-              Endless plains, the Great Migration, and Africa&apos;s most iconic wildlife —
-              Serengeti is where the classic safari dream comes alive.
+              Endless plains, the Great Migration, and Africa&apos;s most iconic wildlife
+              , Serengeti is where the classic safari dream comes alive.
             </p>
             <div className="serengeti-hero__actions">
               <a className="serengeti-btn serengeti-btn--primary" href="#contact">
@@ -249,7 +338,7 @@ function Serengeti() {
               </p>
               <p>
                 Beyond the Great Migration, the Serengeti hosts one of the most complex
-                and diverse ecosystems on Earth — supporting over 70 large mammal
+                and diverse ecosystems on Earth supporting over 70 large mammal
                 species and 500 bird species. From the dramatic river crossings in the
                 north to the calving season on the southern plains, there is always
                 something extraordinary happening.
@@ -277,11 +366,60 @@ function Serengeti() {
               <SafeImage
                 className="serengeti-overview__img"
                 src={SERENGETI_IMAGES.overview}
-                alt="Serengeti wildlife — lions resting in golden savanna grass"
+                alt="Serengeti National Park entrance sign on the savanna"
               />
               <span className="serengeti-overview__image-accent" aria-hidden="true" />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ──── Safari packages ──── */}
+      <section
+        id="serengeti-packages"
+        className="serengeti-section serengeti-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="serengeti-section__header">
+            <p className="serengeti-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Serengeti safari packages</h2>
+            <p className="serengeti-section__intro">
+              Ready-to-customise itineraries from a short fly-in escape to a full
+              Northern Circuit journey every package is tailored to your dates and style.
+            </p>
+          </Reveal>
+          <ul className="serengeti-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="serengeti-packages__card"
+                delay={index * 100}
+              >
+                <div className="serengeti-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="serengeti-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="serengeti-packages__card-body">
+                  <span className="serengeti-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="serengeti-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a
+                    className="serengeti-packages__cta"
+                    href="#contact"
+                  >
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -296,7 +434,7 @@ function Serengeti() {
             <p className="serengeti-section__eyebrow">Iconic wildlife</p>
             <h2 id="wildlife-heading">The animals of the Serengeti</h2>
             <p className="serengeti-section__intro">
-              The Serengeti ecosystem is one of the planet&apos;s most diverse — a living
+              The Serengeti ecosystem is one of the planet&apos;s most diverse, a living
               stage for predators, prey, and the greatest wildlife migration on Earth.
             </p>
           </Reveal>
@@ -337,8 +475,8 @@ function Serengeti() {
             <p className="serengeti-section__eyebrow">Photo gallery</p>
             <h2 id="gallery-heading">Scenes from the Serengeti</h2>
             <p className="serengeti-section__intro">
-              From golden-hour landscapes to up-close wildlife encounters —
-              a glimpse into the Serengeti experience.
+              From golden-hour landscapes to up-close wildlife encounters
+              , a glimpse into the Serengeti experience.
             </p>
           </Reveal>
           <div className="serengeti-gallery__grid">
@@ -382,7 +520,7 @@ function Serengeti() {
             <p className="serengeti-section__eyebrow">Plan your timing</p>
             <h2 id="seasons-heading">Best time to visit the Serengeti</h2>
             <p className="serengeti-section__intro">
-              The Serengeti is a year-round destination — but each season offers a
+              The Serengeti is a year-round destination but each season offers a
               different spectacle. Here&apos;s how to choose your window.
             </p>
           </Reveal>
@@ -423,7 +561,7 @@ function Serengeti() {
             <p className="serengeti-section__eyebrow">Safari experiences</p>
             <h2 id="experiences-heading">Ways to explore the Serengeti</h2>
             <p className="serengeti-section__intro">
-              From dawn game drives to sunrise balloon flights — every Serengeti
+              From dawn game drives to sunrise balloon flights every Serengeti
               experience is designed to bring you closer to the wild.
             </p>
           </Reveal>
@@ -462,7 +600,7 @@ function Serengeti() {
               <p>
                 The Serengeti is in northern Tanzania, roughly 335 km northwest of
                 Arusha. Most visitors arrive by air or drive through the Ngorongoro
-                Conservation Area — both options offer unforgettable experiences on
+                Conservation Area both options offer unforgettable experiences on
                 their own.
               </p>
               <ul className="serengeti-getting-there__routes">
@@ -492,7 +630,7 @@ function Serengeti() {
                 Ready for your Serengeti adventure?
               </h2>
               <p>
-                Tell us your travel dates and preferences — we&apos;ll design a
+                Tell us your travel dates and preferences we&apos;ll design a
                 tailor-made Serengeti safari itinerary within 24 hours.
               </p>
               <a

@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
 import './ngorongoro.css';
-import { IMAGE_FALLBACK, NGORONGORO_PAGE_IMAGES } from '../../data/destinationImages';
+import {
+  IMAGE_FALLBACK,
+  NGORONGORO_HERO_SLIDES,
+  NGORONGORO_PAGE_IMAGES,
+} from '../../data/destinationImages';
 
 import lionFace from '../../assets/images/lion-face.jpg';
 import elephantFace from '../../assets/images/elephant-face.jpg';
@@ -11,6 +15,66 @@ import wilddogFace from '../../assets/images/wilddog-face.jpg';
 import eagleFace from '../../assets/images/eagle-face.jpg';
 
 const NGORONGORO_IMAGES = NGORONGORO_PAGE_IMAGES;
+const HERO_SLIDE_INTERVAL_MS = 5500;
+
+function NgorongoroHeroSlideshow({ slides, fallback }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || slides.length <= 1) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, HERO_SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const handleError = (event) => {
+    if (fallback && event.currentTarget.src !== fallback) {
+      event.currentTarget.src = fallback;
+    }
+  };
+
+  return (
+    <div className="ngorongoro-hero__slideshow">
+      {slides.map((slide, index) => (
+        <div
+          key={slide.label}
+          className={`ngorongoro-hero__slide-frame${
+            index === activeIndex ? ' ngorongoro-hero__slide-frame--active' : ''
+          }`}
+        >
+          <img
+            className={`ngorongoro-hero__slide${
+              index === activeIndex ? ' ngorongoro-hero__slide--playing' : ''
+            }`}
+            src={slide.src}
+            alt=""
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            style={{ objectPosition: slide.position }}
+            onError={handleError}
+          />
+        </div>
+      ))}
+      <div className="ngorongoro-hero__indicators" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <span
+            key={slide.label}
+            className={`ngorongoro-hero__dot${
+              index === activeIndex ? ' ngorongoro-hero__dot--active' : ''
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /* ─── Image helper ─── */
 function SafeImage({ src, alt, className, loading = 'lazy' }) {
@@ -60,7 +124,7 @@ const WILDLIFE = [
   {
     animalFace: wildebeestFace,
     title: 'Resident Herds',
-    text: 'Wildebeest, zebra, and buffalo graze the caldera in vast numbers — a self-contained wildlife world.',
+    text: 'Wildebeest, zebra, and buffalo graze the caldera in vast numbers a self-contained wildlife world.',
     facePosition: 'center 35%',
   },
   {
@@ -82,7 +146,7 @@ const SEASONS = [
     badge: 'peak',
     title: 'Dry Season',
     months: 'June – October',
-    text: 'Clear skies, excellent visibility into the caldera, and wildlife concentrated around water — peak crater game drives.',
+    text: 'Clear skies, excellent visibility into the caldera, and wildlife concentrated around water peak crater game drives.',
   },
   {
     badge: 'green',
@@ -107,12 +171,12 @@ const EXPERIENCES = [
   {
     image: NGORONGORO_IMAGES.rim,
     title: 'Crater Rim Lodges',
-    text: 'Stay on the rim for sunrise views over the caldera — mist lifting to reveal the entire ecosystem below.',
+    text: 'Stay on the rim for sunrise views over the caldera mist lifting to reveal the entire ecosystem below.',
   },
   {
     image: NGORONGORO_IMAGES.culture,
     title: 'Maasai & Olduvai Gorge',
-    text: 'Visit Maasai communities and the cradle of mankind at Olduvai — culture and history beside the safari.',
+    text: 'Visit Maasai communities and the cradle of mankind at Olduvai culture and history beside the safari.',
   },
 ];
 
@@ -125,11 +189,46 @@ const GALLERY_IMAGES = [
   { src: NGORONGORO_IMAGES.culture, caption: 'Maasai Heritage' },
 ];
 
+const SAFARI_PACKAGES = [
+  {
+    image: NGORONGORO_IMAGES.crater,
+    title: 'Crater Day Safari',
+    duration: '1–2 days',
+    tag: 'Short safari',
+    text: 'Descend into the caldera for a full day among lions, rhinos, and vast herds, with an overnight on the crater rim.',
+    highlights: ['Crater descent permit', 'Full-day game drive', 'Rim lodge overnight'],
+  },
+  {
+    image: NGORONGORO_IMAGES.rim,
+    title: 'Ngorongoro & Manyara',
+    duration: '3–4 days',
+    tag: 'Classic combo',
+    text: 'Pair Lake Manyara with Ngorongoro for tree-climbing lions, crater wildlife, and comfortable lodges near Karatu.',
+    highlights: ['Two parks', 'Private 4×4', 'Karatu / rim stays'],
+  },
+  {
+    image: NGORONGORO_IMAGES.culture,
+    title: 'Crater, Culture & Olduvai',
+    duration: '4–5 days',
+    tag: 'Culture + safari',
+    text: 'Combine crater game drives with Maasai encounters and a visit to Olduvai Gorge wildlife, culture, and human origins.',
+    highlights: ['Maasai visit', 'Olduvai Gorge', 'Rim viewpoints'],
+  },
+  {
+    image: NGORONGORO_IMAGES.wildlife,
+    title: 'Northern Circuit Highlights',
+    duration: '6–8 days',
+    tag: 'Most popular',
+    text: 'Tarangire, Ngorongoro Crater, and the Serengeti in one journey elephants, the caldera, and endless plains.',
+    highlights: ['Multi-park itinerary', 'Crater + Serengeti', 'Flexible lodge styles'],
+  },
+];
+
 const GETTING_THERE_ROUTES = [
-  'Drive from Arusha via Karatu (approx. 3–4 hrs) — the classic Northern Circuit approach',
+  'Drive from Arusha via Karatu (approx. 3–4 hrs) the classic Northern Circuit approach',
   'Combine with Serengeti and Lake Manyara on a multi-park itinerary through the conservation area',
   'Fly into Lake Manyara or Seronera airstrips, then transfer to crater rim lodges',
-  'Most visits include a dedicated crater descent permit — plan one full day on the floor',
+  'Most visits include a dedicated crater descent permit plan one full day on the floor',
 ];
 
 /* ─── Lightbox component ─── */
@@ -178,12 +277,9 @@ function Ngorongoro() {
       {/* ──── Hero ──── */}
       <section className="ngorongoro-hero" aria-labelledby="ngorongoro-hero-heading">
         <div className="ngorongoro-hero__media" aria-hidden="true">
-          <img
-            className="ngorongoro-hero__img"
-            src={NGORONGORO_IMAGES.hero}
-            alt="Ngorongoro Crater panoramic view from the rim at sunrise"
-            loading="eager"
-            decoding="async"
+          <NgorongoroHeroSlideshow
+            slides={NGORONGORO_HERO_SLIDES}
+            fallback={IMAGE_FALLBACK}
           />
           <div className="ngorongoro-hero__overlay" />
         </div>
@@ -202,7 +298,7 @@ function Ngorongoro() {
               <span>Conservation Area</span>
             </h1>
             <p className="ngorongoro-hero__lead">
-              The world&apos;s largest intact volcanic caldera — a natural amphitheatre
+              The world&apos;s largest intact volcanic caldera a natural amphitheatre
               where lions, rhinos, and elephants share an ancient crater floor.
             </p>
             <div className="ngorongoro-hero__actions">
@@ -284,6 +380,52 @@ function Ngorongoro() {
         </div>
       </section>
 
+      {/* ──── Safari packages ──── */}
+      <section
+        id="ngorongoro-packages"
+        className="ngorongoro-section ngorongoro-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="ngorongoro-section__header">
+            <p className="ngorongoro-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Ngorongoro safari packages</h2>
+            <p className="ngorongoro-section__intro">
+              From a single crater day to a full Northern Circuit journey each
+              package is tailored to your dates, lodge style, and travel pace.
+            </p>
+          </Reveal>
+          <ul className="ngorongoro-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="ngorongoro-packages__card"
+                delay={index * 100}
+              >
+                <div className="ngorongoro-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="ngorongoro-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="ngorongoro-packages__card-body">
+                  <span className="ngorongoro-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="ngorongoro-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="ngorongoro-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ──── Wildlife highlights ──── */}
       <section
         id="ngorongoro-wildlife"
@@ -295,7 +437,7 @@ function Ngorongoro() {
             <p className="ngorongoro-section__eyebrow">Iconic wildlife</p>
             <h2 id="wildlife-heading">Life inside the caldera</h2>
             <p className="ngorongoro-section__intro">
-              The crater&apos;s natural walls create a self-contained ecosystem — predators,
+              The crater&apos;s natural walls create a self-contained ecosystem predators,
               grazers, and rare species share a landscape unlike anywhere else on Earth.
             </p>
           </Reveal>
@@ -336,7 +478,7 @@ function Ngorongoro() {
             <p className="ngorongoro-section__eyebrow">Photo gallery</p>
             <h2 id="gallery-heading">Scenes from Ngorongoro</h2>
             <p className="ngorongoro-section__intro">
-              From rim-top panoramas to intimate wildlife moments on the crater floor —
+              From rim-top panoramas to intimate wildlife moments on the crater floor
               the caldera in every light.
             </p>
           </Reveal>
@@ -381,7 +523,7 @@ function Ngorongoro() {
             <p className="ngorongoro-section__eyebrow">Plan your timing</p>
             <h2 id="seasons-heading">Best time to visit Ngorongoro</h2>
             <p className="ngorongoro-section__intro">
-              The crater rewards visitors year-round — choose your season for clear
+              The crater rewards visitors year-round choose your season for clear
               views, green landscapes, or quieter drives.
             </p>
           </Reveal>
@@ -422,7 +564,7 @@ function Ngorongoro() {
             <p className="ngorongoro-section__eyebrow">Safari experiences</p>
             <h2 id="experiences-heading">Ways to explore Ngorongoro</h2>
             <p className="ngorongoro-section__intro">
-              From crater-floor game drives to cultural encounters — every experience
+              From crater-floor game drives to cultural encounters every experience
               reveals a different face of this UNESCO World Heritage site.
             </p>
           </Reveal>
@@ -490,7 +632,7 @@ function Ngorongoro() {
                 Ready to descend into the crater?
               </h2>
               <p>
-                Tell us your travel dates — we&apos;ll design a tailor-made
+                Tell us your travel dates we&apos;ll design a tailor-made
                 Ngorongoro safari with rim lodges, crater drives, and Northern
                 Circuit connections.
               </p>

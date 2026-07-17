@@ -1,14 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 
+const VARIANT_CLASS = {
+  up: '',
+  fade: 'reveal--fade',
+  left: 'reveal--left',
+  right: 'reveal--right',
+  scale: 'reveal--scale',
+  soft: 'reveal--soft',
+  blur: 'reveal--blur',
+};
+
 /**
- * Animates children when they scroll into view.
- * @param {string} [variant] - 'up' | 'fade' | 'left' | 'right' | 'scale'
+ * Animates children when they enter or leave the viewport (scroll up & down).
+ * @param {'up'|'fade'|'left'|'right'|'scale'|'soft'|'blur'} [variant]
+ * @param {number} [delay] - ms before animation starts
+ * @param {boolean} [once] - if true, animate only the first time (default false)
  */
 function Reveal({
   children,
   className = '',
   variant = 'up',
   delay = 0,
+  once = false,
   as: Tag = 'div',
   ...props
 }) {
@@ -17,7 +30,7 @@ function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) return undefined;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
@@ -25,48 +38,34 @@ function Reveal({
       return undefined;
     }
 
-    const markVisibleIfInView = () => {
-      const rect = el.getBoundingClientRect();
-      const inView = rect.top < window.innerHeight - 48 && rect.bottom > 0;
-      if (inView) {
-        setVisible(true);
-        return true;
-      }
-      return false;
-    };
-
-    if (markVisibleIfInView()) {
-      return undefined;
-    }
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.disconnect();
+          if (once) {
+            observer.disconnect();
+          }
+        } else if (!once) {
+          setVisible(false);
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -48px 0px' }
+      {
+        threshold: 0.15,
+        /* Trigger a bit early so the motion is fully visible in-frame */
+        rootMargin: '0px 0px -6% 0px',
+      }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [once]);
 
-  const variantClass =
-    variant === 'fade'
-      ? 'reveal--fade'
-      : variant === 'left'
-        ? 'reveal--left'
-        : variant === 'right'
-          ? 'reveal--right'
-          : variant === 'scale'
-            ? 'reveal--scale'
-            : '';
+  const variantClass = VARIANT_CLASS[variant] ?? '';
 
   return (
     <Tag
       ref={ref}
+      data-reveal=""
       className={`reveal ${variantClass} ${visible ? 'reveal--visible' : ''} ${className}`.trim()}
       style={{ '--reveal-delay': `${delay}ms` }}
       {...props}

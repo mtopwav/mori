@@ -11,7 +11,7 @@ export const LOCATIONS = [
     coordinates: { lat: -2.333, lng: 34.833 },
     tags: ['safari', 'wildlife', 'great-migration'],
     summary:
-      'Endless plains and Africa’s greatest wildlife spectacle — including the annual wildebeest migration.',
+      'Endless plains and Africa’s greatest wildlife spectacle including the annual wildebeest migration.',
   },
   {
     id: 'ngorongoro',
@@ -29,7 +29,7 @@ export const LOCATIONS = [
     coordinates: { lat: -3.067, lng: 37.35 },
     tags: ['trekking', 'adventure', 'mountain'],
     summary:
-      'Africa’s highest peak — multi-day climbs through rainforest, moorland, and alpine desert.',
+      'Africa’s highest peak multi-day climbs through rainforest, moorland, and alpine desert.',
   },
   {
     id: 'tarangire',
@@ -56,7 +56,7 @@ export const LOCATIONS = [
     coordinates: { lat: -3.3869, lng: 36.683 },
     tags: ['city', 'gateway'],
     summary:
-      'Safari gateway at the foot of Mount Meru — ideal for pre- and post-tour stays.',
+      'Safari gateway at the foot of Mount Meru ideal for pre- and post-tour stays.',
   },
   {
     id: 'ruaha',
@@ -65,7 +65,7 @@ export const LOCATIONS = [
     coordinates: { lat: -7.5, lng: 34.8 },
     tags: ['safari', 'wildlife', 'remote'],
     summary:
-      'Tanzania’s largest national park — rugged wilderness with lions, elephants, and wild dogs.',
+      'Tanzania’s largest national park rugged wilderness with lions, elephants, and wild dogs.',
   },
   {
     id: 'nyerere',
@@ -74,7 +74,7 @@ export const LOCATIONS = [
     coordinates: { lat: -7.8, lng: 38.5 },
     tags: ['safari', 'boat-safari', 'wildlife'],
     summary:
-      'Formerly Selous — vast reserve with Rufiji River boat safaris and walking tours.',
+      'Formerly Selous vast reserve with Rufiji River boat safaris and walking tours.',
   },
   {
     id: 'mikumi',
@@ -83,7 +83,7 @@ export const LOCATIONS = [
     coordinates: { lat: -7.4, lng: 37.0 },
     tags: ['safari', 'wildlife'],
     summary:
-      'Accessible southern park on the highway to Dar es Salaam — strong wildlife year-round.',
+      'Accessible southern park on the highway to Dar es Salaam strong wildlife year-round.',
   },
   {
     id: 'udzungwa',
@@ -92,7 +92,7 @@ export const LOCATIONS = [
     coordinates: { lat: -7.85, lng: 36.85 },
     tags: ['trekking', 'rainforest', 'primates'],
     summary:
-      'Eastern Arc rainforest — hike to Sanje Falls and track endemic primates and birds.',
+      'Eastern Arc rainforest hike to Sanje Falls and track endemic primates and birds.',
   },
   {
     id: 'mahale',
@@ -101,7 +101,7 @@ export const LOCATIONS = [
     coordinates: { lat: -6.25, lng: 29.95 },
     tags: ['chimpanzees', 'trekking', 'lake'],
     summary:
-      'Remote park on Lake Tanganyika — trek to observe wild chimpanzees in forested mountains.',
+      'Remote park on Lake Tanganyika trek to observe wild chimpanzees in forested mountains.',
   },
   {
     id: 'gombe',
@@ -110,7 +110,7 @@ export const LOCATIONS = [
     coordinates: { lat: -4.65, lng: 29.583 },
     tags: ['chimpanzees', 'trekking'],
     summary:
-      'Jane Goodall’s research site — intimate chimpanzee trekking along Lake Tanganyika.',
+      'Jane Goodall’s research site intimate chimpanzee trekking along Lake Tanganyika.',
   },
   {
     id: 'zanzibar',
@@ -119,16 +119,7 @@ export const LOCATIONS = [
     coordinates: { lat: -6.165, lng: 39.199 },
     tags: ['beach', 'culture', 'island'],
     summary:
-      'Historic Stone Town, spice farms, and white-sand beaches — perfect after a safari.',
-  },
-  {
-    id: 'mafia',
-    name: 'Mafia Island',
-    regionId: 'coastal',
-    coordinates: { lat: -7.917, lng: 39.667 },
-    tags: ['beach', 'diving', 'island'],
-    summary:
-      'Quiet reefs, whale sharks, and unspoiled beaches — a slower-paced island escape off the southern coast.',
+      'Historic Stone Town, spice farms, and white-sand beaches perfect after a safari.',
   },
   {
     id: 'dar-es-salaam',

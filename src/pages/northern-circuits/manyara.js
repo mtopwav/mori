@@ -45,7 +45,9 @@ function ManyaraHeroSlideshow({ slides, fallback }) {
           }`}
         >
           <img
-            className="manyara-hero__slide"
+            className={`manyara-hero__slide${
+              index === activeIndex ? ' manyara-hero__slide--playing' : ''
+            }`}
             src={slide.src}
             alt=""
             loading={index === 0 ? 'eager' : 'lazy'}
@@ -179,6 +181,41 @@ const GALLERY_IMAGES = [
   { src: MANYARA_IMAGES.forest, caption: 'Groundwater Forest' },
   { src: MANYARA_IMAGES.riftValley, caption: 'Rift Valley Views' },
   { src: MANYARA_IMAGES.escarpment, caption: 'Great Rift Escarpment' },
+];
+
+const SAFARI_PACKAGES = [
+  {
+    image: MANYARA_IMAGES.lake,
+    title: 'Manyara Half-Day Safari',
+    duration: '½–1 day',
+    tag: 'Day trip',
+    text: 'A compact game drive from Arusha perfect for flamingos, forest wildlife, and Rift Valley viewpoints en route north.',
+    highlights: ['Arusha pickup', 'Lake shore drive', 'Forest loop'],
+  },
+  {
+    image: MANYARA_IMAGES.forest,
+    title: 'Manyara Overnight Escape',
+    duration: '2 days',
+    tag: 'Short safari',
+    text: 'Stay near the park gate for sunset lake views and a full morning among elephants, baboons, and birdlife.',
+    highlights: ['Lodge near Mto wa Mbu', 'Sunrise drive', 'Village / cultural option'],
+  },
+  {
+    image: MANYARA_IMAGES.wildlife,
+    title: 'Manyara & Tarangire Combo',
+    duration: '3–4 days',
+    tag: 'Classic combo',
+    text: 'Pair Lake Manyara\'s groundwater forest with Tarangire\'s elephants and baobabs two contrasting parks in one trip.',
+    highlights: ['Two parks', 'Birdlife focus', 'Escarpment views'],
+  },
+  {
+    image: MANYARA_IMAGES.escarpment,
+    title: 'Northern Circuit Stopover',
+    duration: '5–7 days',
+    tag: 'Most popular',
+    text: 'Open with Tarangire and Manyara, then continue to Ngorongoro Crater and the Serengeti the classic northern route.',
+    highlights: ['Multi-park itinerary', 'Private 4×4', 'Flexible lodges'],
+  },
 ];
 
 const GETTING_THERE_ROUTES = [
@@ -329,6 +366,52 @@ function Manyara() {
               <span className="manyara-overview__image-accent" aria-hidden="true" />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ──── Safari packages ──── */}
+      <section
+        id="manyara-packages"
+        className="manyara-section manyara-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="manyara-section__header">
+            <p className="manyara-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Lake Manyara safari packages</h2>
+            <p className="manyara-section__intro">
+              From a half-day stopover to a full Northern Circuit journey each
+              package is tailored to your dates, lodge style, and travel pace.
+            </p>
+          </Reveal>
+          <ul className="manyara-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="manyara-packages__card"
+                delay={index * 100}
+              >
+                <div className="manyara-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="manyara-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="manyara-packages__card-body">
+                  <span className="manyara-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="manyara-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="manyara-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 

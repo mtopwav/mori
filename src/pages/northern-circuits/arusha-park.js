@@ -49,7 +49,9 @@ function ArushaParkHeroSlideshow({ slides, fallback }) {
           }`}
         >
           <img
-            className="arusha-park-hero__slide"
+            className={`arusha-park-hero__slide${
+              index === activeIndex ? ' arusha-park-hero__slide--playing' : ''
+            }`}
             src={slide.src}
             alt=""
             loading={index === 0 ? 'eager' : 'lazy'}
@@ -183,6 +185,41 @@ const GALLERY_IMAGES = [
   { src: ARUSHA_IMAGES.forest, caption: 'Montane Forest' },
   { src: ARUSHA_IMAGES.crater, caption: 'Ngurdoto Crater' },
   { src: ARUSHA_IMAGES.overview, caption: 'Meru Foothills' },
+];
+
+const SAFARI_PACKAGES = [
+  {
+    image: ARUSHA_IMAGES.lake,
+    title: 'Arusha Day Safari',
+    duration: '1 day',
+    tag: 'Day trip',
+    text: 'A full day from Arusha town Momella Lakes, forest game drives, and Ngurdoto Crater viewpoints in Tanzania\'s gateway park.',
+    highlights: ['Arusha pickup', 'Lakes & forest loop', 'Crater rim stop'],
+  },
+  {
+    image: ARUSHA_IMAGES.forest,
+    title: 'Walk & Canoe Escape',
+    duration: '1–2 days',
+    tag: 'Active safari',
+    text: 'Combine a guided montane forest walk with canoeing on Momella Lakes a rare hands-on safari close to town.',
+    highlights: ['Guided walk', 'Canoe safari', 'Colobus & birds'],
+  },
+  {
+    image: ARUSHA_IMAGES.hero,
+    title: 'Meru Trek Opener',
+    duration: '3–5 days',
+    tag: 'Safari + trek',
+    text: 'Start with a park game drive, then climb Mount Meru for crater-rim views the smart acclimatisation trip before Kilimanjaro.',
+    highlights: ['Park intro day', 'Mount Meru trek', 'Arusha staging'],
+  },
+  {
+    image: ARUSHA_IMAGES.wildlife,
+    title: 'Northern Circuit Starter',
+    duration: '5–7 days',
+    tag: 'Most popular',
+    text: 'Open with Arusha National Park, then continue to Tarangire, Manyara, Ngorongoro, and the Serengeti.',
+    highlights: ['Multi-park itinerary', 'Private 4×4', 'Flexible lodges'],
+  },
 ];
 
 const GETTING_THERE_ROUTES = [
@@ -332,6 +369,52 @@ function ArushaPark() {
               <span className="arusha-park-overview__image-accent" aria-hidden="true" />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ──── Safari packages ──── */}
+      <section
+        id="arusha-park-packages"
+        className="arusha-park-section arusha-park-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="arusha-park-section__header">
+            <p className="arusha-park-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Arusha National Park packages</h2>
+            <p className="arusha-park-section__intro">
+              From a day trip to a Meru trek opener each package is tailored to
+              your dates, pace, and how you want to begin the Northern Circuit.
+            </p>
+          </Reveal>
+          <ul className="arusha-park-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="arusha-park-packages__card"
+                delay={index * 100}
+              >
+                <div className="arusha-park-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="arusha-park-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="arusha-park-packages__card-body">
+                  <span className="arusha-park-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="arusha-park-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="arusha-park-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 

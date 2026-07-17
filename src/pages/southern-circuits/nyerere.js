@@ -49,7 +49,9 @@ function NyerereHeroSlideshow({ slides, fallback }) {
           }`}
         >
           <img
-            className="nyerere-hero__slide"
+            className={`nyerere-hero__slide${
+              index === activeIndex ? ' nyerere-hero__slide--playing' : ''
+            }`}
             src={slide.src}
             alt=""
             loading={index === 0 ? 'eager' : 'lazy'}
@@ -183,6 +185,41 @@ const GALLERY_IMAGES = [
   { src: NYERERE_IMAGES.walking, caption: 'Riverine Bush' },
   { src: NYERERE_IMAGES.overview, caption: 'Wildebeest Herds' },
   { src: NYERERE_IMAGES.savanna, caption: 'Southern Wilderness' },
+];
+
+const SAFARI_PACKAGES = [
+  {
+    image: NYERERE_IMAGES.wildlife,
+    title: 'Nyerere Fly-In Escape',
+    duration: '3–4 days',
+    tag: 'Short safari',
+    text: 'Fly into a riverside camp for game drives through miombo woodland and sand rivers quiet wilderness close to Dar or Zanzibar.',
+    highlights: ['Park airstrip transfers', 'Game drives', 'Riverside lodge'],
+  },
+  {
+    image: NYERERE_IMAGES.river,
+    title: 'Rufiji Boat & Drive Safari',
+    duration: '4–5 days',
+    tag: 'River focus',
+    text: 'Mix dawn boat safaris on the Rufiji with afternoon drives hippos, crocs, and elephants in one classic Selous-style itinerary.',
+    highlights: ['Boat safaris', 'Vehicle game drives', 'Hippo lakes'],
+  },
+  {
+    image: NYERERE_IMAGES.walking,
+    title: 'Walking & Fly-Camp Adventure',
+    duration: '5–6 days',
+    tag: 'Active safari',
+    text: 'Track wildlife on foot with an armed ranger and sleep under canvas the intimate southern alternative to crowded northern circuits.',
+    highlights: ['Guided walks', 'Fly camping', 'Remote bush nights'],
+  },
+  {
+    image: NYERERE_IMAGES.savanna,
+    title: 'Southern Circuit Wild South',
+    duration: '7–10 days',
+    tag: 'Most popular',
+    text: 'Combine Nyerere with Ruaha or Mikumi for Africa\'s last great unfenced wilderness boat, walk, and fly-in lodges across the south.',
+    highlights: ['Multi-park fly-ins', 'Boat + walking', 'Wild dog country'],
+  },
 ];
 
 const GETTING_THERE_ROUTES = [
@@ -333,6 +370,51 @@ function Nyerere() {
               <span className="nyerere-overview__image-accent" aria-hidden="true" />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="nyerere-packages"
+        className="nyerere-section nyerere-packages"
+        aria-labelledby="packages-heading"
+      >
+        <div className="page-container">
+          <Reveal className="nyerere-section__header">
+            <p className="nyerere-section__eyebrow">Safari packages</p>
+            <h2 id="packages-heading">Nyerere safari packages</h2>
+            <p className="nyerere-section__intro">
+              From a short fly-in escape to a full Southern Circuit journey
+              each package is tailored to your dates, camp style, and pace.
+            </p>
+          </Reveal>
+          <ul className="nyerere-packages__grid">
+            {SAFARI_PACKAGES.map((pkg, index) => (
+              <Reveal
+                key={pkg.title}
+                as="li"
+                className="nyerere-packages__card"
+                delay={index * 100}
+              >
+                <div className="nyerere-packages__card-image">
+                  <SafeImage src={pkg.image} alt={pkg.title} />
+                  <span className="nyerere-packages__duration">{pkg.duration}</span>
+                </div>
+                <div className="nyerere-packages__card-body">
+                  <span className="nyerere-packages__tag">{pkg.tag}</span>
+                  <h3>{pkg.title}</h3>
+                  <p>{pkg.text}</p>
+                  <ul className="nyerere-packages__highlights">
+                    {pkg.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a className="nyerere-packages__cta" href="#contact">
+                    Enquire about this package →
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 

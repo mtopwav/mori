@@ -152,7 +152,7 @@ const EXPERIENCE_CARDS = [
     paragraphs: [
       'The most memorable Tanzania trips combine experiences safari drama, mountain challenge, cultural connection, and island calm in one seamless journey.',
       'Imagine a few days of game drives, a cultural immersion day, then barefoot evenings on Zanzibar. Or arrive for Kilimanjaro, warm up with Materuni Waterfalls and Chagga culture (the first climbers of the mountain), summit Uhuru Peak, continue on safari, and finish with a beach escape on Zanzibar.',
-      'Mount Meru + safari, Southern Circuit + beach, or Northern parks + day trips we design combinations that flow naturally, with smart logistics and the right pace for you.',
+      'Mount Kilimanjaro or Meru + safari, Southern Circuit + beach, or Northern parks + day trips we design combinations that flow naturally, with smart logistics and the right pace for you.',
       'Ready for a full Tanzania story? Explore how we blend destinations into one unforgettable itinerary.',
     ],
     ctaLabel: 'Build your combination',

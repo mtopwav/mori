@@ -4,7 +4,6 @@ import './packages.css';
 import {
   DESTINATION_IMAGES,
   IMAGE_FALLBACK,
-  SAFARI_HERO_SLIDES,
   SAFARI_PAGE_IMAGES,
   ZANZIBAR_PAGE_IMAGES,
 } from '../../data/destinationImages';
@@ -29,6 +28,27 @@ function SafeImage({ src, alt, className, loading = 'lazy' }) {
     />
   );
 }
+
+const PACKAGES_HERO_SLIDES = [
+  {
+    id: 'beach-sunset',
+    src: 'https://images.pexels.com/photos/34011241/pexels-photo-34011241.jpeg?auto=compress&cs=tinysrgb&w=1920',
+  },
+  {
+    id: 'mountain-trail',
+    src: 'https://images.pexels.com/photos/15993988/pexels-photo-15993988.jpeg?auto=compress&cs=tinysrgb&w=1920',
+  },
+  {
+    id: 'wildlife-tree',
+    src: 'https://images.pexels.com/photos/1931293/pexels-photo-1931293.jpeg?auto=compress&cs=tinysrgb&w=1920',
+  },
+  {
+    id: 'manyara-safari',
+    src: 'https://images.pexels.com/photos/18117636/pexels-photo-18117636.jpeg?auto=compress&cs=tinysrgb&w=1920',
+  },
+];
+
+const HERO_SLIDE_INTERVAL_MS = 5500;
 
 const PACKAGE_STATS = [
   { value: '3-14', label: 'Day options' },
@@ -170,10 +190,17 @@ const PLANNING_STEPS = [
 ];
 
 function Packages() {
-  const heroSlide = SAFARI_HERO_SLIDES[2] ?? SAFARI_HERO_SLIDES[0];
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroSlideIndex((current) => (current + 1) % PACKAGES_HERO_SLIDES.length);
+    }, HERO_SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
   }, []);
 
   const scrollToPackages = () => {
@@ -184,12 +211,17 @@ function Packages() {
     <div className="packages-page">
       <section className="packages-hero" aria-labelledby="packages-hero-heading">
         <div className="packages-hero__media" aria-hidden="true">
-          <SafeImage
-            className="packages-hero__image"
-            src={heroSlide.src}
-            alt=""
-            loading="eager"
-          />
+          {PACKAGES_HERO_SLIDES.map((slide, index) => (
+            <SafeImage
+              key={slide.id}
+              className={`packages-hero__image${
+                index === heroSlideIndex ? ' packages-hero__image--active' : ''
+              }`}
+              src={slide.src}
+              alt=""
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+          ))}
           <div className="packages-hero__overlay" />
         </div>
         <div className="page-container packages-hero__container">

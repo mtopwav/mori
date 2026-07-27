@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Reveal from '../components/Reveal';
 import HeroSlideshow from '../components/HeroSlideshow';
+import SafeImage from '../components/SafeImage';
 import './home.css';
 import {
   DESTINATION_IMAGES,
@@ -15,6 +16,7 @@ import {
   getLocalBusinessReviewSchema,
 } from '../data/googleBusiness';
 import { getLocationById, getLocationsGroupedByRegion } from '../data/locations';
+import { preloadImage } from '../utils/imageLoading';
 import safarisCultural from '../assets/images/safaris-cultural.jpg';
 import homeHeroCombo from '../assets/images/home-hero-13.jpg';
 
@@ -195,27 +197,6 @@ const HOME_PACKAGES = [
   },
 ];
 
-function SafeImage({ src, alt, className, loading = 'lazy' }) {
-  const [imgSrc, setImgSrc] = useState(src);
-
-  const handleError = () => {
-    if (imgSrc !== IMAGE_FALLBACK) {
-      setImgSrc(IMAGE_FALLBACK);
-    }
-  };
-
-  return (
-    <img
-      className={className}
-      src={imgSrc}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={handleError}
-    />
-  );
-}
-
 function resolveDestination(config) {
   const loc = config.locationId ? getLocationById(config.locationId) : null;
   const id = config.id ?? config.locationId;
@@ -366,6 +347,10 @@ function Home() {
   const locationGroups = getLocationsGroupedByRegion();
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const heroSlide = HERO_SLIDES[heroSlideIndex] ?? HERO_SLIDES[0];
+
+  useEffect(() => {
+    preloadImage(HERO_IMAGE);
+  }, []);
 
   return (
     <div className="home">

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
+import HeroSlideshow from '../../components/HeroSlideshow';
+import SafeImage from '../../components/SafeImage';
 import './safaris.css';
 import {
   IMAGE_FALLBACK,
@@ -13,85 +15,6 @@ import {
 } from '../../data/destinationImages';
 
 const SAFARI_IMAGES = SAFARI_PAGE_IMAGES;
-const HERO_SLIDE_INTERVAL_MS = 5500;
-
-function SafarisHeroSlideshow({ slides, fallback, onSlideChange }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    onSlideChange?.(activeIndex);
-  }, [activeIndex, onSlideChange]);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || slides.length <= 1) {
-      return undefined;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, HERO_SLIDE_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
-  const handleError = (event) => {
-    if (fallback && event.currentTarget.src !== fallback) {
-      event.currentTarget.src = fallback;
-    }
-  };
-
-  return (
-    <div className="safaris-hero__slideshow">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.label}
-          className={`safaris-hero__slide-frame${
-            index === activeIndex ? ' safaris-hero__slide-frame--active' : ''
-          }`}
-        >
-          <img
-            className="safaris-hero__slide"
-            src={slide.src}
-            alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            decoding={index === 0 ? 'sync' : 'async'}
-            style={{ objectPosition: slide.position }}
-            onError={handleError}
-          />
-        </div>
-      ))}
-      <div className="safaris-hero__indicators" aria-hidden="true">
-        {slides.map((slide, index) => (
-          <span
-            key={slide.label}
-            className={`safaris-hero__dot${
-              index === activeIndex ? ' safaris-hero__dot--active' : ''
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SafeImage({ src, alt, className, loading = 'lazy' }) {
-  const [imgSrc, setImgSrc] = useState(src);
-  const handleError = () => {
-    if (imgSrc !== IMAGE_FALLBACK) setImgSrc(IMAGE_FALLBACK);
-  };
-  return (
-    <img
-      className={className}
-      src={imgSrc}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={handleError}
-    />
-  );
-}
 
 const HERO_STATS = [
   { value: '22', label: 'National parks', delay: 0 },
@@ -251,7 +174,8 @@ function Safaris() {
     <div className="safaris">
       <section className="safaris-hero" aria-labelledby="safaris-hero-heading">
         <div className="safaris-hero__media" aria-hidden="true">
-          <SafarisHeroSlideshow
+          <HeroSlideshow
+            classPrefix="safaris-hero"
             slides={SAFARI_HERO_SLIDES}
             fallback={IMAGE_FALLBACK}
             onSlideChange={setHeroSlideIndex}

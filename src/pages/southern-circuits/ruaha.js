@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
+import HeroSlideshow from '../../components/HeroSlideshow';
+import SafeImage from '../../components/SafeImage';
 import './ruaha.css';
 import {
   IMAGE_FALLBACK,
@@ -15,83 +17,6 @@ import rhinoFace from '../../assets/images/rhino-face.jpg';
 import giraffeSavanna from '../../assets/images/hero-giraffe.jpg';
 
 const RUAHA_IMAGES = RUAHA_PAGE_IMAGES;
-const HERO_SLIDE_INTERVAL_MS = 5500;
-
-function RuahaHeroSlideshow({ slides, fallback }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || slides.length <= 1) {
-      return undefined;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, HERO_SLIDE_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
-  const handleError = (event) => {
-    if (fallback && event.currentTarget.src !== fallback) {
-      event.currentTarget.src = fallback;
-    }
-  };
-
-  return (
-    <div className="ruaha-hero__slideshow">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.label}
-          className={`ruaha-hero__slide-frame${
-            index === activeIndex ? ' ruaha-hero__slide-frame--active' : ''
-          }`}
-        >
-          <img
-            className={`ruaha-hero__slide${
-              index === activeIndex ? ' ruaha-hero__slide--playing' : ''
-            }`}
-            src={slide.src}
-            alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            decoding={index === 0 ? 'sync' : 'async'}
-            style={{ objectPosition: slide.position }}
-            onError={handleError}
-          />
-        </div>
-      ))}
-      <div className="ruaha-hero__indicators" aria-hidden="true">
-        {slides.map((slide, index) => (
-          <span
-            key={slide.label}
-            className={`ruaha-hero__dot${
-              index === activeIndex ? ' ruaha-hero__dot--active' : ''
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SafeImage({ src, alt, className, loading = 'lazy' }) {
-  const [imgSrc, setImgSrc] = useState(src);
-  const handleError = () => {
-    if (imgSrc !== IMAGE_FALLBACK) setImgSrc(IMAGE_FALLBACK);
-  };
-  return (
-    <img
-      className={className}
-      src={imgSrc}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={handleError}
-    />
-  );
-}
 
 const HERO_STATS = [
   { value: '20,226', label: 'km² of wilderness', delay: 0 },
@@ -272,7 +197,7 @@ function Ruaha() {
     <div className="ruaha">
       <section className="ruaha-hero" aria-labelledby="ruaha-hero-heading">
         <div className="ruaha-hero__media" aria-hidden="true">
-          <RuahaHeroSlideshow slides={RUAHA_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
+          <HeroSlideshow classPrefix="ruaha-hero" slides={RUAHA_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
           <div className="ruaha-hero__overlay" />
         </div>
         <div className="page-container ruaha-hero__container">

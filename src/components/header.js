@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './header.css';
-import moriLogo from '../assets/images/mori_logo.png';
+import moriLogo from '../assets/images/mori_logo-removebg-preview.png';
 
 const NORTHERN_CIRCUIT_LINKS = [
   { label: 'Serengeti', href: '#serengeti' },

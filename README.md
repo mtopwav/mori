@@ -1,70 +1,91 @@
-# Getting Started with Create React App
+# Mori Tours Website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Tanzania safari and travel website built with React (Create React App).
 
-## Available Scripts
+**Production domain:** [https://moritours.com](https://moritours.com)
 
-In the project directory, you can run:
+## Local development
 
-### `npm start`
+```bash
+npm install
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Production build
 
-### `npm test`
+```bash
+npm install
+npm run build
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The optimized static site is output to the `build/` folder.
 
-### `npm run build`
+Preview the production build locally:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run preview
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Environment variables
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Copy `.env.example` to `.env` before building if you use optional features:
 
-### `npm run eject`
+```bash
+cp .env.example .env
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Variable | Required | Description |
+| --- | --- | --- |
+| `REACT_APP_GOOGLE_PLACE_ID` | No | Google Business Place ID for direct review links |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Deploy to moritours.com (LiteSpeed / cPanel)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The site is hosted on LiteSpeed. After building locally:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Run `npm run build` in this folder (`frontend/mori`).
+2. Open cPanel File Manager or connect via FTP.
+3. Upload **everything inside** `build/` to the domain web root (`public_html` or the `moritours.com` document root).
+4. Confirm these files are in the root (not a subfolder):
+   - `index.html`
+   - `.htaccess`
+   - `robots.txt`
+   - `sitemap.xml`
+   - `static/` folder
+5. Enable SSL/HTTPS for `moritours.com` and `www.moritours.com` in your hosting panel.
+6. Visit [https://moritours.com](https://moritours.com) — the home page should load.
 
-## Learn More
+The `.htaccess` file redirects `www.moritours.com` to `https://moritours.com` and forces HTTPS.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Netlify
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Connect this repository.
+2. Set base directory to `frontend/mori` if deploying from the monorepo root.
+3. Build command: `npm run build`
+4. Publish directory: `build`
+5. `netlify.toml` is already configured.
 
-### Code Splitting
+### Vercel
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. Import the project and set root to `frontend/mori`.
+2. `vercel.json` is already configured.
 
-### Analyzing the Bundle Size
+## Before going live
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- [ ] Add `REACT_APP_GOOGLE_PLACE_ID` in production env if using Google review links
+- [ ] Enable SSL/HTTPS on moritours.com
+- [ ] Test contact links: WhatsApp, both emails in the footer
+- [ ] Test hash routes: `https://moritours.com/#packages`, `#safaris`, etc.
 
-### Making a Progressive Web App
+## Project structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+  config/       Site URL and contact constants
+  components/   Header, footer, shared UI
+  pages/        Home, packages, safaris, destinations
+  data/         Locations, images, Google Business config
+public/         Static assets, SEO files, hosting rules
+build/          Production output (generated, do not edit)
+```

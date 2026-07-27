@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
+import HeroSlideshow from '../../components/HeroSlideshow';
+import SafeImage from '../../components/SafeImage';
 import './mikumi.css';
 import {
   IMAGE_FALLBACK,
@@ -15,83 +17,6 @@ import wilddogFace from '../../assets/images/wilddog-face.jpg';
 import eagleFace from '../../assets/images/eagle-face.jpg';
 
 const MIKUMI_IMAGES = MIKUMI_PAGE_IMAGES;
-const HERO_SLIDE_INTERVAL_MS = 5500;
-
-function MikumiHeroSlideshow({ slides, fallback }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || slides.length <= 1) {
-      return undefined;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, HERO_SLIDE_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
-  const handleError = (event) => {
-    if (fallback && event.currentTarget.src !== fallback) {
-      event.currentTarget.src = fallback;
-    }
-  };
-
-  return (
-    <div className="mikumi-hero__slideshow">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.label}
-          className={`mikumi-hero__slide-frame${
-            index === activeIndex ? ' mikumi-hero__slide-frame--active' : ''
-          }`}
-        >
-          <img
-            className={`mikumi-hero__slide${
-              index === activeIndex ? ' mikumi-hero__slide--playing' : ''
-            }`}
-            src={slide.src}
-            alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            decoding={index === 0 ? 'sync' : 'async'}
-            style={{ objectPosition: slide.position }}
-            onError={handleError}
-          />
-        </div>
-      ))}
-      <div className="mikumi-hero__indicators" aria-hidden="true">
-        {slides.map((slide, index) => (
-          <span
-            key={slide.label}
-            className={`mikumi-hero__dot${
-              index === activeIndex ? ' mikumi-hero__dot--active' : ''
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SafeImage({ src, alt, className, loading = 'lazy' }) {
-  const [imgSrc, setImgSrc] = useState(src);
-  const handleError = () => {
-    if (imgSrc !== IMAGE_FALLBACK) setImgSrc(IMAGE_FALLBACK);
-  };
-  return (
-    <img
-      className={className}
-      src={imgSrc}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={handleError}
-    />
-  );
-}
 
 const HERO_STATS = [
   { value: '3,230', label: 'km² of wilderness', delay: 0 },
@@ -269,7 +194,7 @@ function Mikumi() {
     <div className="mikumi">
       <section className="mikumi-hero" aria-labelledby="mikumi-hero-heading">
         <div className="mikumi-hero__media" aria-hidden="true">
-          <MikumiHeroSlideshow slides={MIKUMI_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
+          <HeroSlideshow classPrefix="mikumi-hero" slides={MIKUMI_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
           <div className="mikumi-hero__overlay" />
         </div>
         <div className="page-container mikumi-hero__container">

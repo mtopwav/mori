@@ -1,7 +1,8 @@
 import './footer.css';
 import Reveal from './Reveal';
+import { CONTACT_EMAILS, WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config/site';
 import { getDestinationZoneHash, getLocationById } from '../data/locations';
-import moriLogo from '../assets/images/mori_logo.png';
+import moriLogo from '../assets/images/mori_logo-removebg-preview.png';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -22,9 +23,6 @@ const FEATURED_DESTINATIONS = [
 ].map((id) => getLocationById(id)).filter(Boolean);
 
 const CURRENT_YEAR = new Date().getFullYear();
-const WHATSAPP_NUMBER = '255765186646';
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-const PHONE_DISPLAY = '+255 765 186 646';
 
 function FooterLogo() {
   return (
@@ -65,12 +63,19 @@ function Footer() {
               </svg>
               WhatsApp us
             </a>
-            <a className="site-footer__btn site-footer__btn--email" href="mailto:info@moritours.co.tz">
+            <a className="site-footer__btn site-footer__btn--email" href={CONTACT_EMAILS[0].href}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,13 2,6" />
               </svg>
-              Email us
+              {CONTACT_EMAILS[0].label}
+            </a>
+            <a className="site-footer__btn site-footer__btn--email" href={CONTACT_EMAILS[1].href}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              {CONTACT_EMAILS[1].label}
             </a>
           </Reveal>
         </div>
@@ -171,9 +176,11 @@ function Footer() {
                   </span>
                   <div>
                     <span className="site-footer__contact-label">Email</span>
-                    <p>
-                      <a href="mailto:morisafaris@gmail.com">morisafaris@gmail.com</a>
-                    </p>
+                    {CONTACT_EMAILS.map((email) => (
+                      <p key={email.label}>
+                        <a href={email.href}>{email.label}</a>
+                      </p>
+                    ))}
                   </div>
                 </div>
                 <div className="site-footer__contact-item">
@@ -186,7 +193,7 @@ function Footer() {
                     <span className="site-footer__contact-label">WhatsApp</span>
                     <p>
                       <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                        {PHONE_DISPLAY}
+                        {WHATSAPP_DISPLAY}
                       </a>
                     </p>
                   </div>

@@ -1,84 +1,11 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
+import HeroSlideshow from '../../components/HeroSlideshow';
+import SafeImage from '../../components/SafeImage';
 import './kilimanjaro.css';
 import { IMAGE_FALLBACK, KILIMANJARO_HERO_SLIDES, KILIMANJARO_PAGE_IMAGES } from '../../data/destinationImages';
 
 const KILI_IMAGES = KILIMANJARO_PAGE_IMAGES;
-const HERO_SLIDE_INTERVAL_MS = 5500;
-
-function KilimanjaroHeroSlideshow({ slides, fallback }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || slides.length <= 1) {
-      return undefined;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, HERO_SLIDE_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
-  const handleError = (event) => {
-    if (fallback && event.currentTarget.src !== fallback) {
-      event.currentTarget.src = fallback;
-    }
-  };
-
-  return (
-    <div className="kilimanjaro-hero__slideshow">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.label}
-          className={`kilimanjaro-hero__slide-frame${
-            index === activeIndex ? ' kilimanjaro-hero__slide-frame--active' : ''
-          }`}
-        >
-          <img
-            className="kilimanjaro-hero__slide"
-            src={slide.src}
-            alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            decoding={index === 0 ? 'sync' : 'async'}
-            style={{ objectPosition: slide.position }}
-            onError={handleError}
-          />
-        </div>
-      ))}
-      <div className="kilimanjaro-hero__indicators" aria-hidden="true">
-        {slides.map((slide, index) => (
-          <span
-            key={slide.label}
-            className={`kilimanjaro-hero__dot${
-              index === activeIndex ? ' kilimanjaro-hero__dot--active' : ''
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SafeImage({ src, alt, className, loading = 'lazy' }) {
-  const [imgSrc, setImgSrc] = useState(src);
-  const handleError = () => {
-    if (imgSrc !== IMAGE_FALLBACK) setImgSrc(IMAGE_FALLBACK);
-  };
-  return (
-    <img
-      className={className}
-      src={imgSrc}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={handleError}
-    />
-  );
-}
 
 const HERO_STATS = [
   { value: '5,895 m', label: 'Uhuru Peak', delay: 0 },
@@ -287,7 +214,7 @@ function Kilimanjaro() {
     <div className="kilimanjaro">
       <section className="kilimanjaro-hero" aria-labelledby="kilimanjaro-hero-heading">
         <div className="kilimanjaro-hero__media" aria-hidden="true">
-          <KilimanjaroHeroSlideshow slides={KILIMANJARO_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
+          <HeroSlideshow classPrefix="kilimanjaro-hero" slides={KILIMANJARO_HERO_SLIDES} fallback={IMAGE_FALLBACK} />
           <div className="kilimanjaro-hero__overlay" />
         </div>
         <div className="page-container kilimanjaro-hero__container">

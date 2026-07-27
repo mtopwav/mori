@@ -1,50 +1,30 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
+import SafeImage from '../../components/SafeImage';
 import './packages.css';
 import {
   DESTINATION_IMAGES,
-  IMAGE_FALLBACK,
   SAFARI_PAGE_IMAGES,
   ZANZIBAR_PAGE_IMAGES,
 } from '../../data/destinationImages';
-
-function SafeImage({ src, alt, className, loading = 'lazy' }) {
-  const [imgSrc, setImgSrc] = useState(src);
-
-  const handleError = () => {
-    if (imgSrc !== IMAGE_FALLBACK) {
-      setImgSrc(IMAGE_FALLBACK);
-    }
-  };
-
-  return (
-    <img
-      className={className}
-      src={imgSrc}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={handleError}
-    />
-  );
-}
+import { getHeroSlidesToLoad, preloadImage } from '../../utils/imageLoading';
 
 const PACKAGES_HERO_SLIDES = [
   {
     id: 'beach-sunset',
-    src: 'https://images.pexels.com/photos/34011241/pexels-photo-34011241.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    src: 'https://images.pexels.com/photos/34011241/pexels-photo-34011241.jpeg?auto=compress&cs=tinysrgb&w=1280',
   },
   {
     id: 'mountain-trail',
-    src: 'https://images.pexels.com/photos/15993988/pexels-photo-15993988.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    src: 'https://images.pexels.com/photos/15993988/pexels-photo-15993988.jpeg?auto=compress&cs=tinysrgb&w=1280',
   },
   {
     id: 'wildlife-tree',
-    src: 'https://images.pexels.com/photos/1931293/pexels-photo-1931293.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    src: 'https://images.pexels.com/photos/1931293/pexels-photo-1931293.jpeg?auto=compress&cs=tinysrgb&w=1280',
   },
   {
     id: 'manyara-safari',
-    src: 'https://images.pexels.com/photos/18117636/pexels-photo-18117636.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    src: 'https://images.pexels.com/photos/18117636/pexels-photo-18117636.jpeg?auto=compress&cs=tinysrgb&w=1280',
   },
 ];
 
@@ -203,6 +183,20 @@ function Packages() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    preloadImage(PACKAGES_HERO_SLIDES[0]?.src);
+  }, []);
+
+  useEffect(() => {
+    const nextIndex = (heroSlideIndex + 1) % PACKAGES_HERO_SLIDES.length;
+    preloadImage(PACKAGES_HERO_SLIDES[nextIndex]?.src);
+  }, [heroSlideIndex]);
+
+  const heroSlidesToLoad = getHeroSlidesToLoad(
+    heroSlideIndex,
+    PACKAGES_HERO_SLIDES.length,
+  );
+
   const scrollToPackages = () => {
     document.getElementById('packages-list')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -211,17 +205,24 @@ function Packages() {
     <div className="packages-page">
       <section className="packages-hero" aria-labelledby="packages-hero-heading">
         <div className="packages-hero__media" aria-hidden="true">
-          {PACKAGES_HERO_SLIDES.map((slide, index) => (
-            <SafeImage
-              key={slide.id}
-              className={`packages-hero__image${
-                index === heroSlideIndex ? ' packages-hero__image--active' : ''
-              }`}
-              src={slide.src}
-              alt=""
-              loading={index === 0 ? 'eager' : 'lazy'}
-            />
-          ))}
+          {PACKAGES_HERO_SLIDES.map((slide, index) => {
+            if (!heroSlidesToLoad.has(index)) return null;
+
+            const isActive = index === heroSlideIndex;
+            return (
+              <SafeImage
+                key={slide.id}
+                className={`packages-hero__image${
+                  isActive ? ' packages-hero__image--active' : ''
+                }`}
+                src={slide.src}
+                alt=""
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={isActive ? 'high' : 'auto'}
+                decoding={isActive ? 'sync' : 'async'}
+              />
+            );
+          })}
           <div className="packages-hero__overlay" />
         </div>
         <div className="page-container packages-hero__container">

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import Header from './components/header';
 import Footer from './components/footer';
+import WhatsAppFloat from './components/WhatsAppFloat';
 import Home from './pages/home';
 import Serengeti from './pages/northern-circuits/serengeti';
 import Ngorongoro from './pages/northern-circuits/ngorongoro';
@@ -68,6 +69,7 @@ function App() {
       <Header />
       {page}
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }

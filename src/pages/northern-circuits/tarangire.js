@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../../components/Reveal';
+import HeroSlideshow from '../../components/HeroSlideshow';
+import SafeImage from '../../components/SafeImage';
 import './tarangire.css';
 import {
   IMAGE_FALLBACK,
@@ -15,83 +17,6 @@ import wilddogFace from '../../assets/images/wilddog-face.jpg';
 import eagleFace from '../../assets/images/eagle-face.jpg';
 
 const TARANGIRE_IMAGES = TARANGIRE_PAGE_IMAGES;
-const HERO_SLIDE_INTERVAL_MS = 5500;
-
-function TarangireHeroSlideshow({ slides, fallback }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || slides.length <= 1) {
-      return undefined;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, HERO_SLIDE_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
-  const handleError = (event) => {
-    if (fallback && event.currentTarget.src !== fallback) {
-      event.currentTarget.src = fallback;
-    }
-  };
-
-  return (
-    <div className="tarangire-hero__slideshow">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.label}
-          className={`tarangire-hero__slide-frame${
-            index === activeIndex ? ' tarangire-hero__slide-frame--active' : ''
-          }`}
-        >
-          <img
-            className={`tarangire-hero__slide${
-              index === activeIndex ? ' tarangire-hero__slide--playing' : ''
-            }`}
-            src={slide.src}
-            alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            decoding={index === 0 ? 'sync' : 'async'}
-            style={{ objectPosition: slide.position }}
-            onError={handleError}
-          />
-        </div>
-      ))}
-      <div className="tarangire-hero__indicators" aria-hidden="true">
-        {slides.map((slide, index) => (
-          <span
-            key={slide.label}
-            className={`tarangire-hero__dot${
-              index === activeIndex ? ' tarangire-hero__dot--active' : ''
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SafeImage({ src, alt, className, loading = 'lazy' }) {
-  const [imgSrc, setImgSrc] = useState(src);
-  const handleError = () => {
-    if (imgSrc !== IMAGE_FALLBACK) setImgSrc(IMAGE_FALLBACK);
-  };
-  return (
-    <img
-      className={className}
-      src={imgSrc}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={handleError}
-    />
-  );
-}
 
 const HERO_STATS = [
   { value: '2,850', label: 'km² of wilderness', delay: 0 },
@@ -272,7 +197,8 @@ function Tarangire() {
     <div className="tarangire">
       <section className="tarangire-hero" aria-labelledby="tarangire-hero-heading">
         <div className="tarangire-hero__media" aria-hidden="true">
-          <TarangireHeroSlideshow
+          <HeroSlideshow
+            classPrefix="tarangire-hero"
             slides={TARANGIRE_HERO_SLIDES}
             fallback={IMAGE_FALLBACK}
           />

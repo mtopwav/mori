@@ -1269,8 +1269,37 @@
   }
 
   .kilimanjaro-gallery__grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 12rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.55rem;
+  }
+
+  .kilimanjaro-gallery__item,
+  .kilimanjaro-gallery__item:first-child {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .kilimanjaro-gallery__item:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .kilimanjaro-gallery__item::after {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(26, 26, 26, 0.55), transparent 52%);
+  }
+
+  .kilimanjaro-gallery__caption {
+    opacity: 1;
+    transform: none;
+    max-width: calc(100% - 1.25rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.62rem;
   }
 
   .kilimanjaro-wildlife__grid {
@@ -1308,14 +1337,27 @@
   }
 
   .kilimanjaro-gallery__grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 13rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.5rem;
   }
 
+  .kilimanjaro-gallery__item,
   .kilimanjaro-gallery__item:first-child {
     grid-column: span 1;
     grid-row: span 1;
-    min-height: 13rem;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .kilimanjaro-gallery__item:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 5 / 4;
+  }
+
+  .kilimanjaro-gallery__caption {
+    font-size: 0.58rem;
+    padding: 0.15rem 0.45rem;
   }
 
   .kilimanjaro-wildlife__grid {

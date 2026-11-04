@@ -1,24 +1,42 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Reveal from '../components/Reveal';
 import HeroSlideshow from '../components/HeroSlideshow';
 import SafeImage from '../components/SafeImage';
 import './home.css';
 import {
   DESTINATION_IMAGES,
-  HERO_IMAGE,
   HERO_SLIDES,
   IMAGE_FALLBACK,
   SAFARI_PAGE_IMAGES,
 } from '../data/destinationImages';
+import { HERO_BACKGROUND_VIDEOS } from '../data/media';
 import {
   getGoogleProfileUrl,
   getGoogleWriteReviewUrl,
   getLocalBusinessReviewSchema,
 } from '../data/googleBusiness';
 import { getLocationById, getLocationsGroupedByRegion } from '../data/locations';
-import { preloadImage } from '../utils/imageLoading';
-import safarisCultural from '../assets/images/safaris-cultural.jpg';
-import homeHeroCombo from '../assets/images/home-hero-13.jpg';
+
+const HOME_HERO_VIDEOS = [
+  {
+    ...HERO_SLIDES[2],
+    kind: 'video',
+    src: HERO_BACKGROUND_VIDEOS[0],
+    label: 'Cheetah on safari',
+  },
+  {
+    ...HERO_SLIDES[3],
+    kind: 'video',
+    src: HERO_BACKGROUND_VIDEOS[1],
+    label: 'Animals gathered at the water',
+  },
+  {
+    ...HERO_SLIDES[1],
+    kind: 'video',
+    src: HERO_BACKGROUND_VIDEOS[2],
+    label: 'Lion standing in the field',
+  },
+];
 
 const REGION_LABELS = {
   northern: 'Northern Circuit',
@@ -138,7 +156,7 @@ const EXPERIENCE_CARDS = [
   {
     id: 'cultural-tours',
     title: 'Cultural Tours',
-    image: safarisCultural,
+    image: SAFARI_PAGE_IMAGES.cultural,
     paragraphs: [
       'Tanzania is home to more than 120 tribes a living tapestry of languages, traditions, and ways of life. In the north, travellers often meet Maasai, Datoga, Hadzabe, and Chagga communities.',
       'Our cultural tours are immersive, respectful experiences. You learn about history, daily life, livelihoods, cuisine, traditional drinks, dance, and unique practices of the community you visit guided in a way that supports local hosts.',
@@ -150,7 +168,7 @@ const EXPERIENCE_CARDS = [
   {
     id: 'combination',
     title: 'Combination',
-    image: homeHeroCombo,
+    image: HERO_SLIDES[12].src,
     paragraphs: [
       'The most memorable Tanzania trips combine experiences safari drama, mountain challenge, cultural connection, and island calm in one seamless journey.',
       'Imagine a few days of game drives, a cultural immersion day, then barefoot evenings on Zanzibar. Or arrive for Kilimanjaro, warm up with Materuni Waterfalls and Chagga culture (the first climbers of the mountain), summit Uhuru Peak, continue on safari, and finish with a beach escape on Zanzibar.',
@@ -346,20 +364,16 @@ function FeaturedDestinations({
 function Home() {
   const locationGroups = getLocationsGroupedByRegion();
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
-  const heroSlide = HERO_SLIDES[heroSlideIndex] ?? HERO_SLIDES[0];
-
-  useEffect(() => {
-    preloadImage(HERO_IMAGE);
-  }, []);
+  const heroSlide = HOME_HERO_VIDEOS[heroSlideIndex] ?? HOME_HERO_VIDEOS[0];
 
   return (
     <div className="home">
       <section className="home-hero" aria-labelledby="home-hero-heading">
         <div className="home-hero__media" aria-hidden="true">
           <HeroSlideshow
-            slides={HERO_SLIDES}
-            fallback={HERO_IMAGE}
+            slides={HOME_HERO_VIDEOS}
             onSlideChange={setHeroSlideIndex}
+            showIndicators={false}
           />
           <div className="home-hero__overlay" />
         </div>
@@ -419,7 +433,10 @@ function Home() {
               <Reveal
                 key={card.id}
                 as="li"
-                className="home-experiences__card"
+                className={`home-experiences__card${
+                  index % 2 === 1 ? ' home-experiences__card--reverse' : ''
+                }`}
+                variant={index % 2 === 1 ? 'left' : 'right'}
                 delay={index * 80}
               >
                 <div className="home-experiences__image">
@@ -463,7 +480,9 @@ function Home() {
               <Reveal
                 key={pkg.title}
                 as="li"
-                className="home-packages__card"
+                className={`home-packages__card${
+                  index === 0 || index === 3 ? ' home-packages__card--wide' : ''
+                }${index === 3 ? ' home-packages__card--wide-flip' : ''}`}
                 delay={index * 100}
               >
                 <div className="home-packages__card-image">
@@ -619,7 +638,9 @@ function Home() {
               <Reveal
                 key={destination.id}
                 as="li"
-                className="home-trekking__card"
+                className={`home-trekking__card${
+                  index === 0 ? ' home-trekking__card--lead' : ''
+                }`}
                 delay={index * 100}
               >
                 <a href={destination.href} className="home-trekking__link">

@@ -2,7 +2,7 @@
 
 Tanzania safari and travel website built with React (Create React App).
 
-**Production domain:** [https://moritours.com](https://moritours.com)
+**Production domain:** [https://mori.tours](https://mori.tours)
 
 ## Local development
 
@@ -40,23 +40,24 @@ cp .env.example .env
 | --- | --- | --- |
 | `REACT_APP_GOOGLE_PLACE_ID` | No | Google Business Place ID for direct review links |
 
-## Deploy to moritours.com (LiteSpeed / cPanel)
+## Deploy to mori.tours (LiteSpeed / cPanel)
 
-The site is hosted on LiteSpeed. After building locally:
+The site is hosted on LiteSpeed. Point the domain at that host, then build and upload:
 
-1. Run `npm run build` in this folder (`frontend/mori`).
-2. Open cPanel File Manager or connect via FTP.
-3. Upload **everything inside** `build/` to the domain web root (`public_html` or the `moritours.com` document root).
-4. Confirm these files are in the root (not a subfolder):
+1. At the registrar for `mori.tours`, set an A record for `@` and `www` to the server IP (or a CNAME for `www` to `mori.tours`).
+2. Run `npm run build` in this folder (`frontend/mori`).
+3. Open cPanel File Manager or connect via FTP.
+4. Upload **everything inside** `build/` to the domain web root (`public_html` or the `mori.tours` document root).
+5. Confirm these files are in the root (not a subfolder):
    - `index.html`
    - `.htaccess`
    - `robots.txt`
    - `sitemap.xml`
    - `static/` folder
-5. Enable SSL/HTTPS for `moritours.com` and `www.moritours.com` in your hosting panel.
-6. Visit [https://moritours.com](https://moritours.com) — the home page should load.
+6. Enable SSL/HTTPS for `mori.tours` and `www.mori.tours` in your hosting panel.
+7. Visit [https://mori.tours](https://mori.tours) — the home page should load.
 
-The `.htaccess` file redirects `www.moritours.com` to `https://moritours.com` and forces HTTPS.
+The `.htaccess` file redirects `www.mori.tours` and `moritours.com` to `https://mori.tours` and forces HTTPS.
 
 ### Netlify
 
@@ -74,9 +75,9 @@ The `.htaccess` file redirects `www.moritours.com` to `https://moritours.com` an
 ## Before going live
 
 - [ ] Add `REACT_APP_GOOGLE_PLACE_ID` in production env if using Google review links
-- [ ] Enable SSL/HTTPS on moritours.com
+- [ ] Enable SSL/HTTPS on mori.tours
 - [ ] Test contact links: WhatsApp, both emails in the footer
-- [ ] Test hash routes: `https://moritours.com/#packages`, `#safaris`, etc.
+- [ ] Test hash routes: `https://mori.tours/#packages`, `#safaris`, etc.
 
 ## Project structure
 

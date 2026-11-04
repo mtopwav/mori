@@ -5,12 +5,14 @@ import SafeImage from '../../components/SafeImage';
 import './serengeti.css';
 import { IMAGE_FALLBACK, SERENGETI_HERO_SLIDES, SERENGETI_PAGE_IMAGES } from '../../data/destinationImages';
 
-import serengetiSign from '../../assets/images/serengeti-sign.jpg';
-import elephantFace from '../../assets/images/elephant-face.jpg';
-import wildebeestFace from '../../assets/images/wildebeest-face.jpg';
-import rhinoFace from '../../assets/images/rhino-face.jpg';
-import wilddogFace from '../../assets/images/wilddog-face.jpg';
-import eagleFace from '../../assets/images/eagle-face.jpg';
+import { ANIMAL_MEDIA } from '../../data/media';
+
+const serengetiSign = ANIMAL_MEDIA.serengeti;
+const elephantFace = ANIMAL_MEDIA.elephant;
+const wildebeestFace = ANIMAL_MEDIA.wildebeest;
+const rhinoFace = ANIMAL_MEDIA.rhino;
+const wilddogFace = ANIMAL_MEDIA.wilddog;
+const eagleFace = ANIMAL_MEDIA.eagle;
 
 const SERENGETI_IMAGES = SERENGETI_PAGE_IMAGES;
 

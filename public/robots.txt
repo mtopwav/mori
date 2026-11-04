@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moritours.com/sitemap.xml
+Sitemap: https://mori.tours/sitemap.xml

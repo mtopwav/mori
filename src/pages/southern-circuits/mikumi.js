@@ -9,12 +9,14 @@ import {
   MIKUMI_PAGE_IMAGES,
 } from '../../data/destinationImages';
 
-import lionFace from '../../assets/images/lion-face.jpg';
-import elephantFace from '../../assets/images/elephant-face.jpg';
-import wildebeestFace from '../../assets/images/wildebeest-face.jpg';
-import giraffeOverview from '../../assets/images/hero-giraffe.jpg';
-import wilddogFace from '../../assets/images/wilddog-face.jpg';
-import eagleFace from '../../assets/images/eagle-face.jpg';
+import { ANIMAL_MEDIA } from '../../data/media';
+
+const lionFace = ANIMAL_MEDIA.lion;
+const elephantFace = ANIMAL_MEDIA.elephant;
+const wildebeestFace = ANIMAL_MEDIA.wildebeest;
+const giraffeOverview = ANIMAL_MEDIA.giraffe;
+const wilddogFace = ANIMAL_MEDIA.wilddog;
+const eagleFace = ANIMAL_MEDIA.eagle;
 
 const MIKUMI_IMAGES = MIKUMI_PAGE_IMAGES;
 

@@ -162,8 +162,22 @@
 }
 
 .home-hero__stat--animate {
-  animation: stats-rise 0.8s var(--reveal-ease) both;
-  animation-delay: calc(0.7s + var(--stat-delay, 0ms));
+  animation:
+    stats-rise 0.8s var(--reveal-ease) both,
+    home-hero-stat-float 3.2s ease-in-out infinite;
+  animation-delay:
+    calc(0.7s + var(--stat-delay, 0ms)),
+    calc(1.5s + var(--stat-delay, 0ms));
+}
+
+.home-hero__stat--animate::before {
+  animation: home-hero-stat-ring 3.2s ease-in-out infinite;
+  animation-delay: calc(1.5s + var(--stat-delay, 0ms));
+}
+
+.home-hero__stat--animate .home-hero__stat-value {
+  animation: home-hero-stat-value-glow 3.2s ease-in-out infinite;
+  animation-delay: calc(1.5s + var(--stat-delay, 0ms));
 }
 
 /* ─── Card image zoom on hover ─── */
@@ -199,7 +213,9 @@
   .hero-animate-lead,
   .hero-animate-actions,
   .home-hero__slide-frame--active,
-  .home-hero__stat--animate {
+  .home-hero__stat--animate,
+  .home-hero__stat--animate::before,
+  .home-hero__stat--animate .home-hero__stat-value {
     animation: none;
   }
 

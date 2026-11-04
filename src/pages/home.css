@@ -82,6 +82,11 @@
   transform-origin: center center;
 }
 
+.home-hero__slideshow--video .home-hero__dot--active::after {
+  animation: none;
+  transform: scaleX(1);
+}
+
 .home-hero__slide-frame--active .home-hero__slide--playing {
   animation: hero-slide-zoom 22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -97,7 +102,7 @@
 
 .home-hero__indicators {
   position: absolute;
-  bottom: 6.5rem;
+  bottom: 11.5rem;
   left: 50%;
   z-index: 2;
   display: flex;
@@ -235,37 +240,104 @@
 .home-hero__stats {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
   width: 100%;
-  background: var(--color-secondary);
+  padding: 0 1.25rem 1.75rem;
 }
 
 .home-hero__stat {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
-  padding: 1.1rem 0.75rem;
+  width: 8.25rem;
+  height: 8.25rem;
+  padding: 0.85rem;
   text-align: center;
-  background: rgba(26, 26, 26, 0.85);
+  border-radius: 50%;
+  background: rgba(26, 26, 26, 0.72);
+  border: 2px solid var(--color-secondary);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.28),
+    0 0 0 0 rgba(244, 204, 0, 0.28);
   backdrop-filter: blur(8px);
 }
 
+.home-hero__stat::before {
+  content: '';
+  position: absolute;
+  inset: -0.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 204, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+}
+
 .home-hero__stat-value {
+  position: relative;
+  z-index: 1;
   font-size: 1.35rem;
   font-weight: 800;
+  line-height: 1;
   color: var(--color-secondary);
 }
 
 .home-hero__stat-label {
-  font-size: 0.7rem;
-  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  max-width: 6.2rem;
+  font-size: 0.62rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1.25;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@keyframes home-hero-stat-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.28),
+      0 0 0 0 rgba(244, 204, 0, 0.2);
+    border-color: var(--color-secondary);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.04);
+    box-shadow:
+      0 16px 32px rgba(0, 0, 0, 0.3),
+      0 0 22px 4px rgba(244, 204, 0, 0.28);
+    border-color: #ffe066;
+  }
+}
+
+@keyframes home-hero-stat-ring {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes home-hero-stat-value-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(244, 204, 0, 0.55);
+  }
 }
 
 /* Buttons */
@@ -315,6 +387,7 @@
 /* ─── Section shared ─── */
 .home-section {
   padding: 4rem 0;
+  scroll-margin-top: 5.5rem;
 }
 
 .home-section__header {
@@ -362,17 +435,18 @@
 }
 
 .home-experiences__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .home-experiences__card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.92fr) minmax(0, 1.08fr);
+  align-items: stretch;
   border-radius: 0.85rem;
   overflow: hidden;
   background: var(--color-background);
@@ -382,6 +456,14 @@
     box-shadow 0.35s ease;
 }
 
+.home-experiences__card--reverse {
+  grid-template-columns: minmax(0, 1.08fr) minmax(16rem, 0.92fr);
+}
+
+.home-experiences__card--reverse .home-experiences__image {
+  order: 2;
+}
+
 .home-experiences__card:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 36px rgba(90, 31, 0, 0.14);
@@ -389,12 +471,15 @@
 
 .home-experiences__image {
   position: relative;
-  height: 12.5rem;
+  min-height: 18rem;
+  height: auto;
   overflow: hidden;
   background: rgba(90, 31, 0, 0.12);
 }
 
 .home-experiences__img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -409,8 +494,9 @@
 .home-experiences__body {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   flex: 1;
-  padding: 1.35rem 1.4rem 1.5rem;
+  padding: 1.75rem 2rem 1.85rem;
 }
 
 .home-experiences__body h3 {
@@ -456,11 +542,21 @@
 
 .home-packages__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.home-packages__card:nth-child(1),
+.home-packages__card:nth-child(4) {
+  grid-column: span 7;
+}
+
+.home-packages__card:nth-child(2),
+.home-packages__card:nth-child(3) {
+  grid-column: span 5;
 }
 
 .home-packages__card {
@@ -481,11 +577,36 @@
   box-shadow: 0 12px 36px rgba(90, 31, 0, 0.14);
 }
 
+.home-packages__card--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.home-packages__card--wide-flip .home-packages__card-image {
+  order: 2;
+}
+
+.home-packages__card--wide .home-packages__card-body {
+  justify-content: center;
+  padding: 1.6rem 1.7rem;
+}
+
 .home-packages__card-image {
   position: relative;
   height: 12.5rem;
   overflow: hidden;
   background: rgba(90, 31, 0, 0.08);
+}
+
+.home-packages__card--wide .home-packages__card-image {
+  height: auto;
+  min-height: 16rem;
+}
+
+.home-packages__card--wide .home-packages__card-image img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
 }
 
 .home-packages__card-image img {
@@ -803,7 +924,7 @@
 
 .home-circuits__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -879,7 +1000,7 @@
 
 .home-safaris__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 2.5rem;
   align-items: stretch;
 }
@@ -945,12 +1066,13 @@
 
 .home-trekking__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  max-width: 52rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: 1.35rem;
+  max-width: none;
   margin: 0 auto 1.75rem;
   padding: 0;
   list-style: none;
+  align-items: stretch;
 }
 
 .home-trekking__card {
@@ -978,9 +1100,13 @@
 
 .home-trekking__image {
   position: relative;
-  height: 15rem;
+  height: 16rem;
   overflow: hidden;
   background-color: rgba(90, 31, 0, 0.15);
+}
+
+.home-trekking__card--lead .home-trekking__image {
+  height: 22rem;
 }
 
 .home-trekking__img {
@@ -1119,12 +1245,27 @@
 
 .home-steps__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: none;
+}
+
+.home-steps__item::before {
+  content: '';
+  position: absolute;
+  top: calc(0.5rem + 1.625rem - 1px);
+  left: calc(3.25rem + 0.85rem);
+  right: -2rem;
+  height: 2px;
+  background: rgba(244, 204, 0, 0.9);
+  pointer-events: none;
+}
+
+.home-steps__item:last-child::before {
+  display: none;
 }
 
 .home-steps__item {
@@ -1133,13 +1274,22 @@
 }
 
 .home-steps__number {
-  display: block;
-  margin-bottom: 0.75rem;
-  font-size: 2.5rem;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
   font-weight: 800;
   line-height: 1;
-  color: rgba(244, 204, 0, 0.55);
-  letter-spacing: -0.04em;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+  background: #fff;
+  border: 2px solid var(--color-secondary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.45rem #fff;
 }
 
 .home-steps__item h3 {
@@ -1428,6 +1578,87 @@
   color: rgba(255, 255, 255, 0.88);
 }
 
+@media (max-width: 1100px) {
+  .home-packages__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-packages__card:nth-child(1),
+  .home-packages__card:nth-child(2),
+  .home-packages__card:nth-child(3),
+  .home-packages__card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .home-packages__card--wide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-packages__card--wide-flip .home-packages__card-image {
+    order: 0;
+  }
+
+  .home-packages__card--wide .home-packages__card-image {
+    height: 12.5rem;
+    min-height: 0;
+  }
+
+  .home-packages__card--wide .home-packages__card-image img {
+    position: static;
+    height: 100%;
+  }
+
+  .home-packages__card--wide .home-packages__card-body {
+    justify-content: flex-start;
+    padding: 1.2rem 1.25rem 1.35rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-experiences__card,
+  .home-experiences__card--reverse {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-experiences__card--reverse .home-experiences__image {
+    order: 0;
+  }
+
+  .home-experiences__image {
+    height: 12.5rem;
+    min-height: 0;
+  }
+
+  .home-experiences__img {
+    position: static;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .home-experiences__body {
+    padding: 1.35rem 1.4rem 1.5rem;
+  }
+
+  .home-circuits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-trekking__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-trekking__card--lead .home-trekking__image,
+  .home-trekking__image {
+    height: 14rem;
+  }
+
+  .home-steps__item::before {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) and (min-width: 769px) {
   .home-featured__grid--northern {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1532,19 +1763,30 @@
   }
 
   .home-hero__stats {
-    grid-template-columns: repeat(2, 1fr);
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    padding: 0 0.65rem 1.15rem;
   }
 
   .home-hero__stat {
-    padding: 0.9rem 0.5rem;
+    flex: 1 1 0;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    max-width: 7.15rem;
+    aspect-ratio: 1;
+    padding: 0.35rem;
   }
 
   .home-hero__stat-value {
-    font-size: 1.15rem;
+    font-size: 0.95rem;
   }
 
   .home-hero__stat-label {
-    font-size: 0.62rem;
+    max-width: 100%;
+    font-size: 0.48rem;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
   }
 
   .home-why__inner,
@@ -1637,6 +1879,7 @@
     max-width: 24rem;
   }
 
+  .home-trekking__card--lead .home-trekking__image,
   .home-trekking__image {
     height: 13rem;
   }
@@ -1704,5 +1947,11 @@
     opacity: 1;
     animation: none;
     transform: none;
+  }
+
+  .home-hero__stat,
+  .home-hero__stat::before,
+  .home-hero__stat-value {
+    animation: none !important;
   }
 }

@@ -3,13 +3,17 @@
   RewriteBase /
 
   # www → apex
-  RewriteCond %{HTTP_HOST} ^www\.moritours\.com$ [NC]
-  RewriteRule ^ https://moritours.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\.mori\.tours$ [NC]
+  RewriteRule ^ https://mori.tours%{REQUEST_URI} [L,R=301]
+
+  # Previous domain, if it still points at this site
+  RewriteCond %{HTTP_HOST} ^(www\.)?moritours\.com$ [NC]
+  RewriteRule ^ https://mori.tours%{REQUEST_URI} [L,R=301]
 
   # Force HTTPS
   RewriteCond %{HTTPS} off
-  RewriteCond %{HTTP_HOST} ^(www\.)?moritours\.com$ [NC]
-  RewriteRule ^ https://moritours.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^mori\.tours$ [NC]
+  RewriteRule ^ https://mori.tours%{REQUEST_URI} [L,R=301]
 
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f

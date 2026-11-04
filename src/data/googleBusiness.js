@@ -5,7 +5,7 @@ import { SITE_URL } from '../config/site';
 const GOOGLE_PLACE_ID = process.env.REACT_APP_GOOGLE_PLACE_ID || '';
 
 const GOOGLE_BUSINESS_NAME = 'Mori Tours';
-const GOOGLE_MAPS_QUERY = 'Mori Tours Arusha Tanzania moritours.com';
+const GOOGLE_MAPS_QUERY = 'Mori Tours Arusha Tanzania mori.tours';
 
 export function getGoogleWriteReviewUrl() {
   if (GOOGLE_PLACE_ID) {

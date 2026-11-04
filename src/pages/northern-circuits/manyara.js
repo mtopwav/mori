@@ -5,12 +5,14 @@ import SafeImage from '../../components/SafeImage';
 import './manyara.css';
 import { IMAGE_FALLBACK, MANYARA_HERO_SLIDES, MANYARA_PAGE_IMAGES } from '../../data/destinationImages';
 
-import lionFace from '../../assets/images/lion-face.jpg';
-import elephantFace from '../../assets/images/elephant-face.jpg';
-import eagleFace from '../../assets/images/eagle-face.jpg';
-import wildebeestFace from '../../assets/images/wildebeest-face.jpg';
-import rhinoFace from '../../assets/images/rhino-face.jpg';
-import wilddogFace from '../../assets/images/wilddog-face.jpg';
+import { ANIMAL_MEDIA } from '../../data/media';
+
+const lionFace = ANIMAL_MEDIA.lion;
+const elephantFace = ANIMAL_MEDIA.elephant;
+const eagleFace = ANIMAL_MEDIA.eagle;
+const wildebeestFace = ANIMAL_MEDIA.wildebeest;
+const rhinoFace = ANIMAL_MEDIA.rhino;
+const wilddogFace = ANIMAL_MEDIA.wilddog;
 
 const MANYARA_IMAGES = MANYARA_PAGE_IMAGES;
 

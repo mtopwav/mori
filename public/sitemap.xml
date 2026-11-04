@@ -1,77 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://moritours.com/</loc>
+    <loc>https://mori.tours/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#packages</loc>
+    <loc>https://mori.tours/#packages</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#safaris</loc>
+    <loc>https://mori.tours/#safaris</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#serengeti</loc>
+    <loc>https://mori.tours/#serengeti</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#ngorongoro</loc>
+    <loc>https://mori.tours/#ngorongoro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#tarangire</loc>
+    <loc>https://mori.tours/#tarangire</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#manyara</loc>
+    <loc>https://mori.tours/#manyara</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#arusha-park</loc>
+    <loc>https://mori.tours/#arusha-park</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#mikumi</loc>
+    <loc>https://mori.tours/#mikumi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#nyerere</loc>
+    <loc>https://mori.tours/#nyerere</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#ruaha</loc>
+    <loc>https://mori.tours/#ruaha</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#zanzibar</loc>
+    <loc>https://mori.tours/#zanzibar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#kilimanjaro</loc>
+    <loc>https://mori.tours/#kilimanjaro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#meru</loc>
+    <loc>https://mori.tours/#meru</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moritours.com/#contact</loc>
+    <loc>https://mori.tours/#contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

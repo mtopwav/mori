@@ -9,12 +9,14 @@ import {
   RUAHA_PAGE_IMAGES,
 } from '../../data/destinationImages';
 
-import lionFace from '../../assets/images/lion-face.jpg';
-import elephantFace from '../../assets/images/elephant-face.jpg';
-import eagleFace from '../../assets/images/eagle-face.jpg';
-import wilddogFace from '../../assets/images/wilddog-face.jpg';
-import rhinoFace from '../../assets/images/rhino-face.jpg';
-import giraffeSavanna from '../../assets/images/hero-giraffe.jpg';
+import { ANIMAL_MEDIA } from '../../data/media';
+
+const lionFace = ANIMAL_MEDIA.lion;
+const elephantFace = ANIMAL_MEDIA.elephant;
+const eagleFace = ANIMAL_MEDIA.eagle;
+const wilddogFace = ANIMAL_MEDIA.wilddog;
+const rhinoFace = ANIMAL_MEDIA.rhino;
+const giraffeSavanna = ANIMAL_MEDIA.giraffe;
 
 const RUAHA_IMAGES = RUAHA_PAGE_IMAGES;
 

@@ -7,24 +7,25 @@ import {
   SAFARI_PAGE_IMAGES,
   ZANZIBAR_PAGE_IMAGES,
 } from '../../data/destinationImages';
+import { pexelsImage } from '../../data/media';
 import { getHeroSlidesToLoad, preloadImage } from '../../utils/imageLoading';
 
 const PACKAGES_HERO_SLIDES = [
   {
     id: 'beach-sunset',
-    src: 'https://images.pexels.com/photos/34011241/pexels-photo-34011241.jpeg?auto=compress&cs=tinysrgb&w=1280',
+    src: pexelsImage(34011241, 1280),
   },
   {
     id: 'mountain-trail',
-    src: 'https://images.pexels.com/photos/15993988/pexels-photo-15993988.jpeg?auto=compress&cs=tinysrgb&w=1280',
+    src: pexelsImage(15993988, 1280),
   },
   {
     id: 'wildlife-tree',
-    src: 'https://images.pexels.com/photos/1931293/pexels-photo-1931293.jpeg?auto=compress&cs=tinysrgb&w=1280',
+    src: pexelsImage(1931293, 1280),
   },
   {
     id: 'manyara-safari',
-    src: 'https://images.pexels.com/photos/18117636/pexels-photo-18117636.jpeg?auto=compress&cs=tinysrgb&w=1280',
+    src: pexelsImage(18117636, 1280),
   },
 ];
 

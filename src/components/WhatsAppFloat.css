@@ -1,4 +1,7 @@
 .whatsapp-float {
+  --whatsapp-float-shadow:
+    0 8px 24px rgba(37, 211, 102, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.12);
   position: fixed;
   left: 1rem;
   bottom: 1rem;
@@ -14,17 +17,32 @@
   font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: 0.01em;
-  box-shadow:
-    0 8px 24px rgba(37, 211, 102, 0.35),
-    0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--whatsapp-float-shadow);
+  animation: whatsapp-float-bob 2.8s ease-in-out infinite;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
     background 0.2s ease;
 }
 
+.whatsapp-float::before,
+.whatsapp-float::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  pointer-events: none;
+  animation: whatsapp-float-ripple 2.8s ease-out infinite;
+}
+
+.whatsapp-float::after {
+  animation-delay: 1.4s;
+}
+
 .whatsapp-float:hover,
 .whatsapp-float:focus-visible {
+  animation-play-state: paused;
   transform: translateY(-2px);
   background: #20bd5a;
   box-shadow:
@@ -33,13 +51,24 @@
   outline: none;
 }
 
+.whatsapp-float:hover::before,
+.whatsapp-float:hover::after,
+.whatsapp-float:focus-visible::before,
+.whatsapp-float:focus-visible::after {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
 .whatsapp-float__icon {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
   flex-shrink: 0;
+  animation: whatsapp-float-wiggle 2.8s ease-in-out infinite;
 }
 
 .whatsapp-float__icon svg {
@@ -48,8 +77,56 @@
 }
 
 .whatsapp-float__label {
+  position: relative;
+  z-index: 1;
   line-height: 1;
   white-space: nowrap;
+}
+
+@keyframes whatsapp-float-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: var(--whatsapp-float-shadow);
+  }
+  50% {
+    transform: translateY(-6px);
+    box-shadow:
+      0 14px 28px rgba(37, 211, 102, 0.4),
+      0 4px 12px rgba(0, 0, 0, 0.14);
+  }
+}
+
+@keyframes whatsapp-float-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsapp-float-wiggle {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+  76% {
+    transform: rotate(-10deg);
+  }
+  82% {
+    transform: rotate(8deg);
+  }
+  88% {
+    transform: rotate(-6deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
 }
 
 @media (max-width: 480px) {
@@ -82,7 +159,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .whatsapp-float {
+  .whatsapp-float,
+  .whatsapp-float__icon,
+  .whatsapp-float::before,
+  .whatsapp-float::after {
+    animation: none;
     transition: none;
   }
 

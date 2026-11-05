@@ -57,11 +57,19 @@ video {
   :root {
     --layout-gutter: 1rem;
   }
+
+  main,
+  [class$='-page'],
+  .home,
+  .safaris,
+  .packages-page {
+    overflow-x: clip;
+  }
 }
 
 @media (max-width: 480px) {
   :root {
-    --layout-gutter: 0.85rem;
+    --layout-gutter: 0.875rem;
   }
 }
 

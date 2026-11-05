@@ -38,7 +38,8 @@ cp .env.example .env
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `REACT_APP_GOOGLE_PLACE_ID` | No | Google Business Place ID for direct review links |
+| `REACT_APP_GOOGLE_PLACE_ID` | No | Google Business Place ID for review links and live reviews |
+| `REACT_APP_GOOGLE_MAPS_API_KEY` | No | Maps JavaScript API key (Places enabled) to load Google reviews on the home page |
 
 ## Deploy to mori.tours (LiteSpeed / cPanel)
 
@@ -74,7 +75,7 @@ The `.htaccess` file redirects `www.mori.tours` and `moritours.com` to `https://
 
 ## Before going live
 
-- [ ] Add `REACT_APP_GOOGLE_PLACE_ID` in production env if using Google review links
+- [ ] Add `REACT_APP_GOOGLE_PLACE_ID` and `REACT_APP_GOOGLE_MAPS_API_KEY` in production env for Google review links and live reviews
 - [ ] Enable SSL/HTTPS on mori.tours
 - [ ] Test contact links: WhatsApp, both emails in the footer
 - [ ] Test hash routes: `https://mori.tours/#packages`, `#safaris`, etc.

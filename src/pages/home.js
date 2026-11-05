@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
 import HeroSlideshow from '../components/HeroSlideshow';
 import SafeImage from '../components/SafeImage';
@@ -9,13 +9,14 @@ import {
   IMAGE_FALLBACK,
   SAFARI_PAGE_IMAGES,
 } from '../data/destinationImages';
-import { HERO_BACKGROUND_VIDEOS } from '../data/media';
+import { HERO_BACKGROUND_VIDEOS, PARTNER_LOGOS } from '../data/media';
 import {
   getGoogleProfileUrl,
   getGoogleWriteReviewUrl,
   getLocalBusinessReviewSchema,
 } from '../data/googleBusiness';
 import { getLocationById, getLocationsGroupedByRegion } from '../data/locations';
+import useGoogleBusinessReviews from '../hooks/useGoogleBusinessReviews';
 
 const HOME_HERO_VIDEOS = [
   {
@@ -269,46 +270,166 @@ const WHY_US = [
   },
 ];
 
-const CUSTOMER_REVIEWS = [
+const PARTNERS = [
   {
-    id: 'r1',
-    name: 'Amelia & Thomas',
-    origin: 'United Kingdom',
-    rating: '5.0',
-    trip: 'Northern Circuit Safari',
-    quote:
-      'Mori Tours planned every detail beautifully. Our guide knew exactly where to go, the lodges were perfect, and the Serengeti game drives were unforgettable.',
+    id: 'tanapa',
+    name: 'TANAPA',
+    role: 'Tanzania National Parks',
+    mark: 'TN',
+    logo: PARTNER_LOGOS.tanapa,
   },
   {
-    id: 'r2',
-    name: 'Nadia K.',
-    origin: 'Germany',
-    rating: '5.0',
-    trip: 'Kilimanjaro & Safari Combo',
-    quote:
-      'The team helped us choose the right Kilimanjaro route and then arranged a smooth safari after the climb. We felt supported from arrival to departure.',
+    id: 'ncaa',
+    name: 'NCAA',
+    role: 'Ngorongoro Conservation',
+    mark: 'NC',
+    logo: PARTNER_LOGOS.ncaa,
   },
   {
-    id: 'r3',
-    name: 'Jean-Pierre Family',
-    origin: 'France',
-    rating: '5.0',
-    trip: 'Safari & Zanzibar Finale',
-    quote:
-      'A wonderful mix of wildlife, culture, and beach time. The itinerary moved at the right pace for our family and every transfer was handled on time.',
+    id: 'ttb',
+    name: 'TTB',
+    role: 'Tanzania Tourist Board',
+    mark: 'TT',
+    logo: PARTNER_LOGOS.ttb,
+  },
+  {
+    id: 'air-tanzania',
+    name: 'Air Tanzania',
+    role: 'Domestic flights',
+    mark: 'AT',
+    logo: PARTNER_LOGOS.airTanzania,
+  },
+  {
+    id: 'precision-air',
+    name: 'Precision Air',
+    role: 'Regional flights',
+    mark: 'PA',
+    logo: PARTNER_LOGOS.precisionAir,
+  },
+  {
+    id: 'coastal',
+    name: 'Coastal Aviation',
+    role: 'Safari airstrips',
+    mark: 'CA',
+    logo: PARTNER_LOGOS.coastal,
+  },
+  {
+    id: 'tripadvisor',
+    name: 'Tripadvisor',
+    role: 'Traveller reviews',
+    mark: 'TA',
+    logo: PARTNER_LOGOS.tripadvisor,
+  },
+  {
+    id: 'safaribookings',
+    name: 'SafariBookings',
+    role: 'Safari marketplace',
+    mark: 'SB',
+    logo: PARTNER_LOGOS.safariBookings,
+    logoClass: 'home-partners__logo--square',
+  },
+  {
+    id: 'tourhq',
+    name: 'TourHQ',
+    role: 'Local tour experts',
+    mark: 'TH',
+    logo: PARTNER_LOGOS.tourHq,
   },
 ];
 
 const GOOGLE_WRITE_REVIEW_URL = getGoogleWriteReviewUrl();
 const GOOGLE_PROFILE_URL = getGoogleProfileUrl();
-const LOCAL_BUSINESS_REVIEW_SCHEMA = getLocalBusinessReviewSchema(
-  CUSTOMER_REVIEWS.length,
-);
 
 function getStarString(rating) {
   const value = Math.round(Number(rating) || 0);
   const clamped = Math.max(0, Math.min(5, value));
   return '★'.repeat(clamped) + '☆'.repeat(5 - clamped);
+}
+
+function ReviewsCarousel({ reviews }) {
+  const trackRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollState = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    setCanScrollLeft(track.scrollLeft > 4);
+    setCanScrollRight(track.scrollLeft < maxScroll - 4);
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    updateScrollState();
+    track.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+
+    return () => {
+      track.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [reviews]);
+
+  const scrollByCard = (direction) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector('.home-reviews__card');
+    const gap = 24;
+    const amount = (card?.getBoundingClientRect().width || 352) + gap;
+    track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="home-reviews__carousel">
+      <ul ref={trackRef} className="home-reviews__grid">
+        {reviews.map((review, index) => (
+          <Reveal
+            key={review.id ?? `${review.name}-${review.trip}-${index}`}
+            as="li"
+            className="home-reviews__card"
+            delay={index * 120}
+          >
+            <div
+              className="home-reviews__rating"
+              aria-label={`${review.rating} out of 5 stars`}
+            >
+              <span aria-hidden="true">{getStarString(review.rating)}</span>
+              <strong>{review.rating}</strong>
+            </div>
+            <blockquote>“{review.quote}”</blockquote>
+            <div className="home-reviews__author">
+              <strong>{review.name}</strong>
+              <span>{review.origin}</span>
+            </div>
+            <span className="home-reviews__trip">{review.trip}</span>
+          </Reveal>
+        ))}
+      </ul>
+      <div className="home-reviews__controls">
+        <button
+          type="button"
+          className="home-reviews__nav home-reviews__nav--prev"
+          aria-label="View previous reviews"
+          disabled={!canScrollLeft}
+          onClick={() => scrollByCard(-1)}
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button
+          type="button"
+          className="home-reviews__nav home-reviews__nav--next"
+          aria-label="View next reviews"
+          disabled={!canScrollRight}
+          onClick={() => scrollByCard(1)}
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+  );
 }
 
 function FeaturedDestinations({
@@ -365,6 +486,11 @@ function Home() {
   const locationGroups = getLocationsGroupedByRegion();
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const heroSlide = HOME_HERO_VIDEOS[heroSlideIndex] ?? HOME_HERO_VIDEOS[0];
+  const googleReviews = useGoogleBusinessReviews();
+  const reviewSchema = getLocalBusinessReviewSchema(
+    googleReviews.reviewCount || googleReviews.reviews.length || 1,
+    googleReviews.rating ?? 5,
+  );
 
   return (
     <div className="home">
@@ -730,18 +856,28 @@ function Home() {
       >
         <div className="page-container">
           <Reveal className="home-section__header">
-            <p className="home-section__eyebrow">Customer reviews</p>
+            <p className="home-section__eyebrow">Google reviews</p>
             <h2 id="reviews-heading">Travellers who trusted Mori Tours</h2>
             <p className="home-section__intro">
-              Real experiences from guests who explored Tanzania with our local planning,
-              private guiding, and on-ground support.
+              Guest feedback from our Google Maps listing real experiences from
+              travellers who explored Tanzania with Mori Tours.
             </p>
+            {googleReviews.rating != null ? (
+              <p className="home-reviews__summary">
+                <strong>{Number(googleReviews.rating).toFixed(1)}</strong>
+                <span aria-hidden="true">{getStarString(googleReviews.rating)}</span>
+                <span>
+                  based on {googleReviews.reviewCount} Google
+                  {googleReviews.reviewCount === 1 ? ' review' : ' reviews'}
+                </span>
+              </p>
+            ) : null}
           </Reveal>
           <div className="home-reviews__google-wrap">
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
-                __html: JSON.stringify(LOCAL_BUSINESS_REVIEW_SCHEMA),
+                __html: JSON.stringify(reviewSchema),
               }}
             />
             <div className="home-reviews__google">
@@ -792,27 +928,61 @@ function Home() {
               </div>
             </div>
           </div>
-          <ul className="home-reviews__grid">
-            {CUSTOMER_REVIEWS.map((review, index) => (
-              <Reveal
-                key={review.id ?? `${review.name}-${review.trip}-${index}`}
-                as="li"
-                className="home-reviews__card"
-                delay={index * 120}
+          <ReviewsCarousel reviews={googleReviews.reviews} />
+        </div>
+      </section>
+
+      <section
+        id="partners"
+        className="home-section home-partners"
+        aria-labelledby="partners-heading"
+      >
+        <div className="page-container">
+          <Reveal className="home-section__header">
+            <p className="home-section__eyebrow">Our partners</p>
+            <h2 id="partners-heading">Trusted partners across Tanzania</h2>
+            <p className="home-section__intro">
+              We coordinate with parks authorities, tourism boards, and aviation partners
+              so your safari, trek, and island transfers stay smooth from start to finish.
+            </p>
+          </Reveal>
+        </div>
+        <div className="home-partners__marquee" aria-label="Partner logos">
+          <div className="home-partners__track">
+            {[0, 1].map((copy) => (
+              <ul
+                key={`partners-${copy}`}
+                className="home-partners__row"
+                aria-hidden={copy === 1 ? 'true' : undefined}
               >
-                <div className="home-reviews__rating" aria-label={`${review.rating} out of 5 stars`}>
-                  <span aria-hidden="true">{getStarString(review.rating)}</span>
-                  <strong>{review.rating}</strong>
-                </div>
-                <blockquote>“{review.quote}”</blockquote>
-                <div className="home-reviews__author">
-                  <strong>{review.name}</strong>
-                  <span>{review.origin}</span>
-                </div>
-                <span className="home-reviews__trip">{review.trip}</span>
-              </Reveal>
+                {PARTNERS.map((partner) => (
+                  <li key={`${copy}-${partner.id}`} className="home-partners__item">
+                    <span className="home-partners__logo-wrap">
+                      <img
+                        className={`home-partners__logo${
+                          partner.logoClass ? ` ${partner.logoClass}` : ''
+                        }`}
+                        src={partner.logo}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none';
+                          const fallback = event.currentTarget.nextElementSibling;
+                          if (fallback) fallback.hidden = false;
+                        }}
+                      />
+                      <span className="home-partners__mark" aria-hidden="true" hidden>
+                        {partner.mark}
+                      </span>
+                    </span>
+                    <span className="home-partners__name">{partner.name}</span>
+                    <span className="home-partners__role">{partner.role}</span>
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

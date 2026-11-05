@@ -23,3 +23,21 @@ export const ANIMAL_MEDIA = {
   giraffe: pexelsImage(9539030),
   serengeti: pexelsImage(20179684),
 };
+
+/** Partner brand marks — remote URLs only, not saved in the project. */
+export const PARTNER_LOGOS = {
+  tanapa:
+    'https://images.seeklogo.com/logo-png/55/1/tanzania-national-parks-tanapa-logo-png_seeklogo-556945.png',
+  ncaa: 'https://www.ncaa.go.tz/wp-content/uploads/2022/08/logo_new-300x297.png',
+  ttb: 'https://images.seeklogo.com/logo-png/55/1/tanzania-tourist-board-logo-png_seeklogo-556859.png',
+  airTanzania:
+    'https://www.airtanzania.co.tz/templates/atcmain/images/logo_airtz_header.png',
+  precisionAir:
+    'https://images.seeklogo.com/logo-png/27/1/precision-air-logo-png_seeklogo-277732.png',
+  coastal: 'https://www.google.com/s2/favicons?domain=coastal.co.tz&sz=256',
+  tripadvisor:
+    'https://static.tacdn.com/img2/brand_refresh/Tripadvisor_lockup_horizontal_secondary_registered.svg',
+  safariBookings:
+    'https://cfstatic.safaribookings.com/img/logos/logo-square.png',
+  tourHq: 'https://res.cloudinary.com/tourhq/image/upload/v1685868382/Logo/logo.png',
+};

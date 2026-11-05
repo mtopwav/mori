@@ -3,7 +3,7 @@
     0 8px 24px rgba(37, 211, 102, 0.35),
     0 2px 8px rgba(0, 0, 0, 0.12);
   position: fixed;
-  left: 1rem;
+  right: 1rem;
   bottom: 1rem;
   z-index: 1100;
   display: inline-flex;
@@ -131,7 +131,7 @@
 
 @media (max-width: 480px) {
   .whatsapp-float {
-    left: 0.75rem;
+    right: 0.75rem;
     bottom: 0.75rem;
     padding: 0.65rem;
     border-radius: 50%;

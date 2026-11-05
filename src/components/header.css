@@ -44,9 +44,10 @@ body > .skiptranslate {
   align-items: center;
   justify-content: flex-start;
   gap: 1.5rem;
-  max-width: 72rem;
+  width: 100%;
+  max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: 0.875rem 1.25rem;
+  padding: 0.875rem var(--layout-gutter);
 }
 
 /* Brand */
@@ -588,7 +589,7 @@ body > .skiptranslate {
   }
 
   .site-header__inner {
-    padding: 0.45rem 0.85rem;
+    padding: 0.45rem var(--layout-gutter);
     gap: 0.55rem;
     min-height: 3.75rem;
   }
@@ -773,7 +774,7 @@ body > .skiptranslate {
 
   .site-header__inner {
     min-height: 3.5rem;
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem var(--layout-gutter);
   }
 
   .site-header__logo {

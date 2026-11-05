@@ -1003,13 +1003,23 @@
   }
 }
 
-@media (max-width: 640px) {
-  .safaris-section {
-    padding: 3.5rem 0;
+@media (max-width: 768px) {
+  .safaris {
+    overflow-x: clip;
+  }
+
+  .safaris-section,
+  .safaris-cta {
+    padding: 2.75rem 0;
+  }
+
+  .safaris-hero__content {
+    padding: 2rem 0 2rem;
   }
 
   .safaris-hero__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
   }
 
   .safaris-types__grid,
@@ -1017,14 +1027,13 @@
   .safaris-durations__grid,
   .safaris-destinations__grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
-  .safaris-overview__details {
+  .safaris-overview__details,
+  .safaris-overview__grid,
+  .safaris-included__inner {
     grid-template-columns: 1fr;
-  }
-
-  .safaris-hero__content {
-    padding: 2rem 0 2.5rem;
   }
 
   .safaris-hero__actions {
@@ -1033,10 +1042,18 @@
   }
 
   .safaris-hero__actions .safaris-btn,
-  .safaris-hero__actions a {
+  .safaris-hero__actions a,
+  .safaris-cta__inner .safaris-btn {
     width: 100%;
-    max-width: 20rem;
+    max-width: none;
     justify-content: center;
+  }
+
+  .safaris-destinations__body,
+  .safaris-types__body,
+  .safaris-circuits__body {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
   }
 }
 
@@ -1046,16 +1063,20 @@
     min-height: clamp(26rem, 78vh, 36rem);
   }
 
-  .safaris-section {
-    padding: 2.75rem 0;
-  }
-
+  .safaris-section,
   .safaris-cta {
-    padding: 3.25rem 0;
+    padding: 2.35rem 0;
   }
 
   .safaris-hero__stat {
     padding: 0.85rem 0.5rem;
+  }
+
+  .safaris-destinations__body,
+  .safaris-types__body,
+  .safaris-circuits__body {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 

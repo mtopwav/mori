@@ -1,0 +1,10 @@
+.cultural-tourism-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.cultural-tourism-hero {
+  padding: 6rem 0 4rem;
+}

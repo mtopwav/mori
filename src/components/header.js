@@ -1,59 +1,206 @@
 import { useEffect, useRef, useState } from 'react';
 import './header.css';
 import moriLogo from '../assets/images/mori_logo-removebg-preview.png';
+import {
+  DESTINATION_IMAGES,
+  KILIMANJARO_PAGE_IMAGES,
+  MERU_PAGE_IMAGES,
+  SAFARI_PAGE_IMAGES,
+} from '../data/destinationImages';
+import { pexelsImage } from '../data/media';
 
-const NORTHERN_CIRCUIT_LINKS = [
-  { label: 'Serengeti', href: '#serengeti' },
-  { label: 'Ngorongoro', href: '#ngorongoro' },
-  { label: 'Tarangire', href: '#tarangire' },
-  { label: 'Lake Manyara', href: '#manyara' },
-  { label: 'Arusha National Park', href: '#arusha-park' },
+const DESTINATION_CIRCUITS = [
+  {
+    key: 'northern',
+    label: 'Northern Circuit',
+    description: 'Serengeti, crater, and classic parks',
+    href: '#safaris',
+    parksHeading: 'Northern Circuit Parks',
+    image: pexelsImage(39257494, 900),
+    imageAlt: 'Cheetah on the savanna',
+    imagePosition: '22% 50%',
+    tagline: 'The classic Tanzania safari',
+    parks: [
+      {
+        label: 'Serengeti National Park',
+        description: 'Plains, predators, and migration',
+        href: '#serengeti',
+      },
+      {
+        label: 'Ngorongoro Crater',
+        description: 'Wildlife in a volcanic caldera',
+        href: '#ngorongoro',
+      },
+      {
+        label: 'Tarangire National Park',
+        description: 'Elephants and baobab country',
+        href: '#tarangire',
+      },
+      {
+        label: 'Lake Manyara',
+        description: 'Forest, lake edge, and birdlife',
+        href: '#manyara',
+      },
+      {
+        label: 'Arusha National Park',
+        description: 'Mount Meru views and walking safaris',
+        href: '#arusha-park',
+      },
+    ],
+  },
+  {
+    key: 'southern',
+    label: 'Southern Circuit',
+    description: 'Ruaha, Nyerere, and quieter trails',
+    href: '#safaris',
+    parksHeading: 'Southern Circuit Parks',
+    image: SAFARI_PAGE_IMAGES.southern,
+    imageAlt: 'Wildlife in southern Tanzania',
+    tagline: 'Wild, remote, and uncrowded',
+    parks: [
+      {
+        label: 'Mikumi National Park',
+        description: 'Easy-access savanna wildlife',
+        href: '#mikumi',
+      },
+      {
+        label: 'Nyerere National Park',
+        description: 'River safaris and walking trails',
+        href: '#nyerere',
+      },
+      {
+        label: 'Ruaha National Park',
+        description: 'Rugged country and big predators',
+        href: '#ruaha',
+      },
+    ],
+  },
+  {
+    key: 'islands',
+    label: 'Islands',
+    description: 'Beaches, Stone Town, and spice farms',
+    href: '#zanzibar',
+    parksHeading: 'Island Destinations',
+    image: DESTINATION_IMAGES.zanzibar,
+    imageAlt: 'Tropical beach in Zanzibar',
+    tagline: 'Your post-safari escape',
+    parks: [
+      {
+        label: 'Zanzibar',
+        description: 'Stone Town, spice farms, and beaches',
+        href: '#zanzibar',
+      },
+    ],
+  },
 ];
 
-const SOUTHERN_CIRCUIT_LINKS = [
-  { label: 'Mikumi', href: '#mikumi' },
-  { label: 'Nyerere', href: '#nyerere' },
-  { label: 'Ruaha', href: '#ruaha' },
+const PRIVATE_SAFARI_LINK = {
+  label: 'Plan a private safari',
+  description: 'Share dates, parks, and group size',
+  href: '#contact',
+};
+
+const TREKKING_MOUNTAINS = [
+  {
+    key: 'kilimanjaro',
+    label: 'Mount Kilimanjaro',
+    description: "Africa's highest peak at 5,895 m",
+    href: '#kilimanjaro',
+    parksHeading: 'Kilimanjaro Routes',
+    image: KILIMANJARO_PAGE_IMAGES.moorland,
+    imageAlt: 'Trekkers on Mount Kilimanjaro',
+    imagePosition: 'center 40%',
+    tagline: 'Stand on the roof of Africa',
+    parks: [
+      {
+        label: 'Machame Route',
+        description: 'Scenic, popular, and well paced',
+        href: '#kilimanjaro',
+      },
+      {
+        label: 'Lemosho Route',
+        description: 'Quiet start with great acclimatisation',
+        href: '#kilimanjaro',
+      },
+      {
+        label: 'Marangu Route',
+        description: 'The classic hut-based climb',
+        href: '#kilimanjaro',
+      },
+      {
+        label: 'Rongai Route',
+        description: 'Drier approach from the north',
+        href: '#kilimanjaro',
+      },
+      {
+        label: 'Northern Circuit',
+        description: 'Longest route, best summit odds',
+        href: '#kilimanjaro',
+      },
+    ],
+  },
+  {
+    key: 'meru',
+    label: 'Mount Meru',
+    description: "Tanzania's premier warm-up climb",
+    href: '#meru',
+    parksHeading: 'Mount Meru Trek',
+    image: MERU_PAGE_IMAGES.forest,
+    imageAlt: 'Forest on the slopes of Mount Meru',
+    imagePosition: 'center',
+    tagline: 'Crater rim and wildlife trails',
+    parks: [
+      {
+        label: 'Momella Route',
+        description: 'Forest, moorland, and crater rim',
+        href: '#meru',
+      },
+      {
+        label: 'Miriakamba Hut',
+        description: 'First overnight with wildlife nearby',
+        href: '#meru',
+      },
+      {
+        label: 'Saddle Hut',
+        description: 'Crater views toward Kilimanjaro',
+        href: '#meru',
+      },
+      {
+        label: 'Socialist Peak',
+        description: 'The 4,566 m summit day',
+        href: '#meru',
+      },
+    ],
+  },
 ];
 
-const ISLAND_LINKS = [
-  { label: 'Zanzibar', href: '#zanzibar' },
-];
+const PRIVATE_TREK_LINK = {
+  label: 'Plan a private trek',
+  description: 'Share dates, route, and group size',
+  href: '#contact',
+};
 
-const TREKKING_LINKS = [
-  { label: 'Mount Kilimanjaro', href: '#kilimanjaro' },
-  { label: 'Mount Meru', href: '#meru' },
-];
-
-const NAV_LINKS = [
-  { label: 'Safaris', href: '#safaris' },
-  { label: 'Packages', href: '#packages' },
-  { label: 'About', href: '#about' },
+// Shown instead of the main links while a visitor is reading the blog
+const BLOG_NAV_LINKS = [
+  { label: 'Travel Guide', href: '#travel-guide' },
+  { label: 'Best Places to Visit', href: '#best-places-to-visit' },
+  { label: 'Wildlife Experience', href: '#wildlife-experience' },
+  { label: 'Cultural Tourism', href: '#cultural-tourism' },
   { label: 'Contact', href: '#contact' },
 ];
 
-const DESTINATION_SUBMENUS = [
-  {
-    id: 'northern-circuit-menu',
-    headingId: 'northern-circuits-heading',
-    label: 'Northern Circuits',
-    links: NORTHERN_CIRCUIT_LINKS,
-    stateKey: 'northern',
-  },
-  {
-    id: 'southern-circuit-menu',
-    headingId: 'southern-circuits-heading',
-    label: 'Southern Circuits',
-    links: SOUTHERN_CIRCUIT_LINKS,
-    stateKey: 'southern',
-  },
-  {
-    id: 'island-destinations-menu',
-    headingId: 'island-destinations-heading',
-    label: 'Islands',
-    links: ISLAND_LINKS,
-    stateKey: 'island',
-  },
+const BLOG_ROUTES = BLOG_NAV_LINKS.filter((link) => link.href !== '#contact').map(
+  (link) => link.href
+);
+
+// Nav order: Home, Destinations, Safaris, Trekking, Packages, Blog, About, Contact
+const NAV_LINKS_BEFORE_TREKKING = [{ label: 'Safaris', href: '#safaris' }];
+
+const NAV_LINKS_AFTER_TREKKING = [
+  { label: 'Packages', href: '#packages' },
+  { label: 'Blog', href: '#travel-guide' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 const LANGUAGES = [
@@ -269,9 +416,136 @@ const getInitialLanguage = () => {
   return LANGUAGES.find((lang) => lang.code === saved) || LANGUAGES[0];
 };
 
+// Three-column mega menu: groups on the left, the active group's items in the
+// middle, and a photo card on the right. Collapses to an accordion on mobile.
+function MegaMenu({
+  id,
+  groupsHeading,
+  groups,
+  extraLink,
+  activeKey,
+  onActivate,
+  isGroupOpen,
+  onGroupClick,
+  onNavClick,
+  isDesktopNav,
+}) {
+  const active = groups.find((group) => group.key === activeKey) || groups[0];
+
+  return (
+    <div id={id} className="site-header__mega">
+      <div className="site-header__mega-col site-header__mega-col--circuits">
+        <p className="site-header__mega-heading">{groupsHeading}</p>
+        <ul className="site-header__mega-list">
+          {groups.map((group) => {
+            const isActive = active.key === group.key;
+            const isOpen = isGroupOpen(group.key);
+
+            return (
+              <li
+                key={group.key}
+                className={`site-header__mega-circuit${
+                  isActive ? ' site-header__mega-circuit--active' : ''
+                }${isOpen ? ' site-header__mega-circuit--open' : ''}`}
+              >
+                <a
+                  className="site-header__mega-item"
+                  href={group.href}
+                  onMouseEnter={() => {
+                    if (isDesktopNav()) onActivate(group.key);
+                  }}
+                  onFocus={() => onActivate(group.key)}
+                  onClick={onGroupClick(group)}
+                >
+                  <span className="site-header__mega-item-text">
+                    <span className="site-header__mega-item-title">{group.label}</span>
+                    <span className="site-header__mega-item-desc">{group.description}</span>
+                  </span>
+                  <span className="site-header__mega-chevron" aria-hidden="true" />
+                </a>
+                <ul className="site-header__mega-sublist">
+                  {group.parks.map((park) => (
+                    <li key={park.label}>
+                      <a
+                        href={park.href}
+                        onClick={onNavClick(park.href, { fromDropdown: true })}
+                      >
+                        {park.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+          <li className="site-header__mega-circuit">
+            <a
+              className="site-header__mega-item"
+              href={extraLink.href}
+              onClick={onNavClick(extraLink.href, { fromDropdown: true })}
+            >
+              <span className="site-header__mega-item-text">
+                <span className="site-header__mega-item-title">{extraLink.label}</span>
+                <span className="site-header__mega-item-desc">{extraLink.description}</span>
+              </span>
+              <span className="site-header__mega-chevron" aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div className="site-header__mega-col site-header__mega-col--parks">
+        <p className="site-header__mega-heading">{active.parksHeading}</p>
+        <ul className="site-header__mega-list">
+          {active.parks.map((park) => (
+            <li key={park.label}>
+              <a
+                className="site-header__mega-item"
+                href={park.href}
+                onClick={onNavClick(park.href, { fromDropdown: true })}
+              >
+                <span className="site-header__mega-item-text">
+                  <span className="site-header__mega-item-title">{park.label}</span>
+                  <span className="site-header__mega-item-desc">{park.description}</span>
+                </span>
+                <span className="site-header__mega-chevron" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a
+        className="site-header__mega-feature"
+        href={active.href}
+        onClick={onNavClick(active.href, { fromDropdown: true })}
+      >
+        <img
+          className="site-header__mega-feature-img"
+          src={active.image}
+          alt={active.imageAlt}
+          style={{ objectPosition: active.imagePosition || 'center' }}
+          width={600}
+          height={720}
+          decoding="async"
+        />
+        <span className="site-header__mega-feature-caption">
+          <span className="site-header__mega-feature-title">{active.label}</span>
+          <span className="site-header__mega-feature-tagline">{active.tagline}</span>
+        </span>
+      </a>
+    </div>
+  );
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [destOpen, setDestOpen] = useState(false);
+  const [hash, setHash] = useState(() =>
+    typeof window === 'undefined' ? '' : window.location.hash
+  );
+  const [activeCircuit, setActiveCircuit] = useState(DESTINATION_CIRCUITS[0].key);
+  const [activeMountain, setActiveMountain] = useState(TREKKING_MOUNTAINS[0].key);
   const [openDestSubmenu, setOpenDestSubmenu] = useState(null);
   const [trekOpen, setTrekOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -284,11 +558,11 @@ function Header() {
 
   const isDesktopNav = () => window.matchMedia('(min-width: 769px)').matches;
 
+  const isBlogPage = BLOG_ROUTES.includes(hash);
+
   const closeDestSubmenus = () => setOpenDestSubmenu(null);
 
   const isDestSubmenuOpen = (stateKey) => openDestSubmenu === stateKey;
-
-  const openDestSubmenuOnly = (stateKey) => setOpenDestSubmenu(stateKey);
 
   const toggleDestSubmenu = (stateKey) => {
     setOpenDestSubmenu((current) => (current === stateKey ? null : stateKey));
@@ -340,6 +614,22 @@ function Header() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  // Desktop: the circuit link navigates. Mobile: it expands its parks inline instead.
+  const handleCircuitClick = (circuit) => (event) => {
+    if (isDesktopNav()) {
+      handleNavClick(circuit.href, { fromDropdown: true })(event);
+      return;
+    }
+    event.preventDefault();
+    toggleDestSubmenu(circuit.key);
+  };
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language.code;
@@ -440,9 +730,23 @@ function Header() {
                 </a>
               </li>
 
+              {isBlogPage ? (
+                BLOG_NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      aria-current={hash === link.href ? 'page' : undefined}
+                      onClick={handleNavClick(link.href)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              ) : (
+                <>
               <li
                 ref={destRef}
-                className={`site-header__dropdown${destOpen ? ' site-header__dropdown--open' : ''}${
+                className={`site-header__dropdown site-header__dropdown--mega${destOpen ? ' site-header__dropdown--open' : ''}${
                   suppressDropdownHover ? ' site-header__dropdown--hover-suppressed' : ''
                 }`}
                 onMouseEnter={() => {
@@ -465,61 +769,31 @@ function Header() {
                   Destinations
                   <span className="site-header__dropdown-chevron" aria-hidden="true" />
                 </button>
-                <ul id="destinations-menu" className="site-header__dropdown-menu">
-                  {DESTINATION_SUBMENUS.map((submenu) => {
-                    const submenuOpen = isDestSubmenuOpen(submenu.stateKey);
-
-                    return (
-                      <li
-                        key={submenu.stateKey}
-                        className={`site-header__subdropdown${
-                          submenuOpen ? ' site-header__subdropdown--open' : ''
-                        }`}
-                        onMouseEnter={() => {
-                          if (isDesktopNav()) openDestSubmenuOnly(submenu.stateKey);
-                        }}
-                        onMouseLeave={() => {
-                          if (isDesktopNav()) closeDestSubmenus();
-                        }}
-                      >
-                        <button
-                          type="button"
-                          className="site-header__subdropdown-toggle"
-                          id={submenu.headingId}
-                          aria-expanded={submenuOpen}
-                          aria-haspopup="true"
-                          aria-controls={submenu.id}
-                          onClick={() => {
-                            if (!isDesktopNav()) toggleDestSubmenu(submenu.stateKey);
-                          }}
-                        >
-                          {submenu.label}
-                          <span
-                            className="site-header__subdropdown-chevron"
-                            aria-hidden="true"
-                          />
-                        </button>
-                        <ul id={submenu.id} className="site-header__subdropdown-menu">
-                          {submenu.links.map((link) => (
-                            <li key={link.href}>
-                              <a
-                                href={link.href}
-                                onClick={handleNavClick(link.href, { fromDropdown: true })}
-                              >
-                                {link.label}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <MegaMenu
+                  id="destinations-menu"
+                  groupsHeading="Circuits"
+                  groups={DESTINATION_CIRCUITS}
+                  extraLink={PRIVATE_SAFARI_LINK}
+                  activeKey={activeCircuit}
+                  onActivate={setActiveCircuit}
+                  isGroupOpen={isDestSubmenuOpen}
+                  onGroupClick={handleCircuitClick}
+                  onNavClick={handleNavClick}
+                  isDesktopNav={isDesktopNav}
+                />
               </li>
+
+              {NAV_LINKS_BEFORE_TREKKING.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} onClick={handleNavClick(link.href)}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
 
               <li
                 ref={trekRef}
-                className={`site-header__dropdown${trekOpen ? ' site-header__dropdown--open' : ''}${
+                className={`site-header__dropdown site-header__dropdown--mega${trekOpen ? ' site-header__dropdown--open' : ''}${
                   suppressDropdownHover ? ' site-header__dropdown--hover-suppressed' : ''
                 }`}
                 onMouseEnter={() => {
@@ -545,27 +819,29 @@ function Header() {
                   Trekking
                   <span className="site-header__dropdown-chevron" aria-hidden="true" />
                 </button>
-                <ul id="trekking-menu" className="site-header__dropdown-menu">
-                  {TREKKING_LINKS.map((link) => (
-                    <li key={link.href}>
-                      <a
-                        href={link.href}
-                        onClick={handleNavClick(link.href, { fromDropdown: true })}
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <MegaMenu
+                  id="trekking-menu"
+                  groupsHeading="Mountains"
+                  groups={TREKKING_MOUNTAINS}
+                  extraLink={PRIVATE_TREK_LINK}
+                  activeKey={activeMountain}
+                  onActivate={setActiveMountain}
+                  isGroupOpen={isDestSubmenuOpen}
+                  onGroupClick={handleCircuitClick}
+                  onNavClick={handleNavClick}
+                  isDesktopNav={isDesktopNav}
+                />
               </li>
 
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS_AFTER_TREKKING.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} onClick={handleNavClick(link.href)}>
                     {link.label}
                   </a>
                 </li>
               ))}
+                </>
+              )}
             </ul>
             <a className="site-header__cta" href="#contact" onClick={closeMenu}>
               Plan your trip

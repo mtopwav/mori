@@ -17,6 +17,10 @@ import Kilimanjaro from './pages/mountains/kilimanjaro';
 import Meru from './pages/mountains/meru';
 import Safaris from './pages/safaris/safaris';
 import Packages from './pages/packages/packages';
+import TravelGuide from './blog/TravelGuide';
+import BestPlaceToVisit from './blog/BestPlaceToVisit';
+import WildLifeExperience from './blog/WildLifeExperience';
+import CulturalTourism from './blog/CulturalTourism';
 
 function useHashRoute() {
   const [hash, setHash] = useState(window.location.hash);
@@ -60,6 +64,14 @@ function App() {
     page = <Safaris />;
   } else if (hash === '#packages') {
     page = <Packages />;
+  } else if (hash === '#travel-guide') {
+    page = <TravelGuide />;
+  } else if (hash === '#best-places-to-visit') {
+    page = <BestPlaceToVisit />;
+  } else if (hash === '#wildlife-experience') {
+    page = <WildLifeExperience />;
+  } else if (hash === '#cultural-tourism') {
+    page = <CulturalTourism />;
   } else {
     page = <Home />;
   }
